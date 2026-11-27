@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Andrew Goldstein | AI Agent Security</title>
+<meta name="description" content="Andrew Goldstein, security engineer focused on AI agent security and red teaming. Selected work, projects and certifications.">
+<meta property="og:title" content="Andrew Goldstein | AI Agent Security">
+<meta property="og:description" content="Security engineer focused on AI agent security and red teaming.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231e3a8a'/%3E%3Ctext x='16' y='22' font-family='sans-serif' font-size='15' font-weight='700' fill='%23ffffff' text-anchor='middle'%3EAG%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #eef3f9;
+    --surface: #ffffff;
+    --text: #0f1b2d;
+    --muted: #4a5a70;
+    --line: #d6e0ec;
+    --navy: #1e3a8a;
+    --navy-ink: #ffffff;
+    --hover: #dbe6f5;
+    --link: #1e3a8a;
+    --allow: #15803d;
+    --hold: #a35207;
+    --deny: #b91c1c;
+    --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0a1424;
+      --surface: #0f1d33;
+      --text: #e6edf6;
+      --muted: #9fb0c6;
+      --line: #22344f;
+      --navy: #8ab4ff;
+      --navy-ink: #0a1424;
+    --hover: #16294a;
+      --link: #9cc0ff;
+      --allow: #4ade80;
+      --hold: #fbbf24;
+      --deny: #f87171;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); font-size: 17px; line-height: 1.6; }
+  main { max-width: 960px; margin: 0 auto; padding: 72px 28px 56px; }
+  a { color: var(--link); text-underline-offset: 3px; }
+  a:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; border-radius: 4px; }
+
+  .hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 48px; align-items: center; margin-bottom: 72px; }
+  h1 { font-size: 46px; line-height: 1.08; font-weight: 600; letter-spacing: -0.02em; margin: 0 0 16px; }
+  .lede { font-size: 20px; line-height: 1.5; color: var(--muted); margin: 0 0 28px; max-width: 34ch; }
+  .lede strong { color: var(--text); font-weight: 500; }
+  .links { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
+  .links a { display: inline-block; padding: 10px 18px; border-radius: 6px; font-weight: 600; font-size: 15px; text-decoration: none; border: 1.5px solid var(--navy); color: var(--navy); background: transparent; transition: background-color 0.15s ease; }
+  @media (hover: hover) {
+    .links a:hover { background: var(--hover); }
+  }
+  .links a:active { background: var(--hover); }
+  .links a:focus { outline: none; }
+  .links a:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; }
+
+  .log { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; font-family: var(--mono); font-size: 14px; line-height: 1.6; }
+  .log figcaption { font-family: var(--sans); font-size: 13px; color: var(--muted); margin: 0 0 8px; }
+  .log ol { list-style: none; margin: 0; padding: 0; }
+  .log li { display: grid; grid-template-columns: 4.6em 1fr; column-gap: 10px; padding: 5px 0; border-top: 1px solid var(--line); line-height: 1.45; }
+  .log li:first-child { border-top: 0; }
+  .log .d { font-weight: 500; }
+  .log .allow { color: var(--allow); } .log .hold { color: var(--hold); } .log .deny { color: var(--deny); }
+  .log .why { grid-column: 2; color: var(--muted); font-family: var(--sans); font-size: 13px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .log li { opacity: 0; animation: show 0.35s ease-out forwards; }
+    .log li:nth-child(1) { animation-delay: 0.3s; } .log li:nth-child(2) { animation-delay: 0.8s; }
+    .log li:nth-child(3) { animation-delay: 1.3s; } .log li:nth-child(4) { animation-delay: 1.8s; }
+    .log li:nth-child(5) { animation-delay: 2.3s; }
+    @keyframes show { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+  }
+
+  .body { max-width: 680px; }
+  section { margin: 0 0 52px; }
+  h2 { font-size: 22px; font-weight: 600; letter-spacing: -0.01em; margin: 0 0 14px; }
+  p { margin: 0 0 14px; }
+  ul.plain { margin: 0; padding-left: 20px; }
+  ul.plain li { margin: 0 0 12px; }
+  ul.plain strong { font-weight: 600; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 22px 24px; }
+  .card h3 { margin: 0 0 6px; font-size: 19px; font-weight: 600; }
+  .card h3 a { color: var(--text); text-decoration: none; }
+  .card p { color: var(--muted); }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; padding: 0; list-style: none; }
+  .chips li { font-size: 13px; color: var(--muted); border: 1px solid var(--line); padding: 2px 9px; border-radius: 999px; }
+  .card .more { font-weight: 600; }
+  footer { color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); padding-top: 18px; max-width: 680px; }
+  @media (max-width: 820px), (orientation: landscape) and (max-height: 500px) {
+    .hero { grid-template-columns: 1fr; gap: 32px; }
+    .lede { max-width: none; }
+  }
+  @media (orientation: landscape) and (max-height: 500px) {
+    main { padding-top: 36px; }
+  }
+  @media (max-width: 480px) {
+    .links { gap: 8px; }
+    .links a { padding: 8px 11px; font-size: 14px; }
+  }
+  @media (max-width: 820px) {
+    main { padding-top: 48px; }
+    .hero { grid-template-columns: 1fr; gap: 32px; margin-bottom: 56px; }
+    h1 { font-size: 36px; }
+    .log { font-size: 12.5px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <div>
+      <h1>Andrew Goldstein</h1>
+      <p class="lede">Security engineer in New Jersey. I threat model AI agent systems, red team LLM apps, and build controls that <strong>limit what a fooled agent can reach</strong>.</p>
+      <ul class="links">
+        <li><a href="https://www.linkedin.com/in/goldstein-andrew" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/andrewgoldsteinnj-code" rel="noopener">GitHub</a></li>
+        <li><a href="https://www.credly.com/users/andrew.goldstein" rel="noopener">Certifications</a></li>
+      </ul>
+    </div>
+    <figure class="log" aria-label="Sample allow and deny log from an AI agent">
+      <figcaption>Sample tool-call log: what each agent may do on its own</figcaption>
+      <ol>
+        <li><span class="d allow">ALLOW</span><span>web_search</span><span class="why">on the research agent's allowlist</span></li>
+        <li><span class="d allow">ALLOW</span><span>read_file</span><span class="why">scoped token, expires in 5 min</span></li>
+        <li><span class="d hold">HOLD</span><span>git_push</span><span class="why">waiting for human approval</span></li>
+        <li><span class="d deny">DENY</span><span>send_email</span><span class="why">input came from an untrusted page</span></li>
+        <li><span class="d deny">DENY</span><span>read_secrets</span><span class="why">not on this agent's allowlist</span></li>
+      </ol>
+    </figure>
+  </header>
+
+  <div class="body">
+  <section aria-labelledby="about">
+    <h2 id="about">About</h2>
+    <p>I started in 2019 in penetration testing, running black-box and white-box tests of applications, web apps and full client environments for 10+ clients, including healthcare providers, insurers and law firms working under HIPAA, PCI DSS and SOC 2, and automating report writing in Python.</p>
+    <p>Now I focus on AI security. I build and secure multi-agent systems, red team LLM apps for prompt injection and tool misuse, and teach AI security and governance, including the NIST AI RMF. I also lead a team of 20+ student technicians and brief senior leadership on risks and trade-offs.</p>
+  </section>
+
+  <section aria-labelledby="work">
+    <h2 id="work">Selected work</h2>
+    <ul class="plain">
+      <li><strong>Got a live AI tutor to do things it shouldn't, then helped fix it.</strong> Tested a live, student-facing Gemini-based Python tutor built by a colleague and found prompt injection flaws that let users push it outside its scope (such as generating images), then retested after the fix.</li>
+      <li><strong>Put guardrails on my own AI agents, so a tricked agent can't push code or send email on its own.</strong> I threat modeled my 10+ agent system on the assumption that the model will eventually be fooled, then built per-agent identity, tool allowlists, taint tracking on untrusted input, human approval before outside actions (git push, email), Docker isolation with no production credentials, and a log of every allowed and denied tool call. It saves about 35 hours a week of research and prototyping work.</li>
+      <li><strong>Gave each AI agent its own short-lived pass.</strong> Built and ran a scoped MCP tool server that accepted only 5-minute, audience-bound, per-agent scoped tokens and logged every allowed and denied call.</li>
+      <li><strong>Turned two weeks of report writing into two hours.</strong> Automated penetration test reporting in Python, cutting the time to produce a client report from about 2 weeks to about 2 hours.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="certs">
+    <h2 id="certs">Certifications</h2>
+    <p>CEH, CompTIA Security+, ISC2 CC and more. <a href="https://www.credly.com/users/andrew.goldstein" rel="noopener">Verify on Credly</a></p>
+  </section>
+  </div>
+  <footer>
+    <p>Last updated November 2026.</p>
+  </footer>
+</main>
+</body>
+</html>
