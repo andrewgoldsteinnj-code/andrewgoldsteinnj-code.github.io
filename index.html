@@ -178,21 +178,21 @@
   <section class="projects" aria-labelledby="projects">
     <h2 id="projects">Projects</h2>
     <p class="intro">Nine small projects about keeping AI agents from doing what they should not. Each one has tests, a stated list of limits, and uses only fictional or public data. Every number below comes from that project's own tests or reports. Code is linked only where the repository is public.</p>
-    <p class="intro"><a href="videos/">Watch the walkthrough videos</a> (about 2 minutes each, with a voice and closed captions).</p>
+    <p class="intro">Six of them have a page with a short video walkthrough (about 2 minutes, with captions).</p>
     <ul class="grid">
       <li class="card">
         <span class="status pub">Public code</span>
         <h3>Agent Identity Lab</h3>
         <p>Two AI agents each get their own short-lived token, and a tool server denies anything not on that agent's list. One document the researcher reads carries a planted instruction to publish; the call is denied and logged.</p>
         <p class="result"><strong>941 automated tests pass.</strong> 13 prompt injection cases each run end to end and must stay blocked. The identity provider is simulated, not a real one.</p>
-        <p class="foot"><a href="https://github.com/andrewgoldsteinnj-code/agent-identity-lab" rel="noopener">Code</a> · <a href="demos/identity-lab-replay.html">Replay of a real run</a> · <a href="demos/policy-gate.html">Try the tool gate</a> · <a href="videos/agent-identity-lab/">Video walkthrough</a></p>
+        <p class="foot"><a href="https://github.com/andrewgoldsteinnj-code/agent-identity-lab" rel="noopener">Code</a> · <a href="demos/identity-lab-replay.html">Replay of a real run</a> · <a href="demos/policy-gate.html">Try the tool gate</a> · <a href="projects/agent-identity-lab/">Project page and video</a></p>
       </li>
       <li class="card">
         <span class="status ">Code coming soon</span>
         <h3>Agent Blast Radius Analyzer</h3>
         <p>Describe an agent's tools and credentials in a small file. The page, which runs only in your browser, shows what a fooled agent could reach and the fewest permission cuts that stop it.</p>
         <p class="result"><strong>50 tests pass.</strong> On the sample inbox assistant the risk score goes from 75 (critical) to 30 (medium) after removing one tool, send_email. Samples are fictional.</p>
-        <p class="foot">Public repo planned. No link yet. · <a href="videos/agent-blast-radius/">Video walkthrough</a></p>
+        <p class="foot">Public repo planned. No link yet. · <a href="projects/agent-blast-radius/">Project page and video</a></p>
       </li>
       <li class="card">
         <span class="status ">Code coming soon</span>
@@ -206,14 +206,14 @@
         <h3>AI Vendor Risk Questionnaire</h3>
         <p>34 questions for deciding whether to approve an AI vendor, each phrased so that yes is the lower-risk answer, with a scorer and sample reports.</p>
         <p class="result"><strong>28 tests pass.</strong> The fictional sample vendor scores High with 60.1% weighted risk and four hard stops. Weights are one person's judgment and not yet calibrated.</p>
-        <p class="foot">Public repo planned. No link yet. · <a href="videos/ai-vendor-risk/">Video walkthrough</a></p>
+        <p class="foot">Public repo planned. No link yet. · <a href="projects/ai-vendor-risk/">Project page and video</a></p>
       </li>
       <li class="card">
         <span class="status ">Code coming soon</span>
         <h3>Hardened MCP Server and Skills</h3>
         <p>A small MCP server over fictional notes with per-client keys, deny-by-default tools, input checks and an audit line for every call, plus three Claude skills for agent security work.</p>
         <p class="result"><strong>136 tests pass.</strong> The demo makes 8 calls and writes 8 audit lines, including a blocked path traversal and an unknown tool.</p>
-        <p class="foot">Public repo planned. No link yet. · <a href="videos/agent-mcp-hardened/">Video walkthrough</a></p>
+        <p class="foot">Public repo planned. No link yet. · <a href="projects/agent-mcp-hardened/">Project page and video</a></p>
       </li>
       <li class="card">
         <span class="status ">Code coming soon</span>
@@ -227,14 +227,14 @@
         <h3>AWS Confused Deputy Lab</h3>
         <p>Shows how an AI agent with an AWS role can be tricked into using another customer's access, and the IAM controls that stop it. It runs locally on a model of AWS, with no real account.</p>
         <p class="result"><strong>5 attack cases leak in the vulnerable setup and are blocked in the fixed one.</strong> 80 tests pass. Not yet checked against a real AWS account.</p>
-        <p class="foot">Public repo planned. No link yet. · <a href="videos/aws-confused-deputy-lab/">Video walkthrough</a></p>
+        <p class="foot">Public repo planned. No link yet. · <a href="projects/aws-confused-deputy-lab/">Project page and video</a></p>
       </li>
       <li class="card">
         <span class="status ">Code coming soon</span>
         <h3>AI Governance Workbench</h3>
         <p>A small web app for approving AI tools: intake, vendor scoring, a decision with a written reason, an inventory with review dates, and a tamper-evident audit log.</p>
         <p class="result"><strong>77 tests pass.</strong> Reviewers cannot approve their own requests. The Azure deploy script has not been run against a real Azure account.</p>
-        <p class="foot">Public repo planned. No link yet. · <a href="videos/ai-governance-workbench/">Video walkthrough</a></p>
+        <p class="foot">Public repo planned. No link yet. · <a href="projects/ai-governance-workbench/">Project page and video</a></p>
       </li>
       <li class="card">
         <span class="status ">Code coming soon</span>

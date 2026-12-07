@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
+<title>AI Vendor Risk Questionnaire | Andrew Goldstein</title>
+<meta name="description" content="34 questions for deciding whether to approve an AI vendor, each written so that yes is the lower-risk answer, plus a scorer that turns the answers into a risk tier.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231e3a8a'/%3E%3Ctext x='16' y='22' font-family='sans-serif' font-size='15' font-weight='700' fill='%23ffffff' text-anchor='middle'%3EAG%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../project.css">
+</head>
+<body>
+<main>
+  <p class="back"><a href="../../#projects">Back to all projects</a></p>
+  <h1>AI Vendor Risk Questionnaire</h1>
+  <p class="tldr"><strong>TL;DR</strong> 34 questions for deciding whether to approve an AI vendor, each written so that yes is the lower-risk answer, plus a scorer that turns the answers into a risk tier.</p>
+  <figure class="video">
+    <video controls preload="none" poster="poster.png" width="1280" height="720">
+      <source src="walkthrough.mp4" type="video/mp4">
+      <track kind="captions" src="walkthrough.vtt" srclang="en" label="English" default>
+      Your browser can't play this video.
+    </video>
+    <figcaption>Walkthrough, 2:01. Captions are on by default.</figcaption>
+  </figure>
+  <div class="body">
+  <section><h2>Situation</h2><p>Before a business buys an AI tool, someone has to ask the vendor the right questions. Generic security questionnaires miss what matters for products that take actions on their own.</p></section>
+  <section><h2>What I built</h2><p>The questions cover seven areas, such as training on your data, which tools an agent may use and whether every tool call is logged. Some are hard stops that must be fixed or formally accepted before approval. The scorer is one small Python file with no packages. It combines weighted answers and hard stops into a tier and prints a report with the vendor's own note beside each hard stop. Framework references were checked against the NIST text.</p></section>
+  <section><h2>Result</h2><p>In the recording, a fictional agent platform called Scout answers that training is only partly off, tools are on for every agent, and only final messages are logged. It rates High, at about 60% weighted risk, with its hard stops listed. Agent and tool permissions is the worst area at 89%. A fictional meeting summarizer that takes no actions rates Medium with no hard stops.</p></section>
+  </div>
+  <footer>
+    <p>Both vendors are fictional. The weights, tiers and hard stops are one person's judgment and haven't been calibrated against real reviews. A vendor's yes is a claim, and the tool doesn't check evidence. The voice in the video is synthetic.</p>
+    <p>Built with Claude Code and reviewed by Andrew Goldstein.</p>
+  </footer>
+</main>
+</body>
+</html>
