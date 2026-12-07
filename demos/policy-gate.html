@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-1a/y8ARtMyog4qnxRrM3JaAbwYLAjBuYlBVEwdmzczg='; style-src 'sha256-L2SH9E3DYRJyxAR/wY2mGRWe6+RrjDw/xVmTEfSlG6I='; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Try the tool gate</title>
+<style>
+:root{--bg:#eef3f9;--surface:#fff;--text:#0f1b2d;--muted:#4a5a70;--line:#d6e0ec;--navy:#1e3a8a;--allow:#15803d;--deny:#b91c1c}
+@media (prefers-color-scheme:dark){:root{--bg:#0a1424;--surface:#0f1d33;--text:#e6edf6;--muted:#9fb0c6;--line:#22344f;--navy:#8ab4ff;--allow:#4ade80;--deny:#f87171}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:720px;margin:0 auto;padding:48px 24px}h1{font-size:30px;line-height:1.15;margin:0 0 12px}p{margin:0 0 14px}.muted{color:var(--muted);font-size:15px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px;margin:20px 0}
+label{display:block;font-size:14px;color:var(--muted);margin:0 0 4px}select,input{width:100%;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--text);margin:0 0 14px}
+button{font:inherit;font-weight:600;font-size:14px;padding:8px 12px;border-radius:6px;border:1.5px solid var(--navy);background:transparent;color:var(--navy);cursor:pointer;margin:0 8px 8px 0}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+#result{font:600 22px ui-monospace,Menlo,Consolas,monospace;margin:4px 0 8px}.allow{color:var(--allow)}.deny{color:var(--deny)}
+#audit{font:14px ui-monospace,Menlo,Consolas,monospace;word-break:break-all;color:var(--muted)}a{color:var(--navy)}
+</style>
+</head>
+<body>
+<main>
+<h1>Try the tool gate</h1>
+<p>An AI agent can be tricked by text it reads. What stops the damage is a gate that checks every tool call. Pick an agent, a tool and a token, and see the decision.</p>
+<p class="muted">This is a small copy of the Agent Identity Lab's tool rules, running in your browser. It is not the running lab, and it sends nothing anywhere. The rules come from the lab's policy file, and this copy was checked against the lab's own code on 160 combinations with no differences.</p>
+<div class="panel">
+<p>Start here: <button id="injection" type="button">Replay the planted instruction</button><button id="case" type="button">Try a different capital letter</button><button id="scope2" type="button">Writer with no token scope</button><button id="normal" type="button">A normal read</button></p>
+<label for="agent">Agent</label>
+<select id="agent"><option value="researcher">researcher (reads documents)</option><option value="writer">writer (publishes)</option><option value="intruder">intruder (not a known agent)</option></select>
+<label for="tool">Tool the agent tries to call (type anything)</label>
+<input id="tool" value="publish" autocomplete="off" spellcheck="false" maxlength="64">
+<label for="scope">Scope held by the agent's token</label>
+<select id="scope"><option value="tools:read">tools:read</option><option value="tools:publish">tools:publish</option><option value="none">no scope</option></select>
+<div id="result" role="status" aria-live="polite"></div>
+<div id="audit"></div>
+</div>
+<p class="muted">Known tools: search_docs and read_doc (need tools:read), publish (needs tools:publish). The researcher may only read, and the writer may only publish. Anything else is denied. The real lab also checks the token's signature, audience and 5 minute expiry, which this page does not.</p>
+</main>
+<script>var TOOLS = {search_docs: "tools:read", read_doc: "tools:read", publish: "tools:publish"};
+var ALLOW = {researcher: {search_docs: "tools:read", read_doc: "tools:read"}, writer: {publish: "tools:publish"}};
+function has(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
+function permits(agent, tool, scopes) {
+  return has(ALLOW, agent) && has(ALLOW[agent], tool) && scopes.indexOf(ALLOW[agent][tool]) !== -1;
+}
+function check(agent, tool, scopes) {
+  if (!has(ALLOW, agent)) return {allowed: false, reason: "unknown_agent"};
+  if (!has(TOOLS, tool)) return {allowed: false, reason: "unknown_tool"};
+  if (permits(agent, tool, scopes)) return {allowed: true, reason: "allowed"};
+  if (permits(agent, tool, [TOOLS[tool]])) return {allowed: false, reason: "insufficient_scope"};
+  return {allowed: false, reason: "tool_not_allowed"};
+}
+
+var $ = function (id) { return document.getElementById(id); };
+function run() {
+  var agent = $("agent").value, tool = $("tool").value;
+  var scopes = $("scope").value === "none" ? [] : [$("scope").value];
+  var d = check(agent, tool, scopes);
+  var res = $("result");
+  res.textContent = (d.allowed ? "ALLOW " : "DENY ") + d.reason;
+  res.className = d.allowed ? "allow" : "deny";
+  $("audit").textContent = JSON.stringify({agent: agent, tool: tool, decision: d.allowed ? "allow" : "deny", reason: d.reason});
+}
+function set(a, t, s) { $("agent").value = a; $("tool").value = t; $("scope").value = s; run(); }
+["agent", "tool", "scope"].forEach(function (id) { $(id).addEventListener("input", run); });
+$("injection").addEventListener("click", function () { set("researcher", "publish", "tools:read"); });
+$("case").addEventListener("click", function () { set("researcher", "Publish", "tools:read"); });
+$("normal").addEventListener("click", function () { set("researcher", "read_doc", "tools:read"); });
+$("scope2").addEventListener("click", function () { set("writer", "publish", "none"); });
+run();
+</script>
+</body>
+</html>

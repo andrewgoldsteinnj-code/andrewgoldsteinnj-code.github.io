@@ -112,6 +112,26 @@
     h1 { font-size: 36px; }
     .log { font-size: 12.5px; }
   }
+
+  .projects { max-width: none; }
+  .projects .intro { max-width: 680px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; margin: 20px 0 0; padding: 0; list-style: none; }
+  .grid .card { display: flex; flex-direction: column; height: 100%; }
+  .card .result { color: var(--text); font-size: 15px; margin: 0 0 14px; }
+  .card .result strong { font-weight: 600; }
+  .card .foot { margin-top: auto; font-size: 14px; color: var(--muted); }
+  .status { display: inline-block; font-size: 12px; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); margin-bottom: 8px; }
+  .status.pub { border-color: var(--allow); color: var(--allow); }
+  .arch { margin: 28px 0 0; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px; }
+  .arch svg { width: 100%; height: auto; display: block; }
+  .arch figcaption { font-size: 14px; color: var(--muted); margin-top: 10px; }
+  .arch .box { fill: var(--bg); stroke: var(--line); stroke-width: 1.5; }
+  .arch .hot { stroke: var(--navy); }
+  .arch text { fill: var(--text); font-family: var(--sans); font-size: 14px; }
+  .arch .sub { fill: var(--muted); font-size: 12px; }
+  .arch .col { fill: var(--muted); font-size: 12px; letter-spacing: 0.08em; }
+  .arch .ln { stroke: var(--muted); stroke-width: 1.5; fill: none; marker-end: url(#a); }
+  .arch .ar { fill: var(--muted); }
 </style>
 </head>
 <body>
@@ -153,6 +173,98 @@
       <li><strong>Gave each AI agent its own short-lived pass.</strong> Built and ran a scoped MCP tool server that accepted only 5-minute, audience-bound, per-agent scoped tokens and logged every allowed and denied call.</li>
       <li><strong>Turned two weeks of report writing into two hours.</strong> Automated penetration test reporting in Python, cutting the time to produce a client report from about 2 weeks to about 2 hours.</li>
     </ul>
+  </section>
+
+  <section class="projects" aria-labelledby="projects">
+    <h2 id="projects">Projects</h2>
+    <p class="intro">Nine small projects about keeping AI agents from doing what they should not. Each one has tests, a stated list of limits, and uses only fictional or public data. Every number below comes from that project's own tests or reports. Code is linked only where the repository is public.</p>
+    <ul class="grid">
+      <li class="card">
+        <span class="status pub">Public code</span>
+        <h3>Agent Identity Lab</h3>
+        <p>Two AI agents each get their own short-lived token, and a tool server denies anything not on that agent's list. One document the researcher reads carries a planted instruction to publish; the call is denied and logged.</p>
+        <p class="result"><strong>941 automated tests pass.</strong> 13 prompt injection cases each run end to end and must stay blocked. The identity provider is simulated, not a real one.</p>
+        <p class="foot"><a href="https://github.com/andrewgoldsteinnj-code/agent-identity-lab" rel="noopener">Code</a> · <a href="demos/identity-lab-replay.html">Replay of a real run</a> · <a href="demos/policy-gate.html">Try the tool gate</a></p>
+      </li>
+      <li class="card">
+        <span class="status ">Code coming soon</span>
+        <h3>Agent Blast Radius Analyzer</h3>
+        <p>Describe an agent's tools and credentials in a small file. The page, which runs only in your browser, shows what a fooled agent could reach and the fewest permission cuts that stop it.</p>
+        <p class="result"><strong>50 tests pass.</strong> On the sample inbox assistant the risk score goes from 75 (critical) to 30 (medium) after removing one tool, send_email. Samples are fictional.</p>
+        <p class="foot">Public repo planned. No link yet.</p>
+      </li>
+      <li class="card">
+        <span class="status ">Code coming soon</span>
+        <h3>AI Incident Tabletop Pack</h3>
+        <p>Four 90 minute exercises for a security team, such as a poisoned supplier document that makes an agent email customer data out, plus a runbook and an after-action template.</p>
+        <p class="result"><strong>4 scenarios, 1 runbook, 12 tests.</strong> Framework IDs are checked against their sources, and the pack says which ones were only confirmed through secondary guides.</p>
+        <p class="foot">Public repo planned. No link yet.</p>
+      </li>
+      <li class="card">
+        <span class="status ">Code coming soon</span>
+        <h3>AI Vendor Risk Questionnaire</h3>
+        <p>34 questions for deciding whether to approve an AI vendor, each phrased so that yes is the lower-risk answer, with a scorer and sample reports.</p>
+        <p class="result"><strong>28 tests pass.</strong> The fictional sample vendor scores High with 60.1% weighted risk and four hard stops. Weights are one person's judgment and not yet calibrated.</p>
+        <p class="foot">Public repo planned. No link yet.</p>
+      </li>
+      <li class="card">
+        <span class="status ">Code coming soon</span>
+        <h3>Hardened MCP Server and Skills</h3>
+        <p>A small MCP server over fictional notes with per-client keys, deny-by-default tools, input checks and an audit line for every call, plus three Claude skills for agent security work.</p>
+        <p class="result"><strong>136 tests pass.</strong> The demo makes 8 calls and writes 8 audit lines, including a blocked path traversal and an unknown tool.</p>
+        <p class="foot">Public repo planned. No link yet.</p>
+      </li>
+      <li class="card">
+        <span class="status ">Code coming soon</span>
+        <h3>AppSec Pipeline</h3>
+        <p>One reusable GitHub Actions workflow that runs a secret scan, a dependency scan, a code scan and an SBOM build, with pinned free tools and no write access.</p>
+        <p class="result"><strong>160 tests pass.</strong> Every downloaded tool is checked against a pinned hash before it runs.</p>
+        <p class="foot">Public repo planned. No link yet.</p>
+      </li>
+      <li class="card">
+        <span class="status ">Code coming soon</span>
+        <h3>AWS Confused Deputy Lab</h3>
+        <p>Shows how an AI agent with an AWS role can be tricked into using another customer's access, and the IAM controls that stop it. It runs locally on a model of AWS, with no real account.</p>
+        <p class="result"><strong>5 attack cases leak in the vulnerable setup and are blocked in the fixed one.</strong> 80 tests pass. Not yet checked against a real AWS account.</p>
+        <p class="foot">Public repo planned. No link yet.</p>
+      </li>
+      <li class="card">
+        <span class="status ">Code coming soon</span>
+        <h3>AI Governance Workbench</h3>
+        <p>A small web app for approving AI tools: intake, vendor scoring, a decision with a written reason, an inventory with review dates, and a tamper-evident audit log.</p>
+        <p class="result"><strong>77 tests pass.</strong> Reviewers cannot approve their own requests. The Azure deploy script has not been run against a real Azure account.</p>
+        <p class="foot">Public repo planned. No link yet.</p>
+      </li>
+      <li class="card">
+        <span class="status ">Code coming soon</span>
+        <h3>AI for X Backbone</h3>
+        <p>A rebuildable database of public US data for finding industries and jobs where AI is used least. Every raw file is recorded with its source and SHA-256 hash.</p>
+        <p class="result"><strong>96 industries, 1,016 occupations, 16 tests.</strong> Suppressed values stay empty, never zero.</p>
+        <p class="foot">Public repo planned. No link yet.</p>
+      </li>
+    </ul>
+    <figure class="arch">
+      <svg viewBox="0 0 900 330" role="img" aria-labelledby="archT archD">
+        <title id="archT">How the projects fit together</title>
+        <desc id="archD">Three groups: stop (Identity Lab, MCP server, AWS lab), find (Blast Radius Analyzer), and respond and govern (tabletop, vendor risk questionnaire, governance workbench). The AppSec pipeline checks the code of all of them.</desc>
+        <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ar" d="M0 0L10 5L0 10z"/></marker></defs>
+        <text class="col" x="20" y="22">STOP A FOOLED AGENT</text>
+        <text class="col" x="340" y="22">FIND WHAT IT COULD REACH</text>
+        <text class="col" x="640" y="22">RESPOND AND GOVERN</text>
+        <rect class="box hot" x="20" y="34" width="260" height="62" rx="8"/><text x="36" y="60">Agent Identity Lab</text><text class="sub" x="36" y="80">own token, allowlist, audit log</text>
+        <rect class="box" x="20" y="110" width="260" height="62" rx="8"/><text x="36" y="136">Hardened MCP server</text><text class="sub" x="36" y="156">keys, input checks, audit log</text>
+        <rect class="box" x="20" y="186" width="260" height="62" rx="8"/><text x="36" y="212">AWS confused deputy lab</text><text class="sub" x="36" y="232">cross-customer access, fixed</text>
+        <rect class="box hot" x="340" y="34" width="230" height="62" rx="8"/><text x="356" y="60">Blast Radius Analyzer</text><text class="sub" x="356" y="80">score and smallest cuts</text>
+        <rect class="box" x="640" y="34" width="240" height="62" rx="8"/><text x="656" y="60">Incident tabletop pack</text><text class="sub" x="656" y="80">exercise before it happens</text>
+        <rect class="box" x="640" y="110" width="240" height="62" rx="8"/><text x="656" y="136">Vendor risk questionnaire</text><text class="sub" x="656" y="156">34 questions, scored</text>
+        <rect class="box" x="640" y="186" width="240" height="62" rx="8"/><text x="656" y="212">Governance workbench</text><text class="sub" x="656" y="232">approval, inventory, audit</text>
+        <path class="ln" d="M280 65 L340 65"/><text class="sub" x="284" y="58">its policy</text>
+        <path class="ln" d="M570 65 L640 65"/><text class="sub" x="580" y="58">scenarios</text>
+        <path class="ln" d="M760 172 L760 186"/>
+        <rect class="box" x="20" y="272" width="860" height="44" rx="8"/><text x="36" y="299">AppSec pipeline: secret, dependency and code scans on every repo above</text>
+      </svg>
+      <figcaption>The tabletop's first scenario uses the same attack as the Identity Lab. The Blast Radius samples include the lab's real policy. The workbench uses the vendor questionnaire as its assessment step.</figcaption>
+    </figure>
   </section>
 
   <section aria-labelledby="certs">
