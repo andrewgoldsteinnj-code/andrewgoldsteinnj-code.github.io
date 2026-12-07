@@ -128,7 +128,7 @@
   .thumb .dur { position: absolute; right: 8px; bottom: 8px; font-size: 12px; line-height: 1; padding: 4px 7px; border-radius: 4px; background: rgba(10, 20, 36, 0.86); color: #fff; font-family: var(--mono); }
   @media (hover: hover) { .thumb:hover .play { transform: scale(1.08); } }
   .thumb:focus-visible { outline: 3px solid var(--navy); outline-offset: -3px; border-radius: 0; }
-  .nothumb { display: grid; place-items: center; background: var(--bg); color: var(--muted); font-size: 13px; }
+  .nothumb { display: grid; place-items: center; background: #0a1424; color: #9fb0c6; font-size: 14px; }
   .card h3 { margin: 0 0 6px; }
   .grid .card p { font-size: 15.5px; line-height: 1.55; }
   .card h3 a { color: var(--link); text-decoration: none; }
@@ -201,8 +201,8 @@
 
   <section class="projects" aria-labelledby="projects">
     <h2 id="projects">Projects</h2>
-    <p class="intro">Nine small projects about keeping AI agents from doing what they should not. Each one has tests, a stated list of limits, and uses only fictional or public data. Every number below comes from that project's own tests or reports. Code is linked only where the repository is public.</p>
-    <p class="intro">Six of them have a page with a short video walkthrough (about 2 minutes, with captions). Click a picture or a title to open it.</p>
+    <p class="intro">Eleven small projects about keeping AI agents from doing what they should not. Each one has tests, a stated list of limits, and uses only fictional or public data. Every number below comes from that project's own tests or reports. Code is linked only where the repository is public.</p>
+    <p class="intro">Eight of them have a page with a short video walkthrough (about 2 minutes, with captions). Click a picture to play the video, or a title to open the page.</p>
     <ul class="grid">
       <li class="card">
         <a class="thumb" href="projects/agent-identity-lab/"><img src="projects/agent-identity-lab/thumb.jpg" width="960" height="540" loading="lazy" alt="Terminal showing the demo run: the researcher's publish call is denied and the writer's publish call is allowed."><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z"/></svg></span><span class="dur" aria-hidden="true">1:53</span><span class="sr">Play the Agent Identity Lab video walkthrough, 1:53</span></a>
@@ -220,64 +220,66 @@
       </li>
       <li class="card">
         <div class="nothumb" aria-hidden="true">No video yet</div>
-        <h3>AI Incident Tabletop Pack</h3>
+        <h3><a href="https://github.com/andrewgoldsteinnj-code/ai-incident-tabletop" rel="noopener">AI Incident Tabletop Pack</a></h3>
         <p>Four 90 minute exercises for a security team, such as a poisoned supplier document that makes an agent email customer data out, plus a runbook and an after-action template.</p>
         <p class="result"><strong>4 scenarios and 1 runbook.</strong> Framework IDs are checked against their sources, and the pack says which ones were only confirmed through secondary guides.</p>
-        <p class="foot"><a href="https://github.com/andrewgoldsteinnj-code/ai-incident-tabletop" rel="noopener">Code</a></p>
+        <p class="foot"><a href="https://github.com/andrewgoldsteinnj-code/ai-incident-tabletop" rel="noopener">View the code</a></p>
       </li>
       <li class="card">
         <a class="thumb" href="projects/ai-vendor-risk/"><img src="projects/ai-vendor-risk/thumb.jpg" width="960" height="540" loading="lazy" alt="Terminal showing the first questionnaire questions, with the hard-stop questions marked."><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z"/></svg></span><span class="dur" aria-hidden="true">2:01</span><span class="sr">Play the AI Vendor Risk Questionnaire video walkthrough, 2:01</span></a>
         <h3><a href="projects/ai-vendor-risk/">AI Vendor Risk Questionnaire</a></h3>
         <p>34 questions for deciding whether to approve an AI vendor, each phrased so that yes is the lower-risk answer, with a scorer and sample reports.</p>
         <p class="result"><strong>The fictional sample vendor scores High</strong> with 60.1% weighted risk and four hard stops. Weights are one person's judgment and not yet calibrated.</p>
-        <p class="foot"></p>
+        <p class="foot"><a href="projects/ai-vendor-risk/">Read the project page</a></p>
       </li>
       <li class="card">
         <a class="thumb" href="projects/agent-mcp-hardened/"><img src="projects/agent-mcp-hardened/thumb.jpg" width="960" height="540" loading="lazy" alt="Terminal showing an agent obeying a planted instruction in a note, then the server refusing the write tool."><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z"/></svg></span><span class="dur" aria-hidden="true">2:24</span><span class="sr">Play the Hardened MCP Server and Skills video walkthrough, 2:24</span></a>
         <h3><a href="projects/agent-mcp-hardened/">Hardened MCP Server and Skills</a></h3>
         <p>A small MCP server over fictional notes with per-client keys, deny-by-default tools, input checks and an audit line for every call, plus three Claude skills for agent security work.</p>
         <p class="result"><strong>The demo makes 8 calls and writes 8 audit lines,</strong> including a blocked path traversal and an unknown tool.</p>
-        <p class="foot"></p>
+        <p class="foot"><a href="projects/agent-mcp-hardened/">Read the project page</a></p>
       </li>
       <li class="card">
-        <h3>Agent Honeypot</h3>
+        <a class="thumb" href="projects/agent-honeypot/"><img src="projects/agent-honeypot/thumb.jpg" width="960" height="540" loading="lazy" alt="Terminal showing an alert log where an agent takes a decoy tool and the fake value it was handed shows up in a later call."><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z"/></svg></span><span class="dur" aria-hidden="true">2:02</span><span class="sr">Play the Agent Honeypot video walkthrough, 2:02</span></a>
+        <h3><a href="projects/agent-honeypot/">Agent Honeypot</a></h3>
         <p>Decoy tools for AI agents that log every call and mark the fake values they hand out, so a leak can be traced in tool calls, DNS lines and outbound request logs.</p>
         <p class="result"><strong>15 of 18 attack cases caught, 0 false alarms in 6 ordinary workflows.</strong> The three misses are named. The agent in the tests is a script.</p>
-        <p class="foot"><a href="projects/agent-honeypot/">Project page and video</a></p>
+        <p class="foot"><a href="projects/agent-honeypot/">Read the project page</a></p>
       </li>
       <li class="card">
-        <h3>Agent Policy Proxy</h3>
+        <a class="thumb" href="projects/agent-policy-proxy/"><img src="projects/agent-policy-proxy/thumb.jpg" width="960" height="540" loading="lazy" alt="Terminal showing a fooled agent's publish calls refused with reasons such as tool not allowed and unknown tool."><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z"/></svg></span><span class="dur" aria-hidden="true">1:50</span><span class="sr">Play the Agent Policy Proxy video walkthrough, 1:50</span></a>
+        <h3><a href="projects/agent-policy-proxy/">Agent Policy Proxy</a></h3>
         <p>A small Go service between an AI agent and its tool server. It checks the token, asks a Cedar policy, writes an audit line, and only then forwards the call.</p>
         <p class="result"><strong>In the demo, 3 calls are allowed and 7 are refused,</strong> including a hidden-character tool name and a forged token.</p>
-        <p class="foot"><a href="projects/agent-policy-proxy/">Project page and video</a></p>
+        <p class="foot"><a href="projects/agent-policy-proxy/">Read the project page</a></p>
       </li>
       <li class="card">
         <div class="nothumb" aria-hidden="true">No video yet</div>
-        <h3>AppSec Pipeline</h3>
+        <h3><a href="https://github.com/andrewgoldsteinnj-code/appsec-pipeline" rel="noopener">AppSec Pipeline</a></h3>
         <p>One reusable GitHub Actions workflow that runs a secret scan, a dependency scan, a code scan and an SBOM build, with pinned free tools and no write access.</p>
         <p class="result"><strong>Every downloaded tool is checked against a pinned hash before it runs.</strong></p>
-        <p class="foot"></p>
+        <p class="foot"><a href="https://github.com/andrewgoldsteinnj-code/appsec-pipeline" rel="noopener">View the code</a></p>
       </li>
       <li class="card">
         <a class="thumb" href="projects/aws-confused-deputy-lab/"><img src="projects/aws-confused-deputy-lab/thumb.jpg" width="960" height="540" loading="lazy" alt="Terminal showing the fixed trust policy that requires an external ID and a tenant tag."><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z"/></svg></span><span class="dur" aria-hidden="true">2:10</span><span class="sr">Play the AWS Confused Deputy Lab video walkthrough, 2:10</span></a>
         <h3><a href="projects/aws-confused-deputy-lab/">AWS Confused Deputy Lab</a></h3>
         <p>Shows how an AI agent with an AWS role can be tricked into using another customer's access, and the IAM controls that stop it. It runs locally on a model of AWS, with no real account.</p>
         <p class="result"><strong>5 attack cases leak in the vulnerable setup and are blocked in the fixed one.</strong> Not yet checked against a real AWS account.</p>
-        <p class="foot"></p>
+        <p class="foot"><a href="projects/aws-confused-deputy-lab/">Read the project page</a></p>
       </li>
       <li class="card">
         <a class="thumb" href="projects/ai-governance-workbench/"><img src="projects/ai-governance-workbench/thumb.jpg" width="960" height="540" loading="lazy" alt="The workbench request page for a sample vendor, waiting for assessment."><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z"/></svg></span><span class="dur" aria-hidden="true">1:54</span><span class="sr">Play the AI Governance Workbench video walkthrough, 1:54</span></a>
         <h3><a href="projects/ai-governance-workbench/">AI Governance Workbench</a></h3>
         <p>A small web app for approving AI tools: intake, vendor scoring, a decision with a written reason, an inventory with review dates, and a tamper-evident audit log.</p>
         <p class="result"><strong>Reviewers cannot approve their own requests.</strong> The Azure deploy script has not been run against a real Azure account.</p>
-        <p class="foot"></p>
+        <p class="foot"><a href="projects/ai-governance-workbench/">Read the project page</a></p>
       </li>
       <li class="card">
         <div class="nothumb" aria-hidden="true">No video yet</div>
         <h3>AI for X Backbone</h3>
         <p>A rebuildable database of public US data for finding industries and jobs where AI is used least. Every raw file is recorded with its source and SHA-256 hash.</p>
         <p class="result"><strong>96 industries and 1,016 occupations.</strong> Suppressed values stay empty, never zero.</p>
-        <p class="foot"></p>
+        <p class="foot">Not public yet</p>
       </li>
     </ul>
     <figure class="arch">
