@@ -136,6 +136,15 @@
   .card .result { color: var(--text); margin: 0 0 14px; }
   .card .result strong { font-weight: 600; }
   .card .foot { margin-top: 0; margin-bottom: 0; padding-bottom: 22px; align-self: start; font-size: 14px; color: var(--muted); }
+  .grid .card { position: relative; transition: border-color 0.15s ease, box-shadow 0.15s ease; }
+  /* The title link stretches over the whole card; the picture and any extra link sit above it. */
+  .card h3 a::after { content: ""; position: absolute; inset: 0; }
+  .card h3 a:focus-visible { outline: none; }
+  .grid .card:has(h3 a:focus-visible) { outline: 3px solid var(--navy); outline-offset: 3px; }
+  .thumb, .card .foot a { position: relative; z-index: 2; }
+  .thumb video { display: block; width: 100%; height: 100%; background: #000; }
+  .thumb.playing { z-index: 2; }
+  @media (hover: hover) { .grid .card:hover { border-color: var(--navy); box-shadow: 0 2px 10px rgba(15, 27, 45, 0.12); } }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .arch { margin: 28px 0 0; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px; }
   .arch svg { width: 100%; height: auto; display: block; }
@@ -196,14 +205,14 @@
     <p class="intro">Six of them have a page with a short video walkthrough (about 2 minutes, with captions). Click a picture or a title to open it.</p>
     <ul class="grid">
       <li class="card">
-        <a class="thumb" href="projects/agent-identity-lab/"><img src="projects/agent-identity-lab/thumb.jpg" width="960" height="540" loading="lazy" alt="Terminal showing the demo run: the researcher's publish call is denied and the writer's publish call is allowed."><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z"/></svg></span><span class="dur" aria-hidden="true">1:53</span><span class="sr">Watch the Agent Identity Lab video walkthrough, 1:53</span></a>
+        <a class="thumb" href="projects/agent-identity-lab/"><img src="projects/agent-identity-lab/thumb.jpg" width="960" height="540" loading="lazy" alt="Terminal showing the demo run: the researcher's publish call is denied and the writer's publish call is allowed."><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z"/></svg></span><span class="dur" aria-hidden="true">1:53</span><span class="sr">Play the Agent Identity Lab video walkthrough, 1:53</span></a>
         <h3><a href="projects/agent-identity-lab/">Agent Identity Lab</a></h3>
         <p>Two AI agents each get their own short-lived token, and a tool server denies anything not on that agent's list. One document the researcher reads carries a planted instruction to publish; the call is denied and logged.</p>
         <p class="result"><strong>13 prompt injection cases each run end to end and all end in a denial.</strong> The identity provider is simulated OIDC, not a real one.</p>
-        <p class="foot"><a href="https://github.com/andrewgoldsteinnj-code/agent-identity-lab" rel="noopener">Code</a> · <a href="demos/identity-lab-replay.html">Replay of a real run</a> · <a href="demos/policy-gate.html">Try the tool gate</a></p>
+        <p class="foot"><a href="demos/policy-gate.html">Try the tool gate</a></p>
       </li>
       <li class="card">
-        <a class="thumb" href="projects/agent-blast-radius/"><img src="projects/agent-blast-radius/thumb.jpg" width="960" height="540" loading="lazy" alt="The analyzer page showing a critical risk score of 75 for a sample inbox assistant and a graph of what it can reach."><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z"/></svg></span><span class="dur" aria-hidden="true">1:43</span><span class="sr">Watch the Agent Blast Radius Analyzer video walkthrough, 1:43</span></a>
+        <a class="thumb" href="projects/agent-blast-radius/"><img src="projects/agent-blast-radius/thumb.jpg" width="960" height="540" loading="lazy" alt="The analyzer page showing a critical risk score of 75 for a sample inbox assistant and a graph of what it can reach."><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z"/></svg></span><span class="dur" aria-hidden="true">1:43</span><span class="sr">Play the Agent Blast Radius Analyzer video walkthrough, 1:43</span></a>
         <h3><a href="projects/agent-blast-radius/">Agent Blast Radius Analyzer</a></h3>
         <p>Describe an agent's tools and credentials in a small file. The page, which runs only in your browser, shows what a fooled agent could reach and the fewest permission cuts that stop it.</p>
         <p class="result"><strong>On the sample inbox assistant the risk score goes from 75 (critical) to 30 (medium)</strong> after removing one tool, send_email. Samples are fictional.</p>
@@ -217,14 +226,14 @@
         <p class="foot"><a href="https://github.com/andrewgoldsteinnj-code/ai-incident-tabletop" rel="noopener">Code</a></p>
       </li>
       <li class="card">
-        <a class="thumb" href="projects/ai-vendor-risk/"><img src="projects/ai-vendor-risk/thumb.jpg" width="960" height="540" loading="lazy" alt="Terminal showing the first questionnaire questions, with the hard-stop questions marked."><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z"/></svg></span><span class="dur" aria-hidden="true">2:01</span><span class="sr">Watch the AI Vendor Risk Questionnaire video walkthrough, 2:01</span></a>
+        <a class="thumb" href="projects/ai-vendor-risk/"><img src="projects/ai-vendor-risk/thumb.jpg" width="960" height="540" loading="lazy" alt="Terminal showing the first questionnaire questions, with the hard-stop questions marked."><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z"/></svg></span><span class="dur" aria-hidden="true">2:01</span><span class="sr">Play the AI Vendor Risk Questionnaire video walkthrough, 2:01</span></a>
         <h3><a href="projects/ai-vendor-risk/">AI Vendor Risk Questionnaire</a></h3>
         <p>34 questions for deciding whether to approve an AI vendor, each phrased so that yes is the lower-risk answer, with a scorer and sample reports.</p>
         <p class="result"><strong>The fictional sample vendor scores High</strong> with 60.1% weighted risk and four hard stops. Weights are one person's judgment and not yet calibrated.</p>
-        <p class="foot"><a href="https://github.com/andrewgoldsteinnj-code/ai-vendor-risk" rel="noopener">Code</a></p>
+        <p class="foot"></p>
       </li>
       <li class="card">
-        <a class="thumb" href="projects/agent-mcp-hardened/"><img src="projects/agent-mcp-hardened/thumb.jpg" width="960" height="540" loading="lazy" alt="Terminal showing an agent obeying a planted instruction in a note, then the server refusing the write tool."><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z"/></svg></span><span class="dur" aria-hidden="true">2:24</span><span class="sr">Watch the Hardened MCP Server and Skills video walkthrough, 2:24</span></a>
+        <a class="thumb" href="projects/agent-mcp-hardened/"><img src="projects/agent-mcp-hardened/thumb.jpg" width="960" height="540" loading="lazy" alt="Terminal showing an agent obeying a planted instruction in a note, then the server refusing the write tool."><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z"/></svg></span><span class="dur" aria-hidden="true">2:24</span><span class="sr">Play the Hardened MCP Server and Skills video walkthrough, 2:24</span></a>
         <h3><a href="projects/agent-mcp-hardened/">Hardened MCP Server and Skills</a></h3>
         <p>A small MCP server over fictional notes with per-client keys, deny-by-default tools, input checks and an audit line for every call, plus three Claude skills for agent security work.</p>
         <p class="result"><strong>The demo makes 8 calls and writes 8 audit lines,</strong> including a blocked path traversal and an unknown tool.</p>
@@ -238,18 +247,18 @@
         <p class="foot"></p>
       </li>
       <li class="card">
-        <a class="thumb" href="projects/aws-confused-deputy-lab/"><img src="projects/aws-confused-deputy-lab/thumb.jpg" width="960" height="540" loading="lazy" alt="Terminal showing the fixed trust policy that requires an external ID and a tenant tag."><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z"/></svg></span><span class="dur" aria-hidden="true">2:10</span><span class="sr">Watch the AWS Confused Deputy Lab video walkthrough, 2:10</span></a>
+        <a class="thumb" href="projects/aws-confused-deputy-lab/"><img src="projects/aws-confused-deputy-lab/thumb.jpg" width="960" height="540" loading="lazy" alt="Terminal showing the fixed trust policy that requires an external ID and a tenant tag."><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z"/></svg></span><span class="dur" aria-hidden="true">2:10</span><span class="sr">Play the AWS Confused Deputy Lab video walkthrough, 2:10</span></a>
         <h3><a href="projects/aws-confused-deputy-lab/">AWS Confused Deputy Lab</a></h3>
         <p>Shows how an AI agent with an AWS role can be tricked into using another customer's access, and the IAM controls that stop it. It runs locally on a model of AWS, with no real account.</p>
         <p class="result"><strong>5 attack cases leak in the vulnerable setup and are blocked in the fixed one.</strong> Not yet checked against a real AWS account.</p>
         <p class="foot"></p>
       </li>
       <li class="card">
-        <a class="thumb" href="projects/ai-governance-workbench/"><img src="projects/ai-governance-workbench/thumb.jpg" width="960" height="540" loading="lazy" alt="The workbench request page for a sample vendor, waiting for assessment."><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z"/></svg></span><span class="dur" aria-hidden="true">1:54</span><span class="sr">Watch the AI Governance Workbench video walkthrough, 1:54</span></a>
+        <a class="thumb" href="projects/ai-governance-workbench/"><img src="projects/ai-governance-workbench/thumb.jpg" width="960" height="540" loading="lazy" alt="The workbench request page for a sample vendor, waiting for assessment."><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z"/></svg></span><span class="dur" aria-hidden="true">1:54</span><span class="sr">Play the AI Governance Workbench video walkthrough, 1:54</span></a>
         <h3><a href="projects/ai-governance-workbench/">AI Governance Workbench</a></h3>
         <p>A small web app for approving AI tools: intake, vendor scoring, a decision with a written reason, an inventory with review dates, and a tamper-evident audit log.</p>
         <p class="result"><strong>Reviewers cannot approve their own requests.</strong> The Azure deploy script has not been run against a real Azure account.</p>
-        <p class="foot"><a href="https://github.com/andrewgoldsteinnj-code/ai-governance-workbench" rel="noopener">Code</a></p>
+        <p class="foot"></p>
       </li>
       <li class="card">
         <div class="nothumb" aria-hidden="true">No video yet</div>
@@ -292,5 +301,26 @@
     <p>Last updated November 2026.</p>
   </footer>
 </main>
+<script>
+/* Play a card's video in place. Without JavaScript the picture is a plain link to the project page. */
+document.querySelectorAll('a.thumb').forEach(function (a) {
+  var page = a.getAttribute('href');
+  a.setAttribute('role', 'button');
+  function play(e) {
+    if (e.type === 'keydown' && e.key !== ' ') return;
+    e.preventDefault();
+    var v = document.createElement('video');
+    v.controls = true; v.autoplay = true; v.setAttribute('playsinline', '');
+    v.innerHTML = '<source src="' + page + 'walkthrough.mp4" type="video/mp4"><track kind="captions" src="' + page + 'walkthrough.vtt" srclang="en" label="English" default>';
+    var box = document.createElement('div');
+    box.className = 'thumb playing';
+    box.appendChild(v);
+    a.replaceWith(box);
+    v.focus();
+  }
+  a.addEventListener('click', play);
+  a.addEventListener('keydown', play);
+});
+</script>
 </body>
 </html>
