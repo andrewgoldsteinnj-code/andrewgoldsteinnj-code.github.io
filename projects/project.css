@@ -11,7 +11,6 @@ h1{font-size:40px;line-height:1.1;font-weight:600;letter-spacing:-.02em;margin:0
 .tldr strong{font-weight:600}
 .video{margin:0 0 48px}
 video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000;border:1px solid var(--line);border-radius:10px}
-.video figcaption{margin-top:10px;font-size:14px;color:var(--muted)}
 .body{font-size:18px;line-height:1.65}
 section{margin:0 0 36px}
 h2{font-size:22px;font-weight:600;letter-spacing:-.01em;margin:0 0 10px}
