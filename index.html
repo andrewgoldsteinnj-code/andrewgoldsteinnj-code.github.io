@@ -311,7 +311,11 @@ document.querySelectorAll('a.thumb').forEach(function (a) {
     e.preventDefault();
     var v = document.createElement('video');
     v.controls = true; v.autoplay = true; v.setAttribute('playsinline', '');
-    v.innerHTML = '<source src="' + page + 'walkthrough.mp4" type="video/mp4"><track kind="captions" src="' + page + 'walkthrough.vtt" srclang="en" label="English" default>';
+    var src = document.createElement('source');
+    src.src = page + 'walkthrough.mp4'; src.type = 'video/mp4';
+    var tr = document.createElement('track');
+    tr.kind = 'captions'; tr.src = page + 'walkthrough.vtt'; tr.srclang = 'en'; tr.label = 'English'; tr.default = true;
+    v.append(src, tr);
     var box = document.createElement('div');
     box.className = 'thumb playing';
     box.appendChild(v);
