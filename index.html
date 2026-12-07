@@ -240,6 +240,18 @@
         <p class="foot"></p>
       </li>
       <li class="card">
+        <h3>Agent Honeypot</h3>
+        <p>Decoy tools for AI agents that log every call and mark the fake values they hand out, so a leak can be traced in tool calls, DNS lines and outbound request logs.</p>
+        <p class="result"><strong>15 of 18 attack cases caught, 0 false alarms in 6 ordinary workflows.</strong> The three misses are named. The agent in the tests is a script.</p>
+        <p class="foot"><a href="projects/agent-honeypot/">Project page and video</a></p>
+      </li>
+      <li class="card">
+        <h3>Agent Policy Proxy</h3>
+        <p>A small Go service between an AI agent and its tool server. It checks the token, asks a Cedar policy, writes an audit line, and only then forwards the call.</p>
+        <p class="result"><strong>In the demo, 3 calls are allowed and 7 are refused,</strong> including a hidden-character tool name and a forged token.</p>
+        <p class="foot"><a href="projects/agent-policy-proxy/">Project page and video</a></p>
+      </li>
+      <li class="card">
         <div class="nothumb" aria-hidden="true">No video yet</div>
         <h3>AppSec Pipeline</h3>
         <p>One reusable GitHub Actions workflow that runs a secret scan, a dependency scan, a code scan and an SBOM build, with pinned free tools and no write access.</p>
