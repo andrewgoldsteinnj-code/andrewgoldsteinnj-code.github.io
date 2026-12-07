@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Hardened MCP Server | Andrew Goldstein</title>
+<meta name="description" content="A small tool server for AI agents where every client has its own key and a short tool list, and everything else is refused and logged.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231e3a8a'/%3E%3Ctext x='16' y='22' font-family='sans-serif' font-size='15' font-weight='700' fill='%23ffffff' text-anchor='middle'%3EAG%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../project.css">
+</head>
+<body>
+<main>
+  <p class="back"><a href="../../#projects">Back to all projects</a></p>
+  <h1>Hardened MCP Server</h1>
+  <p class="tldr"><strong>TL;DR</strong> A small tool server for AI agents where every client has its own key and a short tool list, and everything else is refused and logged.</p>
+  <figure class="video">
+    <video controls preload="none" poster="poster.png" width="1280" height="720">
+      <source src="walkthrough.mp4" type="video/mp4">
+      <track kind="captions" src="walkthrough.vtt" srclang="en" label="English" default>
+      Your browser can't play this video.
+    </video>
+  </figure>
+  <div class="body">
+  <section><h2>Situation</h2><p>Agents call tools through servers like this one, and a note an agent reads can carry a hidden instruction. Labelling text as untrusted doesn't stop a model from obeying it. A missing tool does.</p></section>
+  <section><h2>What I built</h2><p>The server runs on the local machine only. Each client has a key and a list of tools it may call. A reader can list and read notes. An editor can also add one. Input is checked strictly, and every call writes one audit line that keeps a hash of the arguments, so a secret in a request never lands in a file.</p><p>A client-side check compares each tool the server lists against a lock file of approved hashes, which catches a server that quietly changes a tool.</p></section>
+  <section><h2>Result</h2><p>In the recording, a note holds a planted instruction to write. The reader obeys, the server refuses, and the log shows it. A path that climbs out of the notes folder, an unknown tool and an unknown key all fail the same way. Changing one hash in a copy of the lock file makes the client check fail, as it would for an edited tool. Eleven controls were broken on purpose during development, and each break made at least one test fail.</p></section>
+  </div>
+  <footer>
+    <p>The notes and clients are fictional samples. It runs on this computer only, without encryption. The voice in the video is synthetic.</p>
+    <p>Built with Claude Code and reviewed by Andrew Goldstein.</p>
+  </footer>
+</main>
+</body>
+</html>

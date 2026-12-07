@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
+<title>AI Governance Workbench | Andrew Goldstein</title>
+<meta name="description" content="A small web app that decides whether an AI tool can be used at work. It records who asked, how risky the vendor is, who approved it and why, in a log that shows any edit.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231e3a8a'/%3E%3Ctext x='16' y='22' font-family='sans-serif' font-size='15' font-weight='700' fill='%23ffffff' text-anchor='middle'%3EAG%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../project.css">
+</head>
+<body>
+<main>
+  <p class="back"><a href="../../#projects">Back to all projects</a></p>
+  <h1>AI Governance Workbench</h1>
+  <p class="tldr"><strong>TL;DR</strong> A small web app that decides whether an AI tool can be used at work. It records who asked, how risky the vendor is, who approved it and why, in a log that shows any edit.</p>
+  <figure class="video">
+    <video controls preload="none" poster="poster.png" width="1280" height="720">
+      <source src="walkthrough.mp4" type="video/mp4">
+      <track kind="captions" src="walkthrough.vtt" srclang="en" label="English" default>
+      Your browser can't play this video.
+    </video>
+  </figure>
+  <div class="body">
+  <section><h2>Situation</h2><p>Teams pick up AI tools faster than anyone reviews them. Approvals end up in email threads, with no record of who said yes or on what evidence.</p></section>
+  <section><h2>What I built</h2><p>A requester says what data the tool will see and what it can do, and that sets a first risk tier. A separate reviewer answers 34 vendor questions from the vendor's evidence. The vendor score and the intake tier are combined and the higher one wins. Any unmet hard stop forces High.</p><p>The approval rules live in code, not in a policy document. A requester can't approve their own request. The reviewer who assessed a High tier request can't approve it either, and a High approval needs a written risk acceptance. Approved tools go into an inventory with a review date, six months out for High. Every step is logged, refusals included, and each log row holds the hash of the row before it, so a change in the middle breaks the chain.</p></section>
+  <section><h2>Result</h2><p>The recording follows one request from intake to approval, then shows three attempts the app refuses and the audit trail behind all of it.</p><p>A separate reviewer read the sign-in code and tried forged tokens against it. None worked, and four low-severity issues were fixed. That was a code read, not a formal audit.</p></section>
+  </div>
+  <footer>
+    <p>Every person and vendor is fictional. The voice in the video is synthetic.</p>
+    <p>Built with Claude Code and reviewed by Andrew Goldstein.</p>
+  </footer>
+</main>
+</body>
+</html>

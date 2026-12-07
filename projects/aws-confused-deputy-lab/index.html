@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
+<title>AWS Confused Deputy Lab | Andrew Goldstein</title>
+<meta name="description" content="Shows how an AI agent with an AWS role gets tricked into using another customer&#x27;s access, and the two conditions that stop it.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231e3a8a'/%3E%3Ctext x='16' y='22' font-family='sans-serif' font-size='15' font-weight='700' fill='%23ffffff' text-anchor='middle'%3EAG%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../project.css">
+</head>
+<body>
+<main>
+  <p class="back"><a href="../../#projects">Back to all projects</a></p>
+  <h1>AWS Confused Deputy Lab</h1>
+  <p class="tldr"><strong>TL;DR</strong> Shows how an AI agent with an AWS role gets tricked into using another customer's access, and the two conditions that stop it.</p>
+  <figure class="video">
+    <video controls preload="none" poster="poster.png" width="1280" height="720">
+      <source src="walkthrough.mp4" type="video/mp4">
+      <track kind="captions" src="walkthrough.vtt" srclang="en" label="English" default>
+      Your browser can't play this video.
+    </video>
+  </figure>
+  <div class="body">
+  <section><h2>Situation</h2><p>A software vendor reads each customer's data through a role the customer creates. If that role trusts the vendor's whole account, one customer can point the vendor's agent at another customer's role.</p></section>
+  <section><h2>What I built</h2><p>The lab walks through the attack and the fix. In the vulnerable setup, Alder's trust policy accepts the vendor's account with no condition. Another customer, Birch Freight, registers Alder's role as its own, and the vendor's agent reads Alder's ledger. The fix adds two conditions: the caller must present that customer's own external ID, and the session must be tagged with that customer's name. Either one alone stops this attack.</p></section>
+  <section><h2>Result</h2><p>The lab runs five attacks, including a prompt injection and a cross-service call. All five leak data in the vulnerable setup and all five are blocked in the fixed one. The three normal flows work in both, so the fix doesn't break real use. Removing one control at a time shows which control stops which attack. The refused call in the log is the signal a detection rule would watch for.</p></section>
+  </div>
+  <footer>
+    <p>This is a model of AWS, not AWS, and it hasn't been checked against a real account. All names are made-up samples. The agent is a script built to be fooled. The voice in the video is synthetic.</p>
+    <p>Built with Claude Code and reviewed by Andrew Goldstein.</p>
+  </footer>
+</main>
+</body>
+</html>
