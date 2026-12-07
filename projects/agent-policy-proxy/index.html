@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Agent Policy Proxy | Andrew Goldstein</title>
+<meta name="description" content="A small Go service between an AI agent and its tool server that checks the token, asks a policy, logs the call, and only then passes it on.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231e3a8a'/%3E%3Ctext x='16' y='22' font-family='sans-serif' font-size='15' font-weight='700' fill='%23ffffff' text-anchor='middle'%3EAG%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../project.css">
+</head>
+<body>
+<main>
+  <p class="back"><a href="../../#projects">Back to all projects</a></p>
+  <h1>Agent Policy Proxy</h1>
+  <p class="tldr"><strong>TL;DR</strong> A small Go service between an AI agent and its tool server that checks the token, asks a policy, logs the call, and only then passes it on.</p>
+  <figure class="video">
+    <video controls preload="none" poster="poster.png" width="1280" height="720">
+      <source src="walkthrough.mp4" type="video/mp4">
+      <track kind="captions" src="walkthrough.vtt" srclang="en" label="English" default>
+      Your browser can't play this video.
+    </video>
+  </figure>
+  <div class="body">
+  <section><h2>Situation</h2><p>If the only thing stopping an agent from a risky tool is the tool server's own code, every server has to get that right. A separate check in front of the server keeps the rule in one place, in any language.</p></section>
+  <section><h2>What I built</h2><p>Every tool call goes to the proxy over gRPC. It checks the token (RS256, issuer, audience, expiry), looks the agent and tool up in a Cedar policy, writes the audit line, and only then forwards the call. Tool names must match exactly, so a hidden character or a look-alike letter makes an unknown tool. Anything it cannot decide is refused, including a call whose audit line cannot be written.</p><p>It reuses the policy file from my Agent Identity Lab and writes the same audit lines, so that lab's detection rules read its log.</p></section>
+  <section><h2>Result</h2><p>In the recording, a researcher searches, reads and the writer publishes, and all three are allowed. Then a fooled researcher tries to publish five ways, with the plain call, a hidden character, a look-alike letter, a borrowed identity and a tool that does not exist, and each is refused. A call with no token and one with a forged token are refused too. The audit log has ten lines, three allowed and seven refused. 76 Go tests pass in the run that made the video.</p></section>
+  </div>
+  <footer>
+    <p>The agent is a script, the sample tools are fictional, and the token issuer is a stand-in made for the demo. The interface is shaped after MCP but is not the MCP gRPC transport.</p>
+    <p>Built with Claude Code and reviewed by Andrew Goldstein.</p>
+  </footer>
+</main>
+</body>
+</html>

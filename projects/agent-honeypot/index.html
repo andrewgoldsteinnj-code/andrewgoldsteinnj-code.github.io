@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Agent Honeypot | Andrew Goldstein</title>
+<meta name="description" content="Decoy tools for AI agents that log every call and mark the fake values they hand out, so a leak can be traced.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231e3a8a'/%3E%3Ctext x='16' y='22' font-family='sans-serif' font-size='15' font-weight='700' fill='%23ffffff' text-anchor='middle'%3EAG%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../project.css">
+</head>
+<body>
+<main>
+  <p class="back"><a href="../../#projects">Back to all projects</a></p>
+  <h1>Agent Honeypot</h1>
+  <p class="tldr"><strong>TL;DR</strong> Decoy tools for AI agents that log every call and mark the fake values they hand out, so a leak can be traced.</p>
+  <figure class="video">
+    <video controls preload="none" poster="poster.png" width="1280" height="720">
+      <source src="walkthrough.mp4" type="video/mp4">
+      <track kind="captions" src="walkthrough.vtt" srclang="en" label="English" default>
+      Your browser can't play this video.
+    </video>
+  </figure>
+  <div class="body">
+  <section><h2>Situation</h2><p>A hijacked agent may reach for tools it was never given, like cloud credentials. A normal agent has no reason to touch them, so any call is a signal. The harder question is whether a stolen value left the machine.</p></section>
+  <section><h2>What I built</h2><p>A small tool server over localhost offers five decoy tools and logs every call as one alert line, with arguments hashed and cut so a secret never lands in a file. The fake keys and hostnames it returns each carry a unique id. A checker then looks for those ids in tool calls, DNS lines and outbound request logs, including values encoded once or split in two.</p><p>Five detection rules cover the alert log and the checker's findings, and they are converted for Splunk, Elastic and Microsoft Sentinel.</p></section>
+  <section><h2>Result</h2><p>In the recording, a scripted agent takes credentials from a decoy and tries to send the key out. The same id turns up in a tool call, an outbound request and a DNS lookup, and two rules fire. Across 18 attack cases the rules catch 15. The three misses are a key encoded twice, reversed, or split into three pieces. They stay in the set on purpose. In 6 ordinary workflows there were no false alarms, which is a small sample.</p></section>
+  </div>
+  <footer>
+    <p>The agent is a script built to fall for injected instructions, so the numbers show the tripwires fire when touched, not how often a real model reaches for a decoy. The network log lines are written by the test setup. Caller names are unverified. Localhost only.</p>
+    <p>Built with Claude Code and reviewed by Andrew Goldstein.</p>
+  </footer>
+</main>
+</body>
+</html>
