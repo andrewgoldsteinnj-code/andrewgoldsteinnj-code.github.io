@@ -28,6 +28,9 @@
   <section><h2>Situation</h2><p>Before a business buys an AI tool, someone has to ask the vendor the right questions. Generic security questionnaires miss what matters for products that take actions on their own.</p></section>
   <section><h2>What I built</h2><p>The questions cover seven areas, such as training on your data, which tools an agent may use and whether every tool call is logged. Some are hard stops that must be fixed or formally accepted before approval. The scorer is one small Python file with no packages. It combines weighted answers and hard stops into a tier and prints a report with the vendor's own note beside each hard stop. Framework references were checked against the NIST text.</p></section>
   <section><h2>Result</h2><p>In the recording, a fictional agent platform called Scout answers that training is only partly off, tools are on for every agent, and only final messages are logged. It rates High, at about 60% weighted risk, with its hard stops listed. Agent and tool permissions is the worst area at 89%. A fictional meeting summarizer that takes no actions rates Medium with no hard stops.</p></section>
+  <ul class="links">
+    <li><a href="https://github.com/andrewgoldsteinnj-code/ai-vendor-risk" rel="noopener">Code on GitHub</a></li>
+  </ul>
   </div>
   <footer>
     <p>Both vendors are fictional. The weights, tiers and hard stops are one person's judgment and haven't been calibrated against real reviews. A vendor's yes is a claim, and the tool doesn't check evidence. The voice in the video is synthetic.</p>
