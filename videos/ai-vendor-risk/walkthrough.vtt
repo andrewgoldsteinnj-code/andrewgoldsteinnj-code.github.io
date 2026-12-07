@@ -1,0 +1,124 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:06.396
+Before a business buys an AI tool, someone has to
+ask the vendor the right questions.
+
+2
+00:00:06.396 --> 00:00:13.032
+This is a questionnaire and a scorer for AI vendors,
+especially ones whose product can take actions.
+
+3
+00:00:13.032 --> 00:00:15.765
+Both vendors in this demo are fictional.
+
+4
+00:00:16.665 --> 00:00:19.828
+There are thirty four
+questions in seven areas.
+
+5
+00:00:19.828 --> 00:00:24.574
+Every question is written so that yes
+is the lower risk answer.
+
+6
+00:00:24.574 --> 00:00:29.715
+Some are hard stops, which must be fixed or
+formally accepted before approval.
+
+7
+00:00:29.715 --> 00:00:30.901
+Here are three.
+
+8
+00:00:30.901 --> 00:00:38.415
+Training on your data, limits on which tools an
+agent can use, and a log of every tool call.
+
+9
+00:00:39.321 --> 00:00:43.665
+Here is how a fictional agent
+platform called Scout answered.
+
+10
+00:00:43.665 --> 00:00:48.009
+Training is only partly off, and
+not in the contract.
+
+11
+00:00:48.009 --> 00:00:50.615
+Tools are on for every agent.
+
+12
+00:00:50.615 --> 00:00:54.091
+Only final messages are
+logged, not tool calls.
+
+13
+00:00:54.999 --> 00:00:58.910
+The scorer is one small Python
+file with no packages.
+
+14
+00:00:58.910 --> 00:01:04.777
+It rates Scout high, because of the hard stops,
+at about sixty percent weighted risk.
+
+15
+00:01:04.777 --> 00:01:08.689
+Each hard stop is listed with
+the vendor's own note.
+
+16
+00:01:09.597 --> 00:01:12.766
+The report also shows risk by area.
+
+17
+00:01:12.766 --> 00:01:17.747
+Agent and tool permissions is the
+worst, at eighty nine percent.
+
+18
+00:01:17.747 --> 00:01:20.012
+Model and training comes next.
+
+19
+00:01:20.916 --> 00:01:27.921
+For contrast, a fictional meeting summarizer that takes
+no actions rates medium, with no hard stops.
+
+20
+00:01:28.823 --> 00:01:35.545
+The tests pass, and one of them checks that the
+example reports match what the scorer produces.
+
+21
+00:01:35.545 --> 00:01:39.499
+Each framework subcategory used was
+read in the NIST text.
+
+22
+00:01:39.499 --> 00:01:42.662
+Which one best fits a
+question is judgment.
+
+23
+00:01:43.578 --> 00:01:44.430
+The limits.
+
+24
+00:01:44.430 --> 00:01:52.101
+The weights, tiers and hard stops are one person's judgment,
+and have not been calibrated against real reviews.
+
+25
+00:01:52.101 --> 00:01:57.642
+A vendor's yes is a claim, and this
+tool does not check evidence.
+
+26
+00:01:57.642 --> 00:01:59.772
+It is not legal advice.
