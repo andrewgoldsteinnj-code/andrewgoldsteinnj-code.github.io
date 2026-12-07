@@ -28,6 +28,9 @@
   <section><h2>Situation</h2><p>Teams pick up AI tools faster than anyone reviews them. Approvals end up in email threads, with no record of who said yes or on what evidence.</p></section>
   <section><h2>What I built</h2><p>A requester says what data the tool will see and what it can do, and that sets a first risk tier. A separate reviewer answers 34 vendor questions from the vendor's evidence. The vendor score and the intake tier are combined and the higher one wins. Any unmet hard stop forces High.</p><p>The approval rules live in code, not in a policy document. A requester can't approve their own request. The reviewer who assessed a High tier request can't approve it either, and a High approval needs a written risk acceptance. Approved tools go into an inventory with a review date, six months out for High. Every step is logged, refusals included, and each log row holds the hash of the row before it, so a change in the middle breaks the chain.</p></section>
   <section><h2>Result</h2><p>The recording follows one request from intake to approval, then shows three attempts the app refuses and the audit trail behind all of it.</p><p>A separate reviewer read the sign-in code and tried forged tokens against it. None worked, and four low-severity issues were fixed. That was a code read, not a formal audit.</p></section>
+  <ul class="links">
+    <li><a href="https://github.com/andrewgoldsteinnj-code/ai-governance-workbench" rel="noopener">Code on GitHub</a></li>
+  </ul>
   </div>
   <footer>
     <p>Every person and vendor is fictional. The voice in the video is synthetic.</p>
