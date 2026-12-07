@@ -184,64 +184,53 @@
         <span class="status pub">Public code</span>
         <h3>Agent Identity Lab</h3>
         <p>Two AI agents each get their own short-lived token, and a tool server denies anything not on that agent's list. One document the researcher reads carries a planted instruction to publish; the call is denied and logged.</p>
-        <p class="result"><strong>941 automated tests pass.</strong> 13 prompt injection cases each run end to end and must stay blocked. The identity provider is simulated, not a real one.</p>
+        <p class="result"><strong>13 prompt injection cases each run end to end and all end in a denial.</strong> The identity provider is simulated OIDC, not a real one.</p>
         <p class="foot"><a href="https://github.com/andrewgoldsteinnj-code/agent-identity-lab" rel="noopener">Code</a> · <a href="demos/identity-lab-replay.html">Replay of a real run</a> · <a href="demos/policy-gate.html">Try the tool gate</a> · <a href="projects/agent-identity-lab/">Project page and video</a></p>
       </li>
       <li class="card">
-        <span class="status ">Code coming soon</span>
         <h3>Agent Blast Radius Analyzer</h3>
         <p>Describe an agent's tools and credentials in a small file. The page, which runs only in your browser, shows what a fooled agent could reach and the fewest permission cuts that stop it.</p>
-        <p class="result"><strong>50 tests pass.</strong> On the sample inbox assistant the risk score goes from 75 (critical) to 30 (medium) after removing one tool, send_email. Samples are fictional.</p>
-        <p class="foot">Public repo planned. No link yet. · <a href="projects/agent-blast-radius/">Project page and video</a></p>
+        <p class="result"><strong>On the sample inbox assistant the risk score goes from 75 (critical) to 30 (medium)</strong> after removing one tool, send_email. Samples are fictional.</p>
+        <p class="foot"><a href="projects/agent-blast-radius/">Project page and video</a></p>
       </li>
       <li class="card">
-        <span class="status ">Code coming soon</span>
         <h3>AI Incident Tabletop Pack</h3>
         <p>Four 90 minute exercises for a security team, such as a poisoned supplier document that makes an agent email customer data out, plus a runbook and an after-action template.</p>
-        <p class="result"><strong>4 scenarios, 1 runbook, 12 tests.</strong> Framework IDs are checked against their sources, and the pack says which ones were only confirmed through secondary guides.</p>
-        <p class="foot">Public repo planned. No link yet.</p>
+        <p class="result"><strong>4 scenarios and 1 runbook.</strong> Framework IDs are checked against their sources, and the pack says which ones were only confirmed through secondary guides.</p>
       </li>
       <li class="card">
-        <span class="status ">Code coming soon</span>
         <h3>AI Vendor Risk Questionnaire</h3>
         <p>34 questions for deciding whether to approve an AI vendor, each phrased so that yes is the lower-risk answer, with a scorer and sample reports.</p>
-        <p class="result"><strong>28 tests pass.</strong> The fictional sample vendor scores High with 60.1% weighted risk and four hard stops. Weights are one person's judgment and not yet calibrated.</p>
-        <p class="foot">Public repo planned. No link yet. · <a href="projects/ai-vendor-risk/">Project page and video</a></p>
+        <p class="result"><strong>The fictional sample vendor scores High</strong> with 60.1% weighted risk and four hard stops. Weights are one person's judgment and not yet calibrated.</p>
+        <p class="foot"><a href="projects/ai-vendor-risk/">Project page and video</a></p>
       </li>
       <li class="card">
-        <span class="status ">Code coming soon</span>
         <h3>Hardened MCP Server and Skills</h3>
         <p>A small MCP server over fictional notes with per-client keys, deny-by-default tools, input checks and an audit line for every call, plus three Claude skills for agent security work.</p>
-        <p class="result"><strong>136 tests pass.</strong> The demo makes 8 calls and writes 8 audit lines, including a blocked path traversal and an unknown tool.</p>
-        <p class="foot">Public repo planned. No link yet. · <a href="projects/agent-mcp-hardened/">Project page and video</a></p>
+        <p class="result"><strong>The demo makes 8 calls and writes 8 audit lines,</strong> including a blocked path traversal and an unknown tool.</p>
+        <p class="foot"><a href="projects/agent-mcp-hardened/">Project page and video</a></p>
       </li>
       <li class="card">
-        <span class="status ">Code coming soon</span>
         <h3>AppSec Pipeline</h3>
         <p>One reusable GitHub Actions workflow that runs a secret scan, a dependency scan, a code scan and an SBOM build, with pinned free tools and no write access.</p>
-        <p class="result"><strong>160 tests pass.</strong> Every downloaded tool is checked against a pinned hash before it runs.</p>
-        <p class="foot">Public repo planned. No link yet.</p>
+        <p class="result"><strong>Every downloaded tool is checked against a pinned hash before it runs.</strong></p>
       </li>
       <li class="card">
-        <span class="status ">Code coming soon</span>
         <h3>AWS Confused Deputy Lab</h3>
         <p>Shows how an AI agent with an AWS role can be tricked into using another customer's access, and the IAM controls that stop it. It runs locally on a model of AWS, with no real account.</p>
-        <p class="result"><strong>5 attack cases leak in the vulnerable setup and are blocked in the fixed one.</strong> 80 tests pass. Not yet checked against a real AWS account.</p>
-        <p class="foot">Public repo planned. No link yet. · <a href="projects/aws-confused-deputy-lab/">Project page and video</a></p>
+        <p class="result"><strong>5 attack cases leak in the vulnerable setup and are blocked in the fixed one.</strong> Not yet checked against a real AWS account.</p>
+        <p class="foot"><a href="projects/aws-confused-deputy-lab/">Project page and video</a></p>
       </li>
       <li class="card">
-        <span class="status ">Code coming soon</span>
         <h3>AI Governance Workbench</h3>
         <p>A small web app for approving AI tools: intake, vendor scoring, a decision with a written reason, an inventory with review dates, and a tamper-evident audit log.</p>
-        <p class="result"><strong>77 tests pass.</strong> Reviewers cannot approve their own requests. The Azure deploy script has not been run against a real Azure account.</p>
-        <p class="foot">Public repo planned. No link yet. · <a href="projects/ai-governance-workbench/">Project page and video</a></p>
+        <p class="result"><strong>Reviewers cannot approve their own requests.</strong> The Azure deploy script has not been run against a real Azure account.</p>
+        <p class="foot"><a href="projects/ai-governance-workbench/">Project page and video</a></p>
       </li>
       <li class="card">
-        <span class="status ">Code coming soon</span>
         <h3>AI for X Backbone</h3>
         <p>A rebuildable database of public US data for finding industries and jobs where AI is used least. Every raw file is recorded with its source and SHA-256 hash.</p>
-        <p class="result"><strong>96 industries, 1,016 occupations, 16 tests.</strong> Suppressed values stay empty, never zero.</p>
-        <p class="foot">Public repo planned. No link yet.</p>
+        <p class="result"><strong>96 industries and 1,016 occupations.</strong> Suppressed values stay empty, never zero.</p>
       </li>
     </ul>
     <figure class="arch">
