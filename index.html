@@ -47,7 +47,7 @@
   }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); font-size: 17px; line-height: 1.6; }
-  main { max-width: 960px; margin: 0 auto; padding: 72px 28px 56px; }
+  main { max-width: 1040px; margin: 0 auto; padding: 72px 28px 56px; }
   a { color: var(--link); text-underline-offset: 3px; }
   a:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; border-radius: 4px; }
 
@@ -80,7 +80,7 @@
     @keyframes show { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
   }
 
-  .body { max-width: 680px; }
+  .body { max-width: none; }
   section { margin: 0 0 52px; }
   h2 { font-size: 22px; font-weight: 600; letter-spacing: -0.01em; margin: 0 0 14px; }
   p { margin: 0 0 14px; }
@@ -94,7 +94,7 @@
   .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; padding: 0; list-style: none; }
   .chips li { font-size: 13px; color: var(--muted); border: 1px solid var(--line); padding: 2px 9px; border-radius: 999px; }
   .card .more { font-weight: 600; }
-  footer { color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); padding-top: 18px; max-width: 680px; }
+  footer { color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); padding-top: 18px; }
   @media (max-width: 820px), (orientation: landscape) and (max-height: 500px) {
     .hero { grid-template-columns: 1fr; gap: 32px; }
     .lede { max-width: none; }
@@ -114,7 +114,7 @@
   }
 
   .projects { max-width: none; }
-  .projects .intro { max-width: 680px; }
+  .projects .intro { max-width: none; }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; margin: 20px 0 0; padding: 0; list-style: none; }
   .grid .card { display: flex; flex-direction: column; height: 100%; }
   .card .result { color: var(--text); font-size: 15px; margin: 0 0 14px; }
