@@ -88,8 +88,7 @@
   ul.plain li { margin: 0 0 12px; }
   ul.plain strong { font-weight: 600; }
   .card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 22px 24px; }
-  .card h3 { margin: 0 0 6px; font-size: 19px; font-weight: 600; }
-  .card h3 a { color: var(--text); text-decoration: none; }
+  .card h3 { font-size: 19px; font-weight: 600; line-height: 1.3; }
   .card p { color: var(--muted); }
   .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; padding: 0; list-style: none; }
   .chips li { font-size: 13px; color: var(--muted); border: 1px solid var(--line); padding: 2px 9px; border-radius: 999px; }
@@ -115,13 +114,29 @@
 
   .projects { max-width: none; }
   .projects .intro { max-width: none; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; margin: 20px 0 0; padding: 0; list-style: none; }
-  .grid .card { display: flex; flex-direction: column; height: 100%; }
-  .card .result { color: var(--text); font-size: 15px; margin: 0 0 14px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px 16px; margin: 20px 0 0; padding: 0; list-style: none; }
+  .grid .card { display: flex; flex-direction: column; padding: 0; overflow: hidden; }
+  /* Each card spans five shared rows (picture, title, description, result, links) so every row lines up across a grid row. */
+  @supports (grid-template-rows: subgrid) {
+    .grid .card { display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 0; }
+  }
+  .grid .card > :not(.thumb):not(.nothumb) { margin-left: 22px; margin-right: 22px; }
+  .thumb, .nothumb { position: relative; display: block; aspect-ratio: 16 / 9; margin: 0 0 18px; background: #0a1424; border-bottom: 1px solid var(--line); }
+  .thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .thumb .play { position: absolute; left: 50%; top: 50%; width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 50%; background: rgba(10, 20, 36, 0.86); border: 2px solid #fff; display: grid; place-items: center; transition: transform 0.15s ease; }
+  .thumb .play svg { width: 22px; height: 22px; margin-left: 3px; fill: #fff; }
+  .thumb .dur { position: absolute; right: 8px; bottom: 8px; font-size: 12px; line-height: 1; padding: 4px 7px; border-radius: 4px; background: rgba(10, 20, 36, 0.86); color: #fff; font-family: var(--mono); }
+  @media (hover: hover) { .thumb:hover .play { transform: scale(1.08); } }
+  .thumb:focus-visible { outline: 3px solid var(--navy); outline-offset: -3px; border-radius: 0; }
+  .nothumb { display: grid; place-items: center; background: var(--bg); color: var(--muted); font-size: 13px; }
+  .card h3 { margin: 0 0 6px; }
+  .grid .card p { font-size: 15.5px; line-height: 1.55; }
+  .card h3 a { color: var(--link); text-decoration: none; }
+  .card h3 a:hover, .card h3 a:focus-visible { text-decoration: underline; }
+  .card .result { color: var(--text); margin: 0 0 14px; }
   .card .result strong { font-weight: 600; }
-  .card .foot { margin-top: auto; font-size: 14px; color: var(--muted); }
-  .status { display: inline-block; font-size: 12px; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); margin-bottom: 8px; }
-  .status.pub { border-color: var(--allow); color: var(--allow); }
+  .card .foot { margin-top: 0; margin-bottom: 0; padding-bottom: 22px; align-self: start; font-size: 14px; color: var(--muted); }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .arch { margin: 28px 0 0; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px; }
   .arch svg { width: 100%; height: auto; display: block; }
   .arch figcaption { font-size: 14px; color: var(--muted); margin-top: 10px; }
@@ -178,59 +193,70 @@
   <section class="projects" aria-labelledby="projects">
     <h2 id="projects">Projects</h2>
     <p class="intro">Nine small projects about keeping AI agents from doing what they should not. Each one has tests, a stated list of limits, and uses only fictional or public data. Every number below comes from that project's own tests or reports. Code is linked only where the repository is public.</p>
-    <p class="intro">Six of them have a page with a short video walkthrough (about 2 minutes, with captions).</p>
+    <p class="intro">Six of them have a page with a short video walkthrough (about 2 minutes, with captions). Click a picture or a title to open it.</p>
     <ul class="grid">
       <li class="card">
-        <span class="status pub">Public code</span>
-        <h3>Agent Identity Lab</h3>
+        <a class="thumb" href="projects/agent-identity-lab/"><img src="projects/agent-identity-lab/thumb.jpg" width="960" height="540" loading="lazy" alt="Terminal showing the demo run: the researcher's publish call is denied and the writer's publish call is allowed."><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z"/></svg></span><span class="dur" aria-hidden="true">1:53</span><span class="sr">Watch the Agent Identity Lab video walkthrough, 1:53</span></a>
+        <h3><a href="projects/agent-identity-lab/">Agent Identity Lab</a></h3>
         <p>Two AI agents each get their own short-lived token, and a tool server denies anything not on that agent's list. One document the researcher reads carries a planted instruction to publish; the call is denied and logged.</p>
         <p class="result"><strong>13 prompt injection cases each run end to end and all end in a denial.</strong> The identity provider is simulated OIDC, not a real one.</p>
-        <p class="foot"><a href="https://github.com/andrewgoldsteinnj-code/agent-identity-lab" rel="noopener">Code</a> · <a href="demos/identity-lab-replay.html">Replay of a real run</a> · <a href="demos/policy-gate.html">Try the tool gate</a> · <a href="projects/agent-identity-lab/">Project page and video</a></p>
+        <p class="foot"><a href="https://github.com/andrewgoldsteinnj-code/agent-identity-lab" rel="noopener">Code</a> · <a href="demos/identity-lab-replay.html">Replay of a real run</a> · <a href="demos/policy-gate.html">Try the tool gate</a></p>
       </li>
       <li class="card">
-        <h3>Agent Blast Radius Analyzer</h3>
+        <a class="thumb" href="projects/agent-blast-radius/"><img src="projects/agent-blast-radius/thumb.jpg" width="960" height="540" loading="lazy" alt="The analyzer page showing a critical risk score of 75 for a sample inbox assistant and a graph of what it can reach."><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z"/></svg></span><span class="dur" aria-hidden="true">1:43</span><span class="sr">Watch the Agent Blast Radius Analyzer video walkthrough, 1:43</span></a>
+        <h3><a href="projects/agent-blast-radius/">Agent Blast Radius Analyzer</a></h3>
         <p>Describe an agent's tools and credentials in a small file. The page, which runs only in your browser, shows what a fooled agent could reach and the fewest permission cuts that stop it.</p>
         <p class="result"><strong>On the sample inbox assistant the risk score goes from 75 (critical) to 30 (medium)</strong> after removing one tool, send_email. Samples are fictional.</p>
-        <p class="foot"><a href="projects/agent-blast-radius/">Project page and video</a></p>
+        <p class="foot"></p>
       </li>
       <li class="card">
+        <div class="nothumb" aria-hidden="true">No video yet</div>
         <h3>AI Incident Tabletop Pack</h3>
         <p>Four 90 minute exercises for a security team, such as a poisoned supplier document that makes an agent email customer data out, plus a runbook and an after-action template.</p>
         <p class="result"><strong>4 scenarios and 1 runbook.</strong> Framework IDs are checked against their sources, and the pack says which ones were only confirmed through secondary guides.</p>
+        <p class="foot"></p>
       </li>
       <li class="card">
-        <h3>AI Vendor Risk Questionnaire</h3>
+        <a class="thumb" href="projects/ai-vendor-risk/"><img src="projects/ai-vendor-risk/thumb.jpg" width="960" height="540" loading="lazy" alt="Terminal showing the first questionnaire questions, with the hard-stop questions marked."><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z"/></svg></span><span class="dur" aria-hidden="true">2:01</span><span class="sr">Watch the AI Vendor Risk Questionnaire video walkthrough, 2:01</span></a>
+        <h3><a href="projects/ai-vendor-risk/">AI Vendor Risk Questionnaire</a></h3>
         <p>34 questions for deciding whether to approve an AI vendor, each phrased so that yes is the lower-risk answer, with a scorer and sample reports.</p>
         <p class="result"><strong>The fictional sample vendor scores High</strong> with 60.1% weighted risk and four hard stops. Weights are one person's judgment and not yet calibrated.</p>
-        <p class="foot"><a href="projects/ai-vendor-risk/">Project page and video</a></p>
+        <p class="foot"></p>
       </li>
       <li class="card">
-        <h3>Hardened MCP Server and Skills</h3>
+        <a class="thumb" href="projects/agent-mcp-hardened/"><img src="projects/agent-mcp-hardened/thumb.jpg" width="960" height="540" loading="lazy" alt="Terminal showing an agent obeying a planted instruction in a note, then the server refusing the write tool."><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z"/></svg></span><span class="dur" aria-hidden="true">2:24</span><span class="sr">Watch the Hardened MCP Server and Skills video walkthrough, 2:24</span></a>
+        <h3><a href="projects/agent-mcp-hardened/">Hardened MCP Server and Skills</a></h3>
         <p>A small MCP server over fictional notes with per-client keys, deny-by-default tools, input checks and an audit line for every call, plus three Claude skills for agent security work.</p>
         <p class="result"><strong>The demo makes 8 calls and writes 8 audit lines,</strong> including a blocked path traversal and an unknown tool.</p>
-        <p class="foot"><a href="projects/agent-mcp-hardened/">Project page and video</a></p>
+        <p class="foot"></p>
       </li>
       <li class="card">
+        <div class="nothumb" aria-hidden="true">No video yet</div>
         <h3>AppSec Pipeline</h3>
         <p>One reusable GitHub Actions workflow that runs a secret scan, a dependency scan, a code scan and an SBOM build, with pinned free tools and no write access.</p>
         <p class="result"><strong>Every downloaded tool is checked against a pinned hash before it runs.</strong></p>
+        <p class="foot"></p>
       </li>
       <li class="card">
-        <h3>AWS Confused Deputy Lab</h3>
+        <a class="thumb" href="projects/aws-confused-deputy-lab/"><img src="projects/aws-confused-deputy-lab/thumb.jpg" width="960" height="540" loading="lazy" alt="Terminal showing the fixed trust policy that requires an external ID and a tenant tag."><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z"/></svg></span><span class="dur" aria-hidden="true">2:10</span><span class="sr">Watch the AWS Confused Deputy Lab video walkthrough, 2:10</span></a>
+        <h3><a href="projects/aws-confused-deputy-lab/">AWS Confused Deputy Lab</a></h3>
         <p>Shows how an AI agent with an AWS role can be tricked into using another customer's access, and the IAM controls that stop it. It runs locally on a model of AWS, with no real account.</p>
         <p class="result"><strong>5 attack cases leak in the vulnerable setup and are blocked in the fixed one.</strong> Not yet checked against a real AWS account.</p>
-        <p class="foot"><a href="projects/aws-confused-deputy-lab/">Project page and video</a></p>
+        <p class="foot"></p>
       </li>
       <li class="card">
-        <h3>AI Governance Workbench</h3>
+        <a class="thumb" href="projects/ai-governance-workbench/"><img src="projects/ai-governance-workbench/thumb.jpg" width="960" height="540" loading="lazy" alt="The workbench request page for a sample vendor, waiting for assessment."><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z"/></svg></span><span class="dur" aria-hidden="true">1:54</span><span class="sr">Watch the AI Governance Workbench video walkthrough, 1:54</span></a>
+        <h3><a href="projects/ai-governance-workbench/">AI Governance Workbench</a></h3>
         <p>A small web app for approving AI tools: intake, vendor scoring, a decision with a written reason, an inventory with review dates, and a tamper-evident audit log.</p>
         <p class="result"><strong>Reviewers cannot approve their own requests.</strong> The Azure deploy script has not been run against a real Azure account.</p>
-        <p class="foot"><a href="projects/ai-governance-workbench/">Project page and video</a></p>
+        <p class="foot"></p>
       </li>
       <li class="card">
+        <div class="nothumb" aria-hidden="true">No video yet</div>
         <h3>AI for X Backbone</h3>
         <p>A rebuildable database of public US data for finding industries and jobs where AI is used least. Every raw file is recorded with its source and SHA-256 hash.</p>
         <p class="result"><strong>96 industries and 1,016 occupations.</strong> Suppressed values stay empty, never zero.</p>
+        <p class="foot"></p>
       </li>
     </ul>
     <figure class="arch">

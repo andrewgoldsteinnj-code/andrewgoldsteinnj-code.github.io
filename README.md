@@ -5,6 +5,7 @@ Source for my personal page: https://andrewgoldsteinnj-code.github.io
 ## About this site
 - `projects/` has one page for each of six projects, with the walkthrough video (synthetic voice, closed captions) embedded on the page. Every page is static and has its own Content-Security-Policy.
 - Static HTML served by GitHub Pages: `index.html` plus two self-contained demo pages in `demos/`. No build step, no framework.
+- Each project card has a still frame from its video (`projects/*/thumb.jpg`, taken from `walkthrough.mp4`) that links to the project page, and the card title links there too. Cards line up row by row with CSS subgrid.
 - Project cards show a result only where it comes from that project's own tests or reports. A repo is linked only when it is public.
 - `demos/policy-gate.html` is a small in-browser copy of the Agent Identity Lab's tool rules, not the running lab. It sends nothing anywhere.
 - No analytics, cookies or tracking scripts. The only outside request is the IBM Plex
