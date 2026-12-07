@@ -7,6 +7,7 @@ Source for my personal page: https://andrewgoldsteinnj-code.github.io
 - Static HTML served by GitHub Pages: `index.html` plus two self-contained demo pages in `demos/`. No build step, no framework.
 - Each project card has a still frame from its video (`projects/*/thumb.jpg`, taken from `walkthrough.mp4`) that links to the project page, and the card title links there too. Cards line up row by row with CSS subgrid.
 - Project cards show a result only where it comes from that project's own tests or reports. A repo is linked only when it is public.
+- `demos/blast-radius/` is the Agent Blast Radius Analyzer's own browser build (compiled from that project's `src/` with `npm run build`, copied as is plus a back link). It runs only in your browser and has its own Content-Security-Policy that blocks network calls.
 - `demos/policy-gate.html` is a small in-browser copy of the Agent Identity Lab's tool rules, not the running lab. It sends nothing anywhere.
 - No analytics, cookies or tracking scripts. The only outside request is the IBM Plex
   font from Google Fonts.
