@@ -1,0 +1,106 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:04.014
+Which AI tools is your
+office already using?
+
+2
+00:00:04.014 --> 00:00:05.946
+This kit finds out.
+
+3
+00:00:05.946 --> 00:00:16.089
+Seven detection rules watch proxy, DNS and process logs for AI chat
+services, model APIs, model downloads and local model runtimes.
+
+4
+00:00:16.089 --> 00:00:20.920
+Everything here is synthetic, for a
+made-up fourteen person firm.
+
+5
+00:00:21.825 --> 00:00:23.700
+First, a proxy log.
+
+6
+00:00:23.700 --> 00:00:30.732
+Staff are using ChatGPT on personal accounts, and
+three requests raise the chat service rule.
+
+7
+00:00:30.732 --> 00:00:35.890
+The register lists ChatGPT as under
+review, so nothing hides it.
+
+8
+00:00:36.797 --> 00:00:38.393
+Now a clean log.
+
+9
+00:00:38.393 --> 00:00:44.780
+The firm pays for Copilot, and without the filter
+the rules would flag it three times.
+
+10
+00:00:44.780 --> 00:00:47.973
+With the approved tool filter,
+they say nothing.
+
+11
+00:00:47.973 --> 00:00:51.167
+That is what keeps the
+alerts worth reading.
+
+12
+00:00:52.073 --> 00:00:55.345
+Next, a large paste into an
+unapproved tool.
+
+13
+00:00:55.345 --> 00:01:01.890
+Four requests raise three rules, and the burst rule
+ties the uploads together into one alert.
+
+14
+00:01:01.890 --> 00:01:05.163
+This is the case the kit exists for.
+
+15
+00:01:06.069 --> 00:01:09.434
+Every decision goes in the
+approved tools register.
+
+16
+00:01:09.434 --> 00:01:14.481
+One tool is approved, one is under
+review, and one is denied.
+
+17
+00:01:14.481 --> 00:01:19.109
+A test fails if the register and the
+filters ever disagree.
+
+18
+00:01:20.013 --> 00:01:27.939
+The tests passed in the run that made this video, and every result on
+screen came from running the rules over the sample logs.
+
+19
+00:01:27.939 --> 00:01:33.223
+The logs are written by hand, so this shows
+the rules do what the tests say.
+
+20
+00:01:34.137 --> 00:01:40.037
+The logs are synthetic and the rules
+have not run in a live system.
+
+21
+00:01:40.037 --> 00:01:45.516
+The host list goes stale, and without TLS
+inspection only some rules work.
+
+22
+00:01:45.516 --> 00:01:47.202
+The voice is synthetic.

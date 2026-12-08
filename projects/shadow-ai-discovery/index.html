@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Shadow AI Discovery Kit | Andrew Goldstein</title>
+<meta name="description" content="Find out which AI tools a small office is already using, bring them into an approval process, and catch sensitive uploads to tools nobody approved.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231e3a8a'/%3E%3Ctext x='16' y='22' font-family='sans-serif' font-size='15' font-weight='700' fill='%23ffffff' text-anchor='middle'%3EAG%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../project.css">
+</head>
+<body>
+<main>
+  <p class="back"><a href="../../#projects">Back to all projects</a></p>
+  <h1>Shadow AI Discovery Kit</h1>
+  <p class="tldr"><strong>TL;DR</strong> Find out which AI tools a small office is already using, bring them into an approval process, and catch sensitive uploads to tools nobody approved.</p>
+  <figure class="video">
+    <video controls preload="none" poster="poster.png" width="1280" height="720">
+      <source src="walkthrough.mp4" type="video/mp4">
+      <track kind="captions" src="walkthrough.vtt" srclang="en" label="English" default>
+      Your browser can't play this video.
+    </video>
+  </figure>
+  <div class="body">
+  <section><h2>Situation</h2><p>People in a small office start using AI tools long before anyone approves them. Some of those tools are fine and some take pasted client data. The first problem is seeing which ones are in use.</p></section>
+  <section><h2>What I built</h2><p>Seven detection rules read proxy, DNS and Windows process logs for AI chat services, model APIs, model downloads and local model runtimes, and they are converted for Splunk, Elastic and Microsoft Sentinel. Each tool found goes through a one-page intake form and into an approved tools register. Approved tools go into a filter so the rules stop flagging them, and a test fails if the register and the filters disagree. A plain-language acceptable use policy and a 30-day playbook come with it.</p></section>
+  <section><h2>Result</h2><p>In the recording, the rules flag a personal ChatGPT account, stay quiet about the approved Copilot (3 hits without the filter, none with it), and raise three rules, including a burst correlation, on a large paste into an unapproved tool. 44 tests pass. The example is a made-up 14-person firm.</p></section>
+  </div>
+  <footer>
+    <p>The logs are written by hand, and the rules have not been run on real traffic or in a live SIEM. The thresholds are judgment calls and the host list needs a monthly look. The voice in the video is synthetic.</p>
+    <p>Built with Claude Code and reviewed by Andrew Goldstein.</p>
+  </footer>
+</main>
+</body>
+</html>
