@@ -9,7 +9,7 @@ Source for my personal page: https://andrewgoldsteinnj-code.github.io
 - Project cards show a result only where it comes from that project's own tests or reports. A repo is linked only when it is public.
 - `demos/blast-radius/` is the Agent Blast Radius Analyzer's own browser build (compiled from that project's `src/` with `npm run build`, copied as is plus a back link). It runs only in your browser and has its own Content-Security-Policy that blocks network calls.
 - `demos/policy-gate.html` is a small in-browser copy of the Agent Identity Lab's tool rules, not the running lab. It sends nothing anywhere.
-- No cookies. Visits are counted with GoatCounter (one script from gc.zgo.at, page counts only, no cookies, no cross-site tracking), set up in the home page and project pages. Replace `GC_CODE` with the GoatCounter site code if it changes. The other outside request is the IBM Plex font from Google Fonts.
+- No cookies and no visit counter. A counter (GoatCounter) was added with a placeholder site code and removed again until a real code exists. The only outside request is the IBM Plex font from Google Fonts.
 - Light and dark mode follow your device setting. The tool-call log in the header is a
   sample that shows the kinds of controls I build; it plays once on load and respects
   reduced-motion settings.

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
+<title>AI Incident Tabletop Pack | Andrew Goldstein</title>
+<meta name="description" content="Four 90 minute exercises for a security team handling incidents that involve AI agents, plus a runbook and an after-action template.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231e3a8a'/%3E%3Ctext x='16' y='22' font-family='sans-serif' font-size='15' font-weight='700' fill='%23ffffff' text-anchor='middle'%3EAG%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../project.css">
+</head>
+<body>
+<main>
+  <p class="back"><a href="../../#projects">Back to all projects</a></p>
+  <h1>AI Incident Tabletop Pack</h1>
+  <p class="tldr"><strong>TL;DR</strong> Four 90 minute exercises for a security team, such as a poisoned supplier document that makes an agent email customer data out, plus a runbook and an after-action template.</p>
+  <div class="body">
+  <section><h2>Situation</h2><p>Most incident response plans were written before companies gave AI agents tools and data access. A prompt injection that makes an agent send data out does not look like malware, and the first person to notice is often a business user, not the security team.</p></section>
+  <section><h2>What I built</h2><p>Four scenarios for one fictional company: a poisoned supplier document, a memory feature that leaks HR details, a poisoned wiki that sends employees to a fake VPN link, and a payment agent with too much permission. Each has a facilitator guide with timed injects and discussion questions. Scenario 1 also has a one-page player handout with no injects in it. A runbook covers triage, containment, evidence, recovery and lessons learned, and a template records the after-action report.</p><p>The technical side of scenario 1 matches the Agent Identity Lab demo, so a facilitator can show the attack and then the control.</p></section>
+  <section><h2>Result</h2><p>Four scenarios and one runbook, with framework references to NIST SP 800-61 Rev. 3, the OWASP Top 10 for LLM Applications 2025 and MITRE ATLAS. The references were checked on Dec 5, 2026. The OWASP numbers were confirmed through secondary guides, not the OWASP page itself, and the pack says so.</p></section>
+  <ul class="links">
+    <li><a href="https://github.com/andrewgoldsteinnj-code/ai-incident-tabletop" rel="noopener">Code on GitHub</a></li>
+  </ul>
+  </div>
+  <footer>
+    <p>Written by one person and not yet run with a real team, so the first run will change the timings. The company, people and systems are fictional.</p>
+    <p>Built with Claude Code and reviewed by Andrew Goldstein.</p>
+  </footer>
+</main>
+</body>
+</html>

@@ -201,8 +201,8 @@
 
   <section class="projects" aria-labelledby="projects">
     <h2 id="projects">Projects</h2>
-    <p class="intro">Eleven small projects about keeping AI agents from doing what they should not. Each one has tests, a stated list of limits, and uses only fictional or public data. Every number below comes from that project's own tests or reports. Code is linked only where the repository is public.</p>
-    <p class="intro">Eight of them have a page with a short video walkthrough (about 2 minutes, with captions). Click a picture to play the video, or a title to open the page.</p>
+    <p class="intro">Thirteen small projects about keeping AI agents from doing what they should not. Each one has tests, a stated list of limits, and uses only fictional or public data. Every number below comes from that project's own tests or reports. Code is linked only where the repository is public.</p>
+    <p class="intro">Nine of them have a short video walkthrough (about 2 minutes, with captions), and all but one have a project page. Click a picture to play a video, or a title to open the page.</p>
     <ul class="grid">
       <li class="card">
         <a class="thumb" href="projects/agent-identity-lab/"><img src="projects/agent-identity-lab/thumb.jpg" width="960" height="540" loading="lazy" alt="Terminal showing the demo run: the researcher's publish call is denied and the writer's publish call is allowed."><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z"/></svg></span><span class="dur" aria-hidden="true">1:53</span><span class="sr">Play the Agent Identity Lab video walkthrough, 1:53</span></a>
@@ -220,10 +220,10 @@
       </li>
       <li class="card">
         <div class="nothumb" aria-hidden="true">No video yet</div>
-        <h3><a href="https://github.com/andrewgoldsteinnj-code/ai-incident-tabletop" rel="noopener">AI Incident Tabletop Pack</a></h3>
+        <h3><a href="projects/ai-incident-tabletop/">AI Incident Tabletop Pack</a></h3>
         <p>Four 90 minute exercises for a security team, such as a poisoned supplier document that makes an agent email customer data out, plus a runbook and an after-action template.</p>
         <p class="result"><strong>4 scenarios and 1 runbook.</strong> Framework IDs are checked against their sources, and the pack says which ones were only confirmed through secondary guides.</p>
-        <p class="foot"><a href="https://github.com/andrewgoldsteinnj-code/ai-incident-tabletop" rel="noopener">View the code</a></p>
+        <p class="foot"><a href="projects/ai-incident-tabletop/">Read the project page</a> · <a href="https://github.com/andrewgoldsteinnj-code/ai-incident-tabletop" rel="noopener">View the code</a></p>
       </li>
       <li class="card">
         <a class="thumb" href="projects/ai-vendor-risk/"><img src="projects/ai-vendor-risk/thumb.jpg" width="960" height="540" loading="lazy" alt="Terminal showing the first questionnaire questions, with the hard-stop questions marked."><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z"/></svg></span><span class="dur" aria-hidden="true">2:01</span><span class="sr">Play the AI Vendor Risk Questionnaire video walkthrough, 2:01</span></a>
@@ -262,10 +262,10 @@
       </li>
       <li class="card">
         <div class="nothumb" aria-hidden="true">No video yet</div>
-        <h3><a href="https://github.com/andrewgoldsteinnj-code/appsec-pipeline" rel="noopener">AppSec Pipeline</a></h3>
+        <h3><a href="projects/appsec-pipeline/">AppSec Pipeline</a></h3>
         <p>One reusable GitHub Actions workflow that runs a secret scan, a dependency scan, a code scan and an SBOM build, with pinned free tools and no write access.</p>
         <p class="result"><strong>Every downloaded tool is checked against a pinned hash before it runs.</strong></p>
-        <p class="foot"><a href="https://github.com/andrewgoldsteinnj-code/appsec-pipeline" rel="noopener">View the code</a></p>
+        <p class="foot"><a href="projects/appsec-pipeline/">Read the project page</a> · <a href="https://github.com/andrewgoldsteinnj-code/appsec-pipeline" rel="noopener">View the code</a></p>
       </li>
       <li class="card">
         <a class="thumb" href="projects/aws-confused-deputy-lab/"><img src="projects/aws-confused-deputy-lab/thumb.jpg" width="960" height="540" loading="lazy" alt="Terminal showing the fixed trust policy that requires an external ID and a tenant tag."><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z"/></svg></span><span class="dur" aria-hidden="true">2:10</span><span class="sr">Play the AWS Confused Deputy Lab video walkthrough, 2:10</span></a>
@@ -280,6 +280,13 @@
         <p>A small web app for approving AI tools: intake, vendor scoring, a decision with a written reason, an inventory with review dates, and a tamper-evident audit log.</p>
         <p class="result"><strong>Reviewers cannot approve their own requests.</strong> The Azure deploy script has not been run against a real Azure account.</p>
         <p class="foot"><a href="projects/ai-governance-workbench/">Read the project page</a></p>
+      </li>
+      <li class="card">
+        <div class="nothumb" aria-hidden="true">No video yet</div>
+        <h3><a href="projects/ai-eval-harness/">AI Eval Harness</a></h3>
+        <p>Security tests for LLM apps and agents, built on Inspect, with suites for prompt injection, runaway cost, context handling and the Agent Identity Lab.</p>
+        <p class="result"><strong>Four suites, a cost report and a comparison table.</strong> Real runs so far use two small local models, once each.</p>
+        <p class="foot"><a href="projects/ai-eval-harness/">Read the project page</a> · Not public yet</p>
       </li>
       <li class="card">
         <div class="nothumb" aria-hidden="true">No video yet</div>
@@ -320,7 +327,6 @@
   </div>
   <footer>
     <p>Last updated November 2026.</p>
-    <p>Visits are counted with GoatCounter, without cookies, and nothing is used to follow you to other sites.</p>
   </footer>
 </main>
 <script>
@@ -348,6 +354,5 @@ document.querySelectorAll('a.thumb').forEach(function (a) {
   a.addEventListener('keydown', play);
 });
 </script>
-<script data-goatcounter="https://GC_CODE.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
