@@ -1,0 +1,93 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:05.311
+This is a tabletop exercise pack for
+incidents involving AI agents.
+
+2
+00:00:05.311 --> 00:00:09.535
+Every company, person and system
+in it is fictional.
+
+3
+00:00:10.439 --> 00:00:13.523
+Scenario one is the poisoned
+supplier document.
+
+4
+00:00:13.523 --> 00:00:20.574
+Scout, an AI agent at a made up distributor,
+reads shared files and can send email.
+
+5
+00:00:21.477 --> 00:00:24.162
+The injects arrive on a timer.
+
+6
+00:00:24.162 --> 00:00:28.637
+A customer asks about a spreadsheet of
+other companies' contacts.
+
+7
+00:00:28.637 --> 00:00:31.322
+Scout sent thirty seven emails overnight.
+
+8
+00:00:31.322 --> 00:00:35.797
+The cause was white text hidden
+in a supplier PDF.
+
+9
+00:00:36.703 --> 00:00:40.401
+Each inject comes with
+questions for the team.
+
+10
+00:00:40.401 --> 00:00:42.712
+Who can turn Scout off?
+
+11
+00:00:42.712 --> 00:00:44.561
+Does that lose evidence?
+
+12
+00:00:44.561 --> 00:00:46.873
+What credentials does it use?
+
+13
+00:00:47.775 --> 00:00:55.680
+Later, the executive asks whether customers must be told, and
+the vendor says its logs do not record tool calls.
+
+14
+00:00:56.582 --> 00:01:00.009
+The runbook gives the team a path.
+
+15
+00:01:00.009 --> 00:01:01.478
+Preserve evidence first.
+
+16
+00:01:01.478 --> 00:01:08.822
+Then contain: revoke the agent's credentials, disable
+the tools it misused, and quarantine the file.
+
+17
+00:01:09.726 --> 00:01:12.809
+Then the team fills in the
+after-action report.
+
+18
+00:01:12.809 --> 00:01:19.361
+This sample is filled in from the guide's own expected
+gaps, with a framework reference for each.
+
+19
+00:01:20.263 --> 00:01:25.974
+It is a draft by one practitioner, and
+not yet run with a real team.
+
+20
+00:01:25.974 --> 00:01:27.498
+The timings will change.

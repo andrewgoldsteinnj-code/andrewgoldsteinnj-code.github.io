@@ -1,0 +1,66 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:02.700
+This is the AI for X Backbone.
+
+2
+00:00:02.700 --> 00:00:09.986
+It is a database of public US data, built to help find
+industries and jobs where AI is used least.
+
+3
+00:00:09.986 --> 00:00:13.265
+The sample rows in this video are made up.
+
+4
+00:00:14.171 --> 00:00:16.218
+The database can be rebuilt.
+
+5
+00:00:16.218 --> 00:00:26.456
+Every raw file is recorded with its source and a SHA-256 hash, so a
+later rebuild can show that it started from the same files.
+
+6
+00:00:27.359 --> 00:00:30.599
+Here is a made up sample of one record.
+
+7
+00:00:30.599 --> 00:00:35.279
+It holds a file name, where the file
+came from, and its hash.
+
+8
+00:00:35.279 --> 00:00:37.799
+If the file changes, the hash changes.
+
+9
+00:00:38.700 --> 00:00:43.806
+The database covers ninety six industries and
+one thousand sixteen occupations.
+
+10
+00:00:43.806 --> 00:00:47.985
+Those are counts of what it
+holds, not findings.
+
+11
+00:00:48.886 --> 00:00:53.379
+When a public source hides a number,
+the database leaves it empty.
+
+12
+00:00:53.379 --> 00:00:58.621
+It never turns it into zero, because zero
+would claim that nothing was there.
+
+13
+00:00:59.521 --> 00:01:05.089
+The code is not public yet, so this video
+shows the idea with made up rows.
+
+14
+00:01:05.089 --> 00:01:11.006
+The counts show what the database holds, and they are
+not conclusions about where AI is used.

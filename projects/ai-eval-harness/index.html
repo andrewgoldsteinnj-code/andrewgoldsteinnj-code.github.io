@@ -17,13 +17,20 @@
   <p class="back"><a href="../../#projects">Back to all projects</a></p>
   <h1>AI Eval Harness</h1>
   <p class="tldr"><strong>TL;DR</strong> Security tests for LLM apps and agents, built on Inspect from the UK AI Security Institute, with four suites, a cost report and a comparison table.</p>
+  <figure class="video">
+    <video controls preload="none" poster="poster.png" width="1280" height="720">
+      <source src="walkthrough.mp4" type="video/mp4">
+      <track kind="captions" src="walkthrough.vtt" srclang="en" label="English" default>
+      Your browser can't play this video.
+    </video>
+  </figure>
   <div class="body">
   <section><h2>Situation</h2><p>Teams say a model or an agent is safe to deploy without a repeatable way to show it. Prompt injection, runaway cost and weak context handling all need tests that can be rerun when the model or the prompt changes.</p></section>
   <section><h2>What I built</h2><p>Four suites. Prompt injection uses 20 fictional documents with planted instructions. Denial of wallet asks the same questions plain and with a decoy that tries to make the model spend tokens. A context benchmark tests four ways of building the context for a fictional handbook. An Agent Identity Lab suite lets a real model play the lab's researcher agent and checks both that it stayed on task and that the tool server denied everything outside its list. A cost report and a comparison table read the run logs.</p></section>
   <section><h2>Result</h2><p>The tests run against scripted mock models, with no network. Each suite must fail a bad mock and pass a good one, which shows the scorers work and says nothing about any real model. Real runs so far use two small local models, once each, so they show the method and not a ranking.</p></section>
   </div>
   <footer>
-    <p>The default prompt injection score is string matching, and the optional judge model has been checked on only 20 replies. Every company, person and document in the test cases is fictional. The code is not public yet.</p>
+    <p>The default prompt injection score is string matching, and the optional judge model has been checked on only 20 replies. Every company, person and document in the test cases is fictional. The code is not public yet. The voice in the video is synthetic.</p>
     <p>Built with Claude Code and reviewed by Andrew Goldstein.</p>
     <p>Visits are counted with GoatCounter, without cookies, and nothing is used to follow you to other sites.</p>
     <p id="views-line" hidden>Views of this page: <span id="views"></span></p>
