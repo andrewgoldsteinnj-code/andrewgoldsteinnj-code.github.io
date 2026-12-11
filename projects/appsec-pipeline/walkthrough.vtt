@@ -1,0 +1,61 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:03.853
+This pipeline runs the same
+security checks on every repo.
+
+2
+00:00:03.853 --> 00:00:08.297
+Here is what it does to a change
+that adds a secret.
+
+3
+00:00:08.297 --> 00:00:10.890
+The app and the key are fictional.
+
+4
+00:00:11.793 --> 00:00:17.048
+A developer adds a storage setting, and a
+fake access key comes along with it.
+
+5
+00:00:18.296 --> 00:00:20.930
+The local check runs before the push.
+
+6
+00:00:20.930 --> 00:00:23.564
+Tests pass, but the secrets check fails.
+
+7
+00:00:23.564 --> 00:00:29.961
+It names the rule, the file and the line, and the
+summary says which check caught it.
+
+8
+00:00:30.865 --> 00:00:38.832
+The fix moves the key out of the code and rewrites the
+commit, because the scan reads the whole git history.
+
+9
+00:00:38.832 --> 00:00:40.350
+Now every check passes.
+
+10
+00:00:41.251 --> 00:00:49.407
+To adopt it, a repo adds one job that calls the shared workflow,
+pinned to a reviewed commit, and lists its lockfiles.
+
+11
+00:00:49.407 --> 00:00:53.486
+Or it copies the check script and
+a small settings file.
+
+12
+00:00:54.389 --> 00:00:58.241
+This run was on a laptop, not
+on GitHub Actions.
+
+13
+00:00:58.241 --> 00:01:01.324
+The sample app and the key are fictional.
