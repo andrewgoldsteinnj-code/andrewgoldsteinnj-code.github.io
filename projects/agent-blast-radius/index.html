@@ -29,7 +29,6 @@
   <section><h2>What I built</h2><p>The page reads a short description of an agent's tools, credentials and data and draws everything it can reach. It flags agents that read untrusted input, read private data and can send data out, and it scores the setup. Every point comes from a named rule shown with its reason, for example 40 points for that combination and fewer for a credential that never expires. It then finds the smallest set of permission cuts that breaks the combination. It also handles several agents that pass data to each other.</p><p>It runs only in your browser. The page policy blocks network calls.</p></section>
   <section><h2>Result</h2><p>A sample sales assistant scores 75 (critical). Removing one permission, sending email to any address, drops it to 30. In a two-agent sample, a triage bot files contact-form messages as tickets and a refunds agent reads them, so the planted text travels with the queue and the refunds agent scores 72 (high). During the recording the network log showed nothing leaving the page.</p></section>
   <ul class="links">
-    <li><a href="https://github.com/andrewgoldsteinnj-code/agent-blast-radius" rel="noopener">Code on GitHub</a></li>
     <li><a href="../../demos/blast-radius/">Try out the demo</a></li>
   </ul>
   </div>
