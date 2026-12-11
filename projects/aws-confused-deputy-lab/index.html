@@ -28,6 +28,9 @@
   <section><h2>Situation</h2><p>A software vendor reads each customer's data through a role the customer creates. If that role trusts the vendor's whole account, one customer can point the vendor's agent at another customer's role.</p></section>
   <section><h2>What I built</h2><p>The lab walks through the attack and the fix. In the vulnerable setup, Alder's trust policy accepts the vendor's account with no condition. Another customer, Birch Freight, registers Alder's role as its own, and the vendor's agent reads Alder's ledger. The fix adds two conditions: the caller must present that customer's own external ID, and the session must be tagged with that customer's name. Either one alone stops this attack.</p></section>
   <section><h2>Result</h2><p>The lab runs five attacks, including a prompt injection and a cross-service call. All five leak data in the vulnerable setup and all five are blocked in the fixed one. The three normal flows work in both, so the fix doesn't break real use. Removing one control at a time shows which control stops which attack. The refused call in the log is the signal a detection rule would watch for.</p></section>
+  <ul class="links">
+    <li><a href="https://github.com/andrewgoldsteinnj-code/aws-confused-deputy-lab" rel="noopener">Code on GitHub</a></li>
+  </ul>
   </div>
   <footer>
     <p>This is a model of AWS, not AWS, and it hasn't been checked against a real account. All names are made-up samples. The agent is a script built to be fooled. The voice in the video is synthetic.</p>
