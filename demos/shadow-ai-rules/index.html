@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Shadow AI Discovery Kit: try the rules</title>
+<meta name="description" content="Run the kit's seven Sigma rules on sample or edited log lines in your browser. No SIEM, no network.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <p class="note"><a href="../../projects/shadow-ai-discovery/">Back to the project page</a></p>
+  <h1>Shadow AI Discovery Kit: try the rules</h1>
+  <p class="lede">Pick a sample log or paste your own lines, and see which of the kit's seven detection rules fire. Edit a line and watch a rule stop or start. The logs are made up (a fictional 14-person firm), the rules are the kit's real Sigma rules, and nothing leaves your browser.</p>
+
+  <section aria-labelledby="input-h">
+    <h2 id="input-h">1. The log</h2>
+    <label for="sample">Sample log</label>
+    <select id="sample"></select>
+    <p class="meta" id="sample-note"></p>
+    <label for="log">Log lines, one JSON object per line (you can edit them)</label>
+    <textarea id="log" rows="9" spellcheck="false" wrap="off"></textarea>
+    <p class="meta" id="read-status" aria-live="polite"></p>
+    <label class="inline"><input type="checkbox" id="filters" checked> Apply the sanctioned-services filters (the sample firm approved Microsoft Copilot)</label>
+    <p class="small">Try one change:</p>
+    <p>
+      <button type="button" id="t-bytes">Shrink big uploads to 199,999 bytes</button>
+      <button type="button" id="t-sub">Move AI hosts to a subdomain</button>
+      <button type="button" id="t-copilot">Add a Copilot upload</button>
+      <button type="button" id="t-reset">Reset the sample</button>
+    </p>
+  </section>
+
+  <section aria-labelledby="out-h">
+    <h2 id="out-h">2. What the rules say</h2>
+    <p class="meta" id="summary" aria-live="polite"></p>
+    <div id="rules"></div>
+  </section>
+
+  <footer>
+    <p>Each rule reads one kind of log (proxy, DNS or Windows process), so a line of another kind never matches it. Rules are listed by Sigma title; open one to read the rule itself.</p>
+    <p>Limits: the samples were written by hand and the rules have not run on real traffic or in a live SIEM. This page runs a small JavaScript copy of the kit's test matcher, not a SIEM, and handles only the part of Sigma these rules use. Exact host matching misses subdomains, which the second button shows. Built with Claude Code and reviewed by Andrew Goldstein. <a href="https://github.com/andrewgoldsteinnj-code/shadow-ai-discovery">Code on GitHub</a>.</p>
+  </footer>
+</main>
+<script src="data.js"></script>
+<script src="sigma.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
