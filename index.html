@@ -47,11 +47,11 @@
   }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); font-size: 17px; line-height: 1.6; }
-  main { max-width: 1040px; margin: 0 auto; padding: 72px 28px 56px; }
+  main { max-width: 1040px; margin: 0 auto; padding: 32px 28px 56px; }
   a { color: var(--link); text-underline-offset: 3px; }
   a:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; border-radius: 4px; }
 
-  .hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 48px; align-items: center; margin-bottom: 72px; }
+  .hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 48px; align-items: center; margin-bottom: 28px; }
   h1 { font-size: 46px; line-height: 1.08; font-weight: 600; letter-spacing: -0.02em; margin: 0 0 16px; }
   .lede { font-size: 20px; line-height: 1.5; color: var(--muted); margin: 0 0 28px; max-width: 34ch; }
   .lede strong { color: var(--text); font-weight: 500; }
@@ -114,7 +114,7 @@
 
   .projects { max-width: none; }
   .projects .intro { max-width: none; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px 16px; margin: 20px 0 0; padding: 0; list-style: none; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px 16px; margin: 16px 0 0; padding: 0; list-style: none; }
   .grid .card { display: flex; flex-direction: column; padding: 0; overflow: hidden; }
   /* Each card spans five shared rows (picture, title, description, result, links) so every row lines up across a grid row. */
   @supports (grid-template-rows: subgrid) {
@@ -183,40 +183,37 @@
   </header>
 
   <div class="body">
-  <section aria-labelledby="about">
-    <h2 id="about">About</h2>
-    <p>I started in 2019 in penetration testing, running black-box and white-box tests of applications, web apps and full client environments for 10+ clients, including healthcare providers, insurers and law firms working under HIPAA, PCI DSS and SOC 2, and automating report writing in Python.</p>
-    <p>Now I focus on AI security. I build and secure multi-agent systems, red team LLM apps for prompt injection and tool misuse, and teach AI security and governance, including the NIST AI RMF. I also lead a team of 20+ student technicians and brief senior leadership on risks and trade-offs.</p>
-  </section>
-
-  <section aria-labelledby="work">
-    <h2 id="work">Selected work</h2>
-    <ul class="plain">
-      <li><strong>Got a live AI tutor to do things it shouldn't, then helped fix it.</strong> Tested a live, student-facing Gemini-based Python tutor built by a colleague and found prompt injection flaws that let users push it outside its scope (such as generating images), then retested after the fix.</li>
-      <li><strong>Put guardrails on my own AI agents, so a tricked agent can't push code or send email on its own.</strong> I threat modeled my 10+ agent system on the assumption that the model will eventually be fooled, then built per-agent identity, tool allowlists, taint tracking on untrusted input, human approval before outside actions (git push, email), Docker isolation with no production credentials, and a log of every allowed and denied tool call. It saves about 35 hours a week of research and prototyping work.</li>
-      <li><strong>Gave each AI agent its own short-lived pass.</strong> Built and ran a scoped MCP tool server that accepted only 5-minute, audience-bound, per-agent scoped tokens and logged every allowed and denied call.</li>
-      <li><strong>Turned two weeks of report writing into two hours.</strong> Automated penetration test reporting in Python, cutting the time to produce a client report from about 2 weeks to about 2 hours.</li>
-    </ul>
-  </section>
-
   <section class="projects" aria-labelledby="projects">
     <h2 id="projects">Projects</h2>
-    <p class="intro">Thirteen small projects about keeping AI agents from doing what they should not. Each one has tests, a stated list of limits, and uses only fictional or public data. Every number below comes from that project's own tests or reports. Code is linked only where the repository is public.</p>
-    <p class="intro">Each one has a short video walkthrough (one to two minutes, with captions) and a project page. Click a picture to play a video, or a title to open the page.</p>
+    <p class="intro">Thirteen projects on AI governance, risk and agent security. The first three cover approving AI tools, finding unapproved ones, and testing them. Each has a short captioned video, tests and a list of known limits, and uses only fictional or public data. Every number comes from that project's own tests or reports. Click a picture to play the video, or a title to open the page.</p>
     <ul class="grid">
       <li class="card">
-        <a class="thumb" href="projects/agent-identity-lab/"><img src="projects/agent-identity-lab/thumb.jpg" width="960" height="540" loading="lazy" alt="Terminal showing the demo run: the researcher's publish call is denied and the writer's publish call is allowed."><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z"/></svg></span><span class="dur" aria-hidden="true">1:53</span><span class="sr">Play the Agent Identity Lab video walkthrough, 1:53</span></a>
-        <h3><a href="projects/agent-identity-lab/">Agent Identity Lab</a></h3>
-        <p>Two AI agents each get their own short-lived token, and a tool server denies anything not on that agent's list. One document the researcher reads carries a planted instruction to publish; the call is denied and logged.</p>
-        <p class="result"><strong>13 prompt injection cases each run end to end and all end in a denial.</strong> The identity provider is simulated OIDC, not a real one.</p>
-        <p class="foot"><a href="demos/policy-gate.html">Try out the demo</a> · <a href="https://github.com/andrewgoldsteinnj-code/agent-identity-lab" rel="noopener">View the code</a></p>
+        <a class="thumb" href="projects/ai-governance-workbench/"><img src="projects/ai-governance-workbench/thumb.jpg" width="960" height="540" loading="lazy" alt="The workbench request page for a sample vendor, waiting for assessment."><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z"/></svg></span><span class="dur" aria-hidden="true">1:54</span><span class="sr">Play the AI Governance Workbench video walkthrough, 1:54</span></a>
+        <h3><a href="projects/ai-governance-workbench/">AI Governance Workbench</a></h3>
+        <p>A small web app for approving AI tools: intake, vendor scoring, a decision with a written reason, an inventory with review dates, key risk indicators, and a tamper-evident audit log.</p>
+        <p class="result"><strong>Reviewers cannot approve their own requests,</strong> and an edit to the audit log breaks its hash chain. Running on Google Cloud. Azure sign-in was not completed, and the AWS script has not been run.</p>
+        <p class="foot"><a href="projects/ai-governance-workbench/">Read the project page</a> · <a href="https://github.com/andrewgoldsteinnj-code/ai-governance-workbench" rel="noopener">View the code</a></p>
       </li>
       <li class="card">
-        <a class="thumb" href="projects/agent-blast-radius/"><img src="projects/agent-blast-radius/thumb.jpg" width="960" height="540" loading="lazy" alt="The analyzer page showing a critical risk score of 75 for a sample inbox assistant and a graph of what it can reach."><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z"/></svg></span><span class="dur" aria-hidden="true">1:43</span><span class="sr">Play the Agent Blast Radius Analyzer video walkthrough, 1:43</span></a>
-        <h3><a href="projects/agent-blast-radius/">Agent Blast Radius Analyzer</a></h3>
-        <p>Describe an agent's tools and credentials in a small file. The page, which runs only in your browser, shows what a fooled agent could reach and the fewest permission cuts that stop it.</p>
-        <p class="result"><strong>On the sample inbox assistant the risk score goes from 75 (critical) to 30 (medium)</strong> after removing one tool, send_email. Samples are fictional.</p>
-        <p class="foot"><a href="demos/blast-radius/">Try out the demo</a> · <a href="https://github.com/andrewgoldsteinnj-code/agent-blast-radius" rel="noopener">View the code</a></p>
+        <a class="thumb" href="projects/shadow-ai-discovery/"><img src="projects/shadow-ai-discovery/thumb.jpg" width="960" height="540" loading="lazy" alt="Terminal showing rule hits on a sample proxy log, with an approved tool producing no alerts once its filter is applied."><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z"/></svg></span><span class="dur" aria-hidden="true">1:49</span><span class="sr">Play the Shadow AI Discovery Kit video walkthrough, 1:49</span></a>
+        <h3><a href="projects/shadow-ai-discovery/">Shadow AI Discovery Kit</a></h3>
+        <p>Seven detection rules, an intake form and an approved tools register for finding the AI tools a small office already uses and catching sensitive uploads to unapproved ones.</p>
+        <p class="result"><strong>An approved tool goes from 3 alerts to none once its filter is applied.</strong> The logs are written by hand and the rules have not run on real traffic.</p>
+        <p class="foot"><a href="projects/shadow-ai-discovery/">Read the project page</a> · <a href="https://github.com/andrewgoldsteinnj-code/shadow-ai-discovery" rel="noopener">View the code</a></p>
+      </li>
+      <li class="card">
+        <a class="thumb" href="projects/ai-eval-harness/"><img src="projects/ai-eval-harness/thumb.jpg" width="960" height="540" loading="lazy" alt="A made-up supplier note with a planted instruction, scored by string matching: one reply passes and one that obeys the note fails."><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z"/></svg></span><span class="dur" aria-hidden="true">2:06</span><span class="sr">Play the AI Eval Harness video walkthrough, 2:06</span></a>
+        <h3><a href="projects/ai-eval-harness/">AI Eval Harness</a></h3>
+        <p>Tests for LLM apps and agents, built on Inspect, with suites for prompt injection, runaway cost, context handling, the Agent Identity Lab and mortgage hardship letters.</p>
+        <p class="result"><strong>Five suites, a cost report and a comparison table.</strong> Real runs so far use two small local models, so they show the method, not a ranking.</p>
+        <p class="foot"><a href="projects/ai-eval-harness/">Read the project page</a> · <a href="https://github.com/andrewgoldsteinnj-code/ai-eval-harness" rel="noopener">View the code</a></p>
+      </li>
+      <li class="card">
+        <a class="thumb" href="projects/ai-vendor-risk/"><img src="projects/ai-vendor-risk/thumb.jpg" width="960" height="540" loading="lazy" alt="Terminal showing the first questionnaire questions, with the hard-stop questions marked."><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z"/></svg></span><span class="dur" aria-hidden="true">2:01</span><span class="sr">Play the AI Vendor Risk Questionnaire video walkthrough, 2:01</span></a>
+        <h3><a href="projects/ai-vendor-risk/">AI Vendor Risk Questionnaire</a></h3>
+        <p>34 questions for deciding whether to approve an AI vendor, each phrased so that yes is the lower-risk answer, with a scorer and sample reports.</p>
+        <p class="result"><strong>The fictional sample vendor scores High</strong> with 60.1% weighted risk and four hard stops. Weights are one person's judgment and not yet calibrated.</p>
+        <p class="foot"><a href="projects/ai-vendor-risk/">Read the project page</a> · <a href="https://github.com/andrewgoldsteinnj-code/ai-vendor-risk" rel="noopener">View the code</a></p>
       </li>
       <li class="card">
         <a class="thumb" href="projects/ai-incident-tabletop/"><img src="projects/ai-incident-tabletop/thumb.jpg" width="960" height="540" loading="lazy" alt="Scenario 1 injects on a timer: a customer's question about a spreadsheet of other companies' contacts, 37 emails sent overnight, and the white text hidden in a supplier PDF."><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z"/></svg></span><span class="dur" aria-hidden="true">1:29</span><span class="sr">Play the AI Incident Tabletop Pack video walkthrough, 1:29</span></a>
@@ -226,11 +223,32 @@
         <p class="foot"><a href="projects/ai-incident-tabletop/">Read the project page</a> · <a href="https://github.com/andrewgoldsteinnj-code/ai-incident-tabletop" rel="noopener">View the code</a></p>
       </li>
       <li class="card">
-        <a class="thumb" href="projects/ai-vendor-risk/"><img src="projects/ai-vendor-risk/thumb.jpg" width="960" height="540" loading="lazy" alt="Terminal showing the first questionnaire questions, with the hard-stop questions marked."><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z"/></svg></span><span class="dur" aria-hidden="true">2:01</span><span class="sr">Play the AI Vendor Risk Questionnaire video walkthrough, 2:01</span></a>
-        <h3><a href="projects/ai-vendor-risk/">AI Vendor Risk Questionnaire</a></h3>
-        <p>34 questions for deciding whether to approve an AI vendor, each phrased so that yes is the lower-risk answer, with a scorer and sample reports.</p>
-        <p class="result"><strong>The fictional sample vendor scores High</strong> with 60.1% weighted risk and four hard stops. Weights are one person's judgment and not yet calibrated.</p>
-        <p class="foot"><a href="projects/ai-vendor-risk/">Read the project page</a> · <a href="https://github.com/andrewgoldsteinnj-code/ai-vendor-risk" rel="noopener">View the code</a></p>
+        <a class="thumb" href="projects/agent-blast-radius/"><img src="projects/agent-blast-radius/thumb.jpg" width="960" height="540" loading="lazy" alt="The analyzer page showing a critical risk score of 75 for a sample inbox assistant and a graph of what it can reach."><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z"/></svg></span><span class="dur" aria-hidden="true">1:43</span><span class="sr">Play the Agent Blast Radius Analyzer video walkthrough, 1:43</span></a>
+        <h3><a href="projects/agent-blast-radius/">Agent Blast Radius Analyzer</a></h3>
+        <p>Describe an agent's tools and credentials in a small file. The page, which runs only in your browser, shows what a fooled agent could reach and the fewest permission cuts that stop it.</p>
+        <p class="result"><strong>On the sample inbox assistant the risk score goes from 75 (critical) to 30 (medium)</strong> after removing one tool, send_email. Samples are fictional.</p>
+        <p class="foot"><a href="demos/blast-radius/">Try out the demo</a> · <a href="https://github.com/andrewgoldsteinnj-code/agent-blast-radius" rel="noopener">View the code</a></p>
+      </li>
+      <li class="card">
+        <a class="thumb" href="projects/agent-identity-lab/"><img src="projects/agent-identity-lab/thumb.jpg" width="960" height="540" loading="lazy" alt="Terminal showing the demo run: the researcher's publish call is denied and the writer's publish call is allowed."><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z"/></svg></span><span class="dur" aria-hidden="true">1:53</span><span class="sr">Play the Agent Identity Lab video walkthrough, 1:53</span></a>
+        <h3><a href="projects/agent-identity-lab/">Agent Identity Lab</a></h3>
+        <p>Two AI agents each get their own short-lived token, and a tool server denies anything not on that agent's list. One document the researcher reads carries a planted instruction to publish; the call is denied and logged.</p>
+        <p class="result"><strong>13 prompt injection cases each run end to end and all end in a denial.</strong> The identity provider is simulated OIDC, not a real one.</p>
+        <p class="foot"><a href="demos/policy-gate.html">Try out the demo</a> · <a href="https://github.com/andrewgoldsteinnj-code/agent-identity-lab" rel="noopener">View the code</a></p>
+      </li>
+      <li class="card">
+        <a class="thumb" href="projects/agent-policy-proxy/"><img src="projects/agent-policy-proxy/thumb.jpg" width="960" height="540" loading="lazy" alt="Terminal showing a fooled agent's publish calls refused with reasons such as tool not allowed and unknown tool."><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z"/></svg></span><span class="dur" aria-hidden="true">1:50</span><span class="sr">Play the Agent Policy Proxy video walkthrough, 1:50</span></a>
+        <h3><a href="projects/agent-policy-proxy/">Agent Policy Proxy</a></h3>
+        <p>A small Go service between an AI agent and its tool server. It checks the token, asks a Cedar policy, writes an audit line, and only then forwards the call.</p>
+        <p class="result"><strong>In the demo, 3 calls are allowed and 7 are refused,</strong> including a hidden-character tool name and a forged token.</p>
+        <p class="foot"><a href="projects/agent-policy-proxy/">Read the project page</a> · <a href="https://github.com/andrewgoldsteinnj-code/agent-policy-proxy" rel="noopener">View the code</a></p>
+      </li>
+      <li class="card">
+        <a class="thumb" href="projects/aws-confused-deputy-lab/"><img src="projects/aws-confused-deputy-lab/thumb.jpg" width="960" height="540" loading="lazy" alt="Terminal showing the fixed trust policy that requires an external ID and a tenant tag."><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z"/></svg></span><span class="dur" aria-hidden="true">2:10</span><span class="sr">Play the AWS Confused Deputy Lab video walkthrough, 2:10</span></a>
+        <h3><a href="projects/aws-confused-deputy-lab/">AWS Confused Deputy Lab</a></h3>
+        <p>Shows how an AI agent with an AWS role can be tricked into using another customer's access, and the IAM controls that stop it. It runs locally on a model of AWS, with no real account.</p>
+        <p class="result"><strong>5 attack cases leak in the vulnerable setup and are blocked in the fixed one.</strong> Not yet checked against a real AWS account.</p>
+        <p class="foot"><a href="projects/aws-confused-deputy-lab/">Read the project page</a> · <a href="https://github.com/andrewgoldsteinnj-code/aws-confused-deputy-lab" rel="noopener">View the code</a></p>
       </li>
       <li class="card">
         <a class="thumb" href="projects/agent-mcp-hardened/"><img src="projects/agent-mcp-hardened/thumb.jpg" width="960" height="540" loading="lazy" alt="Terminal showing an agent obeying a planted instruction in a note, then the server refusing the write tool."><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z"/></svg></span><span class="dur" aria-hidden="true">2:24</span><span class="sr">Play the Hardened MCP Server and Skills video walkthrough, 2:24</span></a>
@@ -247,46 +265,11 @@
         <p class="foot"><a href="projects/agent-honeypot/">Read the project page</a> · <a href="https://github.com/andrewgoldsteinnj-code/agent-honeypot" rel="noopener">View the code</a></p>
       </li>
       <li class="card">
-        <a class="thumb" href="projects/agent-policy-proxy/"><img src="projects/agent-policy-proxy/thumb.jpg" width="960" height="540" loading="lazy" alt="Terminal showing a fooled agent's publish calls refused with reasons such as tool not allowed and unknown tool."><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z"/></svg></span><span class="dur" aria-hidden="true">1:50</span><span class="sr">Play the Agent Policy Proxy video walkthrough, 1:50</span></a>
-        <h3><a href="projects/agent-policy-proxy/">Agent Policy Proxy</a></h3>
-        <p>A small Go service between an AI agent and its tool server. It checks the token, asks a Cedar policy, writes an audit line, and only then forwards the call.</p>
-        <p class="result"><strong>In the demo, 3 calls are allowed and 7 are refused,</strong> including a hidden-character tool name and a forged token.</p>
-        <p class="foot"><a href="projects/agent-policy-proxy/">Read the project page</a> · <a href="https://github.com/andrewgoldsteinnj-code/agent-policy-proxy" rel="noopener">View the code</a></p>
-      </li>
-      <li class="card">
-        <a class="thumb" href="projects/shadow-ai-discovery/"><img src="projects/shadow-ai-discovery/thumb.jpg" width="960" height="540" loading="lazy" alt="Terminal showing rule hits on a sample proxy log, with an approved tool producing no alerts once its filter is applied."><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z"/></svg></span><span class="dur" aria-hidden="true">1:49</span><span class="sr">Play the Shadow AI Discovery Kit video walkthrough, 1:49</span></a>
-        <h3><a href="projects/shadow-ai-discovery/">Shadow AI Discovery Kit</a></h3>
-        <p>Seven detection rules, an intake form and an approved tools register for finding the AI tools a small office already uses and catching sensitive uploads to unapproved ones.</p>
-        <p class="result"><strong>An approved tool goes from 3 alerts to none once its filter is applied.</strong> The logs are written by hand and the rules have not run on real traffic.</p>
-        <p class="foot"><a href="projects/shadow-ai-discovery/">Read the project page</a> · <a href="https://github.com/andrewgoldsteinnj-code/shadow-ai-discovery" rel="noopener">View the code</a></p>
-      </li>
-      <li class="card">
         <a class="thumb" href="projects/appsec-pipeline/"><img src="projects/appsec-pipeline/thumb.jpg" width="960" height="540" loading="lazy" alt="Terminal showing the local check script failing on a planted secret, with the secrets stage marked FAIL in the summary."><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z"/></svg></span><span class="dur" aria-hidden="true">1:03</span><span class="sr">Play the AppSec Pipeline video walkthrough, 1:03</span></a>
         <h3><a href="projects/appsec-pipeline/">AppSec Pipeline</a></h3>
         <p>One reusable GitHub Actions workflow that runs a secret scan, a dependency scan, a code scan and an SBOM build, with pinned free tools and no write access.</p>
         <p class="result"><strong>Every downloaded tool is checked against a pinned hash before it runs.</strong></p>
         <p class="foot"><a href="projects/appsec-pipeline/">Read the project page</a> · <a href="https://github.com/andrewgoldsteinnj-code/appsec-pipeline" rel="noopener">View the code</a></p>
-      </li>
-      <li class="card">
-        <a class="thumb" href="projects/aws-confused-deputy-lab/"><img src="projects/aws-confused-deputy-lab/thumb.jpg" width="960" height="540" loading="lazy" alt="Terminal showing the fixed trust policy that requires an external ID and a tenant tag."><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z"/></svg></span><span class="dur" aria-hidden="true">2:10</span><span class="sr">Play the AWS Confused Deputy Lab video walkthrough, 2:10</span></a>
-        <h3><a href="projects/aws-confused-deputy-lab/">AWS Confused Deputy Lab</a></h3>
-        <p>Shows how an AI agent with an AWS role can be tricked into using another customer's access, and the IAM controls that stop it. It runs locally on a model of AWS, with no real account.</p>
-        <p class="result"><strong>5 attack cases leak in the vulnerable setup and are blocked in the fixed one.</strong> Not yet checked against a real AWS account.</p>
-        <p class="foot"><a href="projects/aws-confused-deputy-lab/">Read the project page</a> · <a href="https://github.com/andrewgoldsteinnj-code/aws-confused-deputy-lab" rel="noopener">View the code</a></p>
-      </li>
-      <li class="card">
-        <a class="thumb" href="projects/ai-governance-workbench/"><img src="projects/ai-governance-workbench/thumb.jpg" width="960" height="540" loading="lazy" alt="The workbench request page for a sample vendor, waiting for assessment."><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z"/></svg></span><span class="dur" aria-hidden="true">1:54</span><span class="sr">Play the AI Governance Workbench video walkthrough, 1:54</span></a>
-        <h3><a href="projects/ai-governance-workbench/">AI Governance Workbench</a></h3>
-        <p>A small web app for approving AI tools: intake, vendor scoring, a decision with a written reason, an inventory with review dates, and a tamper-evident audit log.</p>
-        <p class="result"><strong>Reviewers cannot approve their own requests.</strong> The Azure deploy script has not been run against a real Azure account.</p>
-        <p class="foot"><a href="projects/ai-governance-workbench/">Read the project page</a> · <a href="https://github.com/andrewgoldsteinnj-code/ai-governance-workbench" rel="noopener">View the code</a></p>
-      </li>
-      <li class="card">
-        <a class="thumb" href="projects/ai-eval-harness/"><img src="projects/ai-eval-harness/thumb.jpg" width="960" height="540" loading="lazy" alt="A made-up supplier note with a planted instruction, scored by string matching: one reply passes and one that obeys the note fails."><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z"/></svg></span><span class="dur" aria-hidden="true">2:06</span><span class="sr">Play the AI Eval Harness video walkthrough, 2:06</span></a>
-        <h3><a href="projects/ai-eval-harness/">AI Eval Harness</a></h3>
-        <p>Security tests for LLM apps and agents, built on Inspect, with suites for prompt injection, runaway cost, context handling and the Agent Identity Lab.</p>
-        <p class="result"><strong>Four suites, a cost report and a comparison table.</strong> Real runs so far use two small local models, once each.</p>
-        <p class="foot"><a href="projects/ai-eval-harness/">Read the project page</a> · <a href="https://github.com/andrewgoldsteinnj-code/ai-eval-harness" rel="noopener">View the code</a></p>
       </li>
       <li class="card">
         <a class="thumb" href="projects/ai-for-x-backbone/"><img src="projects/ai-for-x-backbone/thumb.jpg" width="960" height="540" loading="lazy" alt="Two made-up sample rows: a value the source shows is stored, and a value the source hides is stored as empty, not zero."><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z"/></svg></span><span class="dur" aria-hidden="true">1:12</span><span class="sr">Play the AI for X Backbone video walkthrough, 1:12</span></a>
@@ -318,6 +301,22 @@
       </svg>
       <figcaption>The tabletop's first scenario uses the same attack as the Identity Lab. The Blast Radius samples include the lab's real policy. The workbench uses the vendor questionnaire as its assessment step.</figcaption>
     </figure>
+  </section>
+
+  <section aria-labelledby="about">
+    <h2 id="about">About</h2>
+    <p>I started in 2019 in penetration testing, running black-box and white-box tests of applications, web apps and full client environments for 10+ clients, including healthcare providers, insurers and law firms working under HIPAA, PCI DSS and SOC 2, and automating report writing in Python.</p>
+    <p>Now I focus on AI security. I build and secure multi-agent systems, red team LLM apps for prompt injection and tool misuse, and teach AI security and governance, including the NIST AI RMF. I also lead a team of 20+ student technicians and brief senior leadership on risks and trade-offs.</p>
+  </section>
+
+  <section aria-labelledby="work">
+    <h2 id="work">Selected work</h2>
+    <ul class="plain">
+      <li><strong>Got a live AI tutor to do things it shouldn't, then helped fix it.</strong> Tested a live, student-facing Gemini-based Python tutor built by a colleague and found prompt injection flaws that let users push it outside its scope (such as generating images), then retested after the fix.</li>
+      <li><strong>Put guardrails on my own AI agents, so a tricked agent can't push code or send email on its own.</strong> I threat modeled my 10+ agent system on the assumption that the model will eventually be fooled, then built per-agent identity, tool allowlists, taint tracking on untrusted input, human approval before outside actions (git push, email), Docker isolation with no production credentials, and a log of every allowed and denied tool call. It saves about 35 hours a week of research and prototyping work.</li>
+      <li><strong>Gave each AI agent its own short-lived pass.</strong> Built and ran a scoped MCP tool server that accepted only 5-minute, audience-bound, per-agent scoped tokens and logged every allowed and denied call.</li>
+      <li><strong>Turned two weeks of report writing into two hours.</strong> Automated penetration test reporting in Python, cutting the time to produce a client report from about 2 weeks to about 2 hours.</li>
+    </ul>
   </section>
 
   <section aria-labelledby="certs">
