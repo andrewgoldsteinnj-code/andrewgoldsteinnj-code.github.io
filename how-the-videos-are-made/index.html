@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://agoldstein.goatcounter.com; script-src 'self' https://gc.zgo.at; connect-src https://agoldstein.goatcounter.com; base-uri 'none'; form-action 'none'">
+<title>How the videos are made | Andrew Goldstein</title>
+<meta name="description" content="How the walkthrough videos on this site are made with AI: a scripted, repeatable pipeline that reads the real project files, checks its own claims and uses a vetted local voice model.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231e3a8a'/%3E%3Ctext x='16' y='22' font-family='sans-serif' font-size='15' font-weight='700' fill='%23ffffff' text-anchor='middle'%3EAG%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../projects/project.css">
+</head>
+<body>
+<main>
+  <p class="back"><a href="../#projects">Back to all projects</a></p>
+  <h1>How the videos are made</h1>
+  <p class="tldr"><strong>TL;DR</strong> Every walkthrough video on this site is made with AI, by a scripted pipeline that builds scenes from each project's own files where it can, stops if the narration and the files disagree, and speaks with a local voice model checked by hash before it loads.</p>
+  <div class="body">
+  <section><h2>What is AI and what is not</h2>
+    <ul>
+      <li>The voice is synthetic. It is Kokoro-82M, an open model run on the CPU, not a recording of me.</li>
+      <li>The scripts, captions and narration were drafted with Claude Code and reviewed by me.</li>
+      <li>The screens are real output from each project, recorded in a headless browser, except where the video labels a scene as a sample.</li>
+      <li>Every company, person and system in the videos is fictional, or comes from public data.</li>
+    </ul>
+  </section>
+  <section><h2>The pipeline</h2>
+    <ol>
+      <li><strong>Write the steps.</strong> One file per video lists each scene with its title, caption and narration. The closed captions are generated from the narration, so they always match the voice.</li>
+      <li><strong>Capture from the real project.</strong> A capture script reads the project's own files or runs its own checks and saves what the video will show. Nothing on screen is retyped by hand.</li>
+      <li><strong>Check the claims.</strong> Before recording, the recorder compares the narration with what was captured. If a number or phrase the narration relies on is missing, the run stops.</li>
+      <li><strong>Make the voice.</strong> The narration is turned into speech offline. The model and voice files are checked against known SHA-256 values before they load, and only safetensors files are used. A word the pronunciation list does not know stops the run until it is respelled.</li>
+      <li><strong>Record.</strong> A headless Chromium session plays the scenes, timed to the length of each narration clip, and ffmpeg joins video, voice and a closed caption track.</li>
+    </ol>
+  </section>
+  <section><h2>Why build it this way</h2>
+    <p>A demo video is a claim about what the software does. Building it from the project's own output, and failing when the two disagree, keeps the video honest after the code changes. Running the voice locally from checked files means no project text is sent to an outside service and no model code is downloaded at run time.</p>
+  </section>
+  <section><h2>What works and what does not</h2>
+    <ul>
+      <li><strong>Works:</strong> a video can be rebuilt after a code change with a few commands, and the captions always match the voice.</li>
+      <li><strong>Works:</strong> if the project changes so the narration is no longer true, the build stops instead of publishing a wrong video.</li>
+      <li><strong>Does not:</strong> each project still needs its own capture and record script, which is the slowest part.</li>
+      <li><strong>Does not:</strong> the voice is clear but flat, and technical words often need respelling.</li>
+      <li><strong>Does not:</strong> some scenes are not live runs, for example a scanner run shown outside GitHub Actions. The video says so when that happens.</li>
+    </ul>
+  </section>
+  <section><h2>What I would change next</h2>
+    <ul>
+      <li>Move the shared helpers into one place instead of a copy per video.</li>
+      <li>Add a check before publishing that scans captions and screen text for real emails, hostnames and anything shaped like a key.</li>
+      <li>Turn the steps file format into a reusable template so a new video starts from the same checks.</li>
+    </ul>
+  </section>
+  </div>
+  <footer>
+    <p>Built with Claude Code and reviewed by Andrew Goldstein. Visits are counted without cookies.</p>
+    <p id="views-line" hidden>Views of this page: <span id="views"></span></p>
+  </footer>
+</main>
+<script src="/gc-settings.js"></script>
+<script data-goatcounter="https://agoldstein.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+<noscript><img src="https://agoldstein.goatcounter.com/count?p=/how-the-videos-are-made/" alt="" width="1" height="1"></noscript>
+<script src="/counter.js"></script>
+</body>
+</html>
