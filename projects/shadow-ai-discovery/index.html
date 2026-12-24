@@ -28,6 +28,7 @@
   <section><h2>Situation</h2><p>People in a small office start using AI tools long before anyone approves them. Some of those tools are fine and some take pasted client data. The first problem is seeing which ones are in use.</p></section>
   <section><h2>What I built</h2><p>Seven detection rules read proxy, DNS and Windows process logs for AI chat services, model APIs, model downloads and local model runtimes, and they are converted for Splunk, Elastic and Microsoft Sentinel. Each tool found goes through a one-page intake form and into an approved tools register. Approved tools go into a filter so the rules stop flagging them, and a test fails if the register and the filters disagree. A plain-language acceptable use policy and a 30-day playbook come with it.</p></section>
   <section><h2>Result</h2><p>In the recording, the rules flag a personal ChatGPT account, stay quiet about the approved Copilot (3 hits without the filter, none with it), and raise three rules, including a burst correlation, on a large paste into an unapproved tool. 44 tests pass. The example is a made-up 14-person firm.</p></section>
+  <section><h2>Try it</h2><p>The page runs all seven rules on sample logs, or on lines you edit, with and without the approved tools filter. It does not convert for a SIEM or read real traffic. <a href="../../demos/shadow-ai-rules/">Try the rules in your browser</a>.</p></section>
   </div>
   <footer>
     <p>The logs are written by hand, and the rules haven't run on real traffic.</p>
