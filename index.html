@@ -345,7 +345,7 @@
   <section aria-labelledby="work">
     <h2 id="work">Selected work</h2>
     <ul class="plain">
-      <li><strong>Got a live AI tutor to do things it shouldn't, then helped fix it.</strong> Tested a live, student-facing Gemini-based Python tutor built by a colleague and found prompt injection flaws that let users push it outside its scope (such as generating images), then retested after the fix.</li>
+      <li><strong>Gave security feedback on a colleague's AI tutor.</strong> A colleague built a Python tutor for students as a Gemini gem. I gave feedback and pointed out extra instructions to add to the gem to make it more secure.</li>
       <li><strong>Put guardrails on my own AI agents, so a tricked agent can't push code or send email on its own.</strong> I threat modeled my 10+ agent system on the assumption that the model will eventually be fooled, then built per-agent identity, tool allowlists, taint tracking on untrusted input, human approval before outside actions (git push, email), Docker isolation with no production credentials, and a log of every allowed and denied tool call. It saves about 35 hours a week of research and prototyping work.</li>
       <li><strong>Gave each AI agent its own short-lived pass.</strong> Built and ran a scoped MCP tool server that accepted only 5-minute, audience-bound, per-agent scoped tokens and logged every allowed and denied call.</li>
       <li><strong>Turned two weeks of report writing into two hours.</strong> Automated penetration test reporting in Python, cutting the time to produce a client report from about 2 weeks to about 2 hours.</li>
