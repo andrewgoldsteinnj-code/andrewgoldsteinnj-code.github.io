@@ -1,0 +1,65 @@
+{
+  "retrieved": "2026-12-29",
+  "demos": {
+    "tabletop": {
+      "repo": "ai-incident-tabletop",
+      "path": "demo",
+      "commit": "4552798e4d48414de92a0852a5307e28e40eb898",
+      "skip": [
+        "options.json"
+      ],
+      "reviewed": false,
+      "files": {
+        "app.js": {
+          "source": "1d90afb590084792f690afdfdcfb21f951f970490133c2833afd6899462c2515",
+          "site": "1d90afb590084792f690afdfdcfb21f951f970490133c2833afd6899462c2515"
+        },
+        "index.html": {
+          "source": "50f2634271fab2930d9385837bf08a4f387cab9b556565aaa29106fade316c3b",
+          "site": "c68ba8502e17c4b7576da338105007e7962473991f307a7f93a78dc762f6643a"
+        },
+        "scenarios.js": {
+          "source": "84cc9c875f84f5d4be24a156f027a763a127e8756f35fd2da4208b2c161f9ac0",
+          "site": "84cc9c875f84f5d4be24a156f027a763a127e8756f35fd2da4208b2c161f9ac0"
+        },
+        "style.css": {
+          "source": "5570bc9abc03ac2891cee7c1d054a10f7d203f0c46f129c41f308da79ca426f0",
+          "site": "5570bc9abc03ac2891cee7c1d054a10f7d203f0c46f129c41f308da79ca426f0"
+        }
+      }
+    },
+    "spending-limits": {
+      "repo": "agent-policy-proxy",
+      "path": "playground",
+      "commit": "b3b2bd4e2bd4939030a7d25b924e61bc43cea6b7",
+      "skip": [],
+      "reviewed": false,
+      "files": {
+        "index.html": {
+          "source": "719b10800d060c53a1a83069a23316a86fb706bc5c1297c847ddc63178cddb1c",
+          "site": "6143a8c9603f14a0d50bd9f4d68a7561f914410ea6b12c7a0c5f772845c65e13"
+        },
+        "playground.css": {
+          "source": "06a180ee9ab147665a2958c3e57f2b10f12e7410b81a766751474ea02b21c579",
+          "site": "06a180ee9ab147665a2958c3e57f2b10f12e7410b81a766751474ea02b21c579"
+        },
+        "playground.js": {
+          "source": "dd6f89a93fa3690919c6a741e1206f654e0f1261c3f3c61f0acf0c1dc1b7ca33",
+          "site": "dd6f89a93fa3690919c6a741e1206f654e0f1261c3f3c61f0acf0c1dc1b7ca33"
+        },
+        "playground.wasm": {
+          "source": "984615849d72957792a43b9e9fbe43789c77d7e9b3a064166433ffac1782cf3e",
+          "site": "984615849d72957792a43b9e9fbe43789c77d7e9b3a064166433ffac1782cf3e"
+        },
+        "site.css": {
+          "source": null,
+          "site": "f38f22591883290532a50b867c5a868b49700406f23f7bf7491be406329ece25"
+        },
+        "wasm_exec.js": {
+          "source": "0c949f4996f9a89698e4b5c586de32249c3b69b7baadb64d220073cc04acba14",
+          "site": "0c949f4996f9a89698e4b5c586de32249c3b69b7baadb64d220073cc04acba14"
+        }
+      }
+    }
+  }
+}

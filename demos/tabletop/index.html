@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solo tabletop: AI incident practice</title>
+<meta name="description" content="Step through a fictional AI incident on your own, pick a move at each of five steps, and get an after-action sheet. Runs in your browser. Nothing is sent or stored.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <p><a href="../../projects/ai-incident-tabletop/">Back to the project page</a></p>
+  <h1>Solo tabletop</h1>
+  <p class="sub">Step through an AI incident on your own and get an after-action sheet.</p>
+</header>
+<main id="app" aria-live="polite"></main>
+<footer>
+  <p>Fictional companies and people. Built with Claude Code. Runs in your browser only: no network calls, nothing stored. The answers are the author's judgment, not a standard, and a group discussion is better than this. Nothing here is legal advice.</p>
+</footer>
+<script src="scenarios.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
