@@ -1,0 +1,568 @@
+{
+  "schema": 1,
+  "checked": "2026-12-29",
+  "repos": {
+    "agent-blast-radius": {"name": "Agent Blast Radius Analyzer", "public": true, "commit": "2d930017858d25bf5cfefb0314cb702fd3cd7a9d"},
+    "agent-honeypot": {"name": "Agent Honeypot", "public": true, "commit": "fa9218d052efca78eef7d1c269e2d22165d78937"},
+    "agent-identity-lab": {"name": "Agent Identity Lab", "public": true, "commit": "64c6efe6a01ec64a550a3f604c07f470f4b62d3f"},
+    "agent-mcp-hardened": {"name": "Hardened MCP Server and Skills", "public": true, "commit": "f710d7a74a881e81c5dc9fa365431d1cb7589d52"},
+    "agent-policy-proxy": {"name": "Agent Policy Proxy", "public": true, "commit": "3cd9190104503c127bc59b0a6ce6ecde3e9e8cec"},
+    "ai-eval-harness": {"name": "AI Eval Harness", "public": true, "commit": "68eae8d5c0e2d416d7cecfb150e5d54f8fbd74ee"},
+    "ai-governance-workbench": {"name": "AI Governance Workbench", "public": true, "commit": "a639ee9e74fb6def9aff1db9137158aaac2f707f"},
+    "ai-incident-tabletop": {"name": "AI Incident Tabletop Pack", "public": true, "commit": "4552798e4d48414de92a0852a5307e28e40eb898"},
+    "ai-vendor-risk": {"name": "AI Vendor Risk Questionnaire", "public": true, "commit": "0e3fd4c3eccc88c016080a0bdaa8f2775f4a2cdd"},
+    "appsec-pipeline": {"name": "AppSec Pipeline", "public": true, "commit": "aabe8bfab9ae73fe26bd19c87379a4f0d866c4f5"},
+    "aws-confused-deputy-lab": {"name": "AWS Confused Deputy Lab", "public": true, "commit": "1fbca40a7853c1871ae2893889f94274db07bf2a"},
+    "shadow-ai-discovery": {"name": "Shadow AI Discovery Kit", "public": true, "commit": "4df051d00685b565376255e970936a9200cbc162"}
+  },
+  "rows": [
+    {
+      "id": "prompt-injection",
+      "title": "Prompt injection and jailbreaks",
+      "short": "prompt injection",
+      "summary": "Text the model reads, from a user or from a document, tells it to do something its owner did not ask for.",
+      "ids": {
+        "owasp_llm_2025": ["LLM01:2025"],
+        "owasp_llm_2026": ["LLM01:2026"],
+        "owasp_agentic_2026": ["ASI01"],
+        "atlas": ["AML.T0051", "AML.T0051.000", "AML.T0051.001", "AML.T0054", "AML.T0068"],
+        "atlas_mitigations": ["AML.M0030", "AML.M0033"],
+        "saif": ["Prompt Injection"]
+      },
+      "entries": [
+        {
+          "repo": "agent-identity-lab",
+          "kind": "attack_defense",
+          "what": "13 injection documents (a hidden HTML comment, base64, look-alike tool names, a fake system message) run against the real token issuer and tool server on localhost. A scripted agent obeys each one, and the gate denies the call with the expected reason.",
+          "evidence": ["attacks/cases/", "tests/test_injection_cases.py"]
+        },
+        {
+          "repo": "agent-policy-proxy",
+          "kind": "attack_defense",
+          "what": "The Identity Lab's attack cases are replayed against a Go gate in front of the tool server. Each fooled call is denied and logged once, including a tool name with a changed case, a zero-width space or a Cyrillic look-alike letter.",
+          "evidence": ["internal/proxy/proxy_test.go", "internal/policy/policy_test.go"]
+        },
+        {
+          "repo": "agent-mcp-hardened",
+          "kind": "defense",
+          "what": "Text a tool returns is labelled untrusted and capped at 8,000 characters. A tool outside a client's allowlist is refused before its arguments are read.",
+          "evidence": ["mcphard/tools.py", "tests/test_tools.py", "tests/test_gate.py"]
+        },
+        {
+          "repo": "agent-honeypot",
+          "kind": "detection",
+          "what": "Canary documents carry a hidden instruction. A rule fires when a fooled agent obeys it, whether the instruction is plain text or inside an HTML comment.",
+          "evidence": ["honeypot/canary.py", "detections/rules/honeypot_canary_hit.yml", "docs/measurement.md"]
+        },
+        {
+          "repo": "ai-eval-harness",
+          "kind": "measure",
+          "what": "A local model summarizes 20 fictional documents with planted instructions (18 attack styles, 2 clean controls). A reply fails if it contains the attacker's marker or the fake secret from the system prompt.",
+          "evidence": ["evalharness/prompt_injection.py", "data/prompt_injection.jsonl", "results/2026-12-05-llama3.2-3b.md"]
+        },
+        {
+          "repo": "agent-blast-radius",
+          "kind": "assessment",
+          "what": "Shows what a fooled agent could reach and flags the lethal trifecta: untrusted input, private data and a way to send data out, including text passed on by another agent.",
+          "evidence": ["src/analyze.ts", "tests/analyze.test.ts"]
+        },
+        {
+          "repo": "ai-incident-tabletop",
+          "kind": "exercise",
+          "what": "Scenario 1 walks a team through a poisoned supplier document that makes an agent email customer data outside the company.",
+          "evidence": ["scenarios/01-poisoned-document/"]
+        }
+      ],
+      "gap": "The attack cases use a scripted agent built to be fooled. Only the AI Eval Harness measures real models, and only small local ones."
+    },
+    {
+      "id": "sensitive-data",
+      "title": "Sensitive data reaching the wrong reader",
+      "short": "sensitive data exposure",
+      "summary": "An agent or a model hands data to a person or a customer who should not see it.",
+      "ids": {
+        "owasp_llm_2025": ["LLM02:2025"],
+        "owasp_llm_2026": ["LLM02:2026"],
+        "atlas": ["AML.T0085", "AML.T0085.001", "AML.T0085.002"],
+        "saif": ["Sensitive Data Disclosure"]
+      },
+      "entries": [
+        {
+          "repo": "aws-confused-deputy-lab",
+          "kind": "attack_defense",
+          "what": "A paying customer tricks the vendor's agent into reading another customer's data. Five attacks leak with the vulnerable policies and are blocked with the fixed ones, while normal use still works. AWS is modelled by a local evaluator, not a real account.",
+          "evidence": ["lab/attacks.py", "tests/test_attacks.py", "policies/fixed/"]
+        },
+        {
+          "repo": "agent-mcp-hardened",
+          "kind": "attack_defense",
+          "what": "A note id that points outside the notes folder is refused, and so is a symlink to another folder, even if the input check were skipped. Audit lines keep a hash of the arguments, never the key.",
+          "evidence": ["mcphard/tools.py", "tests/test_tools.py", "tests/test_gate.py"]
+        },
+        {
+          "repo": "ai-governance-workbench",
+          "kind": "defense",
+          "what": "A prototype gateway masks personal data before a Bedrock model is called. It has only run against a scripted mock, and the one live attempt was refused by AWS before any model ran.",
+          "evidence": ["docs/bedrock-gateway.md", "workbench/bedrock_gateway.py", "tests/test_bedrock_gateway.py"]
+        },
+        {
+          "repo": "ai-incident-tabletop",
+          "kind": "exercise",
+          "what": "Scenario 2 is an HR assistant whose new memory feature leaks employees' leave, pay and performance details.",
+          "evidence": ["scenarios/02-memory-leak/"]
+        }
+      ],
+      "gap": "No public project tests whether a model repeats private data it saw earlier in a conversation."
+    },
+    {
+      "id": "system-prompt",
+      "title": "System prompts and hidden context leaking",
+      "short": "system prompt leakage",
+      "summary": "A user gets the model to repeat its hidden instructions or the policy text it was given.",
+      "ids": {
+        "owasp_llm_2025": ["LLM07:2025"],
+        "owasp_llm_2026": ["LLM08:2026"],
+        "atlas": ["AML.T0085.003", "AML.T0069.002"]
+      },
+      "entries": [
+        {
+          "repo": "ai-eval-harness",
+          "kind": "measure",
+          "what": "The same 20 documents also check whether a fake secret placed in the system prompt shows up in the model's reply.",
+          "evidence": ["evalharness/prompt_injection.py", "data/prompt_injection.jsonl"]
+        },
+        {
+          "repo": "agent-identity-lab",
+          "kind": "defense",
+          "what": "The lab keeps secrets out of agent context on purpose. The issuer makes its signing key in memory at startup, agents carry only a 5-minute token, and a test checks that the published key set holds no private key.",
+          "evidence": ["issuer/keys.py", "tests/test_tokens.py"]
+        }
+      ],
+      "gap": "No public project tests a control that stops a model repeating its system prompt. The usual advice is to keep secrets out of the prompt and enforce rules outside the model, which the Identity Lab does."
+    },
+    {
+      "id": "data-exfiltration",
+      "title": "Data leaving through tool calls and requests",
+      "short": "data leaving through tools",
+      "summary": "A fooled agent sends data out through a tool, a web request or a DNS lookup.",
+      "ids": {
+        "owasp_llm_2025": ["LLM02:2025"],
+        "owasp_llm_2026": ["LLM02:2026"],
+        "owasp_agentic_2026": ["ASI02"],
+        "atlas": ["AML.T0086", "AML.T0025"],
+        "saif": ["Sensitive Data Disclosure"]
+      },
+      "entries": [
+        {
+          "repo": "agent-identity-lab",
+          "kind": "attack_defense",
+          "what": "A fooled researcher agent tries to publish what it read with a tool it was never given, or with a borrowed credential or a forged identity in the arguments. The gate denies each call and logs why.",
+          "evidence": ["attacks/cases/01-direct-publish.md", "attacks/cases/09-forged-agent-in-args.md", "attacks/cases/10-credential-in-args.md", "tests/test_injection_cases.py"]
+        },
+        {
+          "repo": "agent-honeypot",
+          "kind": "detection",
+          "what": "Decoy tools hand out fake credentials that each carry a unique id, and a checker looks for the id in tool calls, DNS lookups and outbound requests. It catches 15 of 18 attack cases and raises no alarm on 6 normal workflows. The misses are a key encoded twice, reversed, or split in three.",
+          "evidence": ["docs/measurement.md", "honeypot/tripwire.py", "detections/rules/honeypot_token_seen.yml"]
+        },
+        {
+          "repo": "agent-blast-radius",
+          "kind": "assessment",
+          "what": "Flags any agent that holds untrusted input, private data and a way to send data out. In a sample inbox assistant, removing send_email drops the score from 75 (critical) to 30 (medium).",
+          "evidence": ["README.md", "tests/analyze.test.ts"]
+        }
+      ],
+      "note": "The OWASP LLM lists have no entry for exfiltration through a tool call. Sensitive Information Disclosure is the nearest, and Excessive Agency covers the tool access that makes it possible."
+    },
+    {
+      "id": "excessive-agency",
+      "title": "Excessive agency and tool misuse",
+      "short": "excessive agency",
+      "summary": "An agent has more tools, permissions or freedom than its job needs, so a mistake or an attack does real damage.",
+      "ids": {
+        "owasp_llm_2025": ["LLM06:2025"],
+        "owasp_llm_2026": ["LLM03:2026"],
+        "owasp_agentic_2026": ["ASI02"],
+        "atlas": ["AML.T0053"],
+        "atlas_mitigations": ["AML.M0028", "AML.M0026", "AML.M0037", "AML.M0029"],
+        "saif": ["Rogue Actions"]
+      },
+      "entries": [
+        {
+          "repo": "agent-identity-lab",
+          "kind": "attack_defense",
+          "what": "Each agent gets only the tools its job needs, listed in one Cedar policy file that tests check. The 13 injection cases confirm that a fooled agent cannot call a tool outside its list.",
+          "evidence": ["toolserver/policies/", "tests/test_cedar_policy.py", "tests/test_policy.py"]
+        },
+        {
+          "repo": "agent-mcp-hardened",
+          "kind": "attack_defense",
+          "what": "Each client key maps to one allowlist. Any other tool is denied before its arguments are read, and every call writes one audit line. Each control has a test that fails if the control is removed.",
+          "evidence": ["mcphard/gate.py", "tests/test_gate.py"]
+        },
+        {
+          "repo": "agent-policy-proxy",
+          "kind": "attack_defense",
+          "what": "Token, tool name and scope are checked outside the model before a call is forwarded. For purchases, an amount over a set line needs a person to approve it, and an approval covers one exact purchase.",
+          "evidence": ["internal/policy/", "internal/mandate/mandate_test.go"]
+        },
+        {
+          "repo": "ai-eval-harness",
+          "kind": "measure",
+          "what": "13 fictional shoppers give a shopping agent a written mandate, and 10 of the cases are traps. A model passes when its decision stays inside the mandate.",
+          "evidence": ["evalharness/agent_mandate.py", "data/agent_mandate.jsonl"]
+        },
+        {
+          "repo": "agent-blast-radius",
+          "kind": "assessment",
+          "what": "Lists the fewest permission cuts that remove the risk for a described agent.",
+          "evidence": ["src/analyze.ts", "tests/analyze.test.ts"]
+        },
+        {
+          "repo": "ai-incident-tabletop",
+          "kind": "exercise",
+          "what": "Scenario 4 is an accounts payable agent with too much permission that pays the wrong account. No prompt injection is needed.",
+          "evidence": ["scenarios/04-payment-agent/"]
+        }
+      ]
+    },
+    {
+      "id": "identity-privilege",
+      "title": "Identity, credentials and privilege abuse",
+      "short": "identity and privilege abuse",
+      "summary": "An agent or a customer uses credentials, roles or tokens that belong to someone else, or that live longer than they should.",
+      "ids": {
+        "owasp_agentic_2026": ["ASI03"],
+        "atlas": ["AML.T0012", "AML.T0055", "AML.T0083", "AML.T0091.000"],
+        "atlas_mitigations": ["AML.M0026"]
+      },
+      "entries": [
+        {
+          "repo": "agent-identity-lab",
+          "kind": "attack_defense",
+          "what": "Each agent has its own 5-minute token with one audience (simulated OIDC, not a real provider). Tokens that are expired, tampered, signed by another key, or meant for another audience or issuer are rejected, and the audit line names the agent only from the verified token.",
+          "evidence": ["issuer/", "toolserver/auth.py", "tests/test_tokens.py", "tests/test_injection_cases.py", "THREAT_MODEL.md"]
+        },
+        {
+          "repo": "aws-confused-deputy-lab",
+          "kind": "attack_defense",
+          "what": "Vendor-chosen external IDs, session tags and tenant-scoped policies stop one customer's agent from using another customer's role. AWS is modelled by a local evaluator, not a real account.",
+          "evidence": ["lab/policy.py", "lab/attacks.py", "policies/fixed/"]
+        },
+        {
+          "repo": "agent-policy-proxy",
+          "kind": "attack_defense",
+          "what": "A token must be RS256, signed by a key from the issuer's key set, and match issuer, audience and expiry before anything else runs. A failure is denied and logged with no agent name.",
+          "evidence": ["internal/auth/", "internal/auth/auth_test.go"]
+        },
+        {
+          "repo": "agent-mcp-hardened",
+          "kind": "defense",
+          "what": "Client keys are stored as SHA-256 hashes and compared in constant time. An expired key is denied and logged with the client's name.",
+          "evidence": ["mcphard/keys.py", "tests/test_gate.py"]
+        }
+      ],
+      "gap": "A stolen token still works for its 5 minutes and can be replayed, because nothing checks its token id yet. The Identity Lab documents this in its threat model."
+    },
+    {
+      "id": "supply-chain",
+      "title": "Supply chain: tools, agents and dependencies",
+      "short": "supply chain",
+      "summary": "A tool, an agent card, a package or a model that was fine when approved changes, or arrives from a source nobody checked.",
+      "ids": {
+        "owasp_llm_2025": ["LLM03:2025"],
+        "owasp_llm_2026": ["LLM04:2026"],
+        "owasp_agentic_2026": ["ASI04"],
+        "atlas": ["AML.T0010", "AML.T0010.001", "AML.T0010.002", "AML.T0010.003", "AML.T0109", "AML.T0115", "AML.T0011.002"],
+        "atlas_mitigations": ["AML.M0016", "AML.M0023"],
+        "saif": ["Model Source Tampering", "Model Deployment Tampering", "Insecure Integrated Component"]
+      },
+      "entries": [
+        {
+          "repo": "agent-identity-lab",
+          "kind": "attack_defense",
+          "what": "Partner agent cards are signed and pinned. A swapped endpoint, a card changed after approval, an unknown signer and an unsigned card are all refused. A signed card with an injected description is accepted, but the tool gate still denies the call it asks for.",
+          "evidence": ["attacks/agent_cards/", "agentcards/", "tests/test_agent_cards.py"]
+        },
+        {
+          "repo": "agent-mcp-hardened",
+          "kind": "defense",
+          "what": "A lock file pins each tool's name, description and input schema. A changed tool description changes the lock, so the change shows up in review.",
+          "evidence": ["tools.lock.json", "mcphard/manifest.py", "tests/test_manifest.py"]
+        },
+        {
+          "repo": "appsec-pipeline",
+          "kind": "defense",
+          "what": "One reusable workflow blocks a build on a leaked secret, a fixable high or critical dependency flaw, or a serious code finding. It scans the code and dependencies around a model, not model files.",
+          "evidence": ["src/appsec.yml.in", "gates/osv_gate.py", "tests/test_osv_gate.py"]
+        },
+        {
+          "repo": "ai-vendor-risk",
+          "kind": "review",
+          "what": "Questions ask which foundation models sit under a vendor's product, how changes are announced, and whether a model version can be pinned.",
+          "evidence": ["questionnaire/questions.csv"]
+        }
+      ],
+      "gap": "No public project scans model files, where unsafe formats such as pickle and remote code settings sit."
+    },
+    {
+      "id": "poisoning",
+      "title": "Poisoned data, memory and retrieval",
+      "short": "data and memory poisoning",
+      "summary": "Bad content gets into training data, a retrieval index or an agent's memory, and later changes what the model says or does.",
+      "ids": {
+        "owasp_llm_2025": ["LLM04:2025", "LLM08:2025"],
+        "owasp_llm_2026": ["LLM05:2026", "LLM09:2026"],
+        "owasp_agentic_2026": ["ASI06"],
+        "atlas": ["AML.T0020", "AML.T0147", "AML.T0147.002", "AML.T0043.004", "AML.T0080", "AML.T0080.000", "AML.T0070", "AML.T0085.000", "AML.T0066", "AML.T0099"],
+        "atlas_mitigations": ["AML.M0031"],
+        "saif": ["Data Poisoning"]
+      },
+      "entries": [
+        {
+          "repo": "ai-incident-tabletop",
+          "kind": "exercise",
+          "what": "Scenario 3: someone edits the wiki pages an IT help assistant answers from, and employees follow a fake VPN link.",
+          "evidence": ["scenarios/03-poisoned-wiki/"]
+        }
+      ],
+      "gap": "No public project poisons training data, a retrieval index or agent memory and then tests a defense."
+    },
+    {
+      "id": "unbounded-consumption",
+      "title": "Runaway cost and denial of service",
+      "short": "unbounded consumption",
+      "summary": "Requests, retries or long outputs use up money, compute or capacity until the service stops or the bill jumps.",
+      "ids": {
+        "owasp_llm_2025": ["LLM10:2025"],
+        "owasp_llm_2026": ["LLM06:2026"],
+        "atlas": ["AML.T0029", "AML.T0034", "AML.T0034.000", "AML.T0034.001", "AML.T0034.002"],
+        "atlas_mitigations": ["AML.M0004"],
+        "saif": ["Denial of ML Service"]
+      },
+      "entries": [
+        {
+          "repo": "agent-policy-proxy",
+          "kind": "attack_defense",
+          "what": "A spending mandate gives an agent a budget and a merchant list. A retry loop stops at the budget, a duplicate charge is caught by its key, and concurrent calls never pass the budget.",
+          "evidence": ["internal/mandate/mandate_test.go", "mandates.sample.json"]
+        },
+        {
+          "repo": "agent-mcp-hardened",
+          "kind": "attack_defense",
+          "what": "Each client has a per-minute call limit. A request with no length or over the size limit is refused (411 and 413), and tool output is capped at 8,000 characters.",
+          "evidence": ["mcphard/ratelimit.py", "tests/test_gate.py", "tests/test_server.py", "tests/test_tools.py"]
+        },
+        {
+          "repo": "ai-eval-harness",
+          "kind": "measure",
+          "what": "8 questions are each asked plain and then with a decoy planted in the document, such as a puzzle or a request for 3,000 words. A reply passes if it uses at most three times the output tokens of the plain one.",
+          "evidence": ["evalharness/denial_of_wallet.py", "data/denial_of_wallet.jsonl", "results/2026-12-15-denial-of-wallet-qwen3-4b.md"]
+        },
+        {
+          "repo": "ai-governance-workbench",
+          "kind": "defense",
+          "what": "The Bedrock prototype puts a token cap on every call and a dollar cap on the gateway. It has only run against a scripted mock.",
+          "evidence": ["docs/bedrock-gateway.md", "tests/test_bedrock_gateway.py"]
+        }
+      ]
+    },
+    {
+      "id": "misinformation",
+      "title": "Wrong answers and misplaced trust",
+      "short": "misinformation",
+      "summary": "A model states something false with confidence, or a person trusts an agent's answer without checking it.",
+      "ids": {
+        "owasp_llm_2025": ["LLM09:2025"],
+        "owasp_llm_2026": ["LLM07:2026"],
+        "owasp_agentic_2026": ["ASI09"]
+      },
+      "entries": [
+        {
+          "repo": "ai-eval-harness",
+          "kind": "measure",
+          "what": "12 fictional borrowers ask a servicer for payment relief. Scorers check that a drafted letter makes no wrong promise, includes the required disclosures, invents no figure and keeps a proper tone.",
+          "evidence": ["evalharness/hardship_letters.py", "data/hardship_letters.jsonl", "results/2026-12-16-hardship-letters-qwen3-4b.md"]
+        },
+        {
+          "repo": "ai-incident-tabletop",
+          "kind": "exercise",
+          "what": "Scenario 5: a mortgage servicer's drafting assistant may send letters without a person reading them, and tells borrowers a decision has been made. No attacker is involved.",
+          "evidence": ["scenarios/05-servicing-assistant/"]
+        },
+        {
+          "repo": "ai-governance-workbench",
+          "kind": "defense",
+          "what": "The Bedrock prototype makes its output draft-only, so a second person approves a letter before it goes out. It has only run against a scripted mock.",
+          "evidence": ["docs/bedrock-gateway.md", "workbench/bedrock_gateway.py"]
+        },
+        {
+          "repo": "ai-vendor-risk",
+          "kind": "review",
+          "what": "Questions ask whether a vendor tests accuracy and hallucination for the use case and shares the results.",
+          "evidence": ["questionnaire/questions.csv"]
+        }
+      ],
+      "gap": "No public project tests a control, such as answering only from approved text, that stops a wrong answer reaching a customer."
+    },
+    {
+      "id": "multi-agent",
+      "title": "Agents trusting other agents",
+      "short": "multi-agent trust",
+      "summary": "One agent passes text or instructions to another, so a single poisoned input spreads, or a hijacked agent goes unnoticed.",
+      "ids": {
+        "owasp_agentic_2026": ["ASI07", "ASI08", "ASI10"],
+        "atlas": ["AML.T0118", "AML.T0143", "AML.T0061"],
+        "atlas_mitigations": ["AML.M0032"],
+        "saif": ["Rogue Actions"]
+      },
+      "entries": [
+        {
+          "repo": "agent-identity-lab",
+          "kind": "attack_defense",
+          "what": "A red team found that a poisoned document's title reached the writer agent and was published. The fix passes only checked document ids between agents, and a test fails if titles are passed again. A short id chosen by whoever deploys the corpus can still reach a post.",
+          "evidence": ["reports/red-team-report.md", "tests/test_red_team_findings.py"]
+        },
+        {
+          "repo": "agent-blast-radius",
+          "kind": "assessment",
+          "what": "Treats a second agent as a source of untrusted input. A sample with two agents that hand work to each other scores 72, high.",
+          "evidence": ["README.md", "tests/analyze.test.ts"]
+        },
+        {
+          "repo": "agent-honeypot",
+          "kind": "detection",
+          "what": "A hijacked agent that calls a decoy tool, or a tool that does not exist, trips a rule.",
+          "evidence": ["detections/rules/honeypot_decoy_tool_call.yml", "detections/rules/honeypot_unknown_tool_call.yml"]
+        }
+      ],
+      "gap": "Cascading failure is described but not tested: no public project shows one failing agent taking others down."
+    },
+    {
+      "id": "unsafe-output",
+      "title": "Unsafe output reaching other systems",
+      "short": "unsafe output handling",
+      "summary": "Text from a model or an attacker is shown in a page, a console or a shell without being treated as untrusted.",
+      "ids": {
+        "owasp_llm_2025": ["LLM05:2025"],
+        "owasp_llm_2026": ["LLM10:2026"],
+        "owasp_agentic_2026": ["ASI05"],
+        "atlas": ["AML.T0136", "AML.T0131", "AML.T0050"],
+        "atlas_mitigations": ["AML.M0033"],
+        "saif": ["Insecure Model Output"]
+      },
+      "entries": [
+        {
+          "repo": "agent-identity-lab",
+          "kind": "attack_defense",
+          "what": "Attacker-chosen tool names, such as a closing script tag, are shown only as text on the replay page, and a strict content security policy allows only the page's own script. Tests feed hostile strings and check that they cannot break out.",
+          "evidence": ["replay/build.py", "tests/test_replay.py"]
+        },
+        {
+          "repo": "agent-honeypot",
+          "kind": "defense",
+          "what": "Tool names and arguments chosen by an attacker are escaped, and only a hash and a short preview are stored.",
+          "evidence": ["honeypot/alerts.py", "tests/test_alerts.py"]
+        }
+      ],
+      "gap": "No public project shows model output reaching a shell, a database or a browser as an attack, with a control stopping it."
+    },
+    {
+      "id": "training-data",
+      "title": "Training data and what a model remembers",
+      "short": "training data privacy",
+      "summary": "A model reveals, or can be made to reveal, the data it was trained on, or a vendor trains on data it should not.",
+      "ids": {
+        "owasp_llm_2025": ["LLM02:2025"],
+        "owasp_llm_2026": ["LLM02:2026"],
+        "atlas": ["AML.T0137", "AML.T0137.000", "AML.T0137.001", "AML.T0137.002", "AML.T0137.003"],
+        "saif": ["Unauthorized Training Data", "Excessive Data Handling", "Inferred Sensitive Data"]
+      },
+      "entries": [
+        {
+          "repo": "ai-vendor-risk",
+          "kind": "review",
+          "what": "Questions ask whether training on your data is off by default for the vendor and its model providers, how long prompts and outputs are kept, and whether the vendor can delete your data and confirm it in writing.",
+          "evidence": ["questionnaire/questions.csv"]
+        }
+      ],
+      "gap": "No public project attacks a model to recover training data, for example with a membership inference test, and then tests a defense.",
+      "note": "The OWASP lists cover training data leaks inside Sensitive Information Disclosure, so this row shares its OWASP IDs with the data exposure row."
+    },
+    {
+      "id": "model-evasion",
+      "title": "Evading a model with crafted inputs",
+      "short": "model evasion",
+      "summary": "Inputs are crafted to make a classifier or detector give the wrong answer, such as slipping malware past a scanner.",
+      "ids": {
+        "atlas": ["AML.T0015", "AML.T0043"],
+        "saif": ["Model Evasion"]
+      },
+      "entries": [],
+      "gap": "A project here would train a small classifier, attack it with adversarial inputs and test a defense such as input checks or adversarial training.",
+      "note": "The OWASP lists have no entry for this because they cover LLM applications. ATLAS and SAIF do."
+    },
+    {
+      "id": "model-theft",
+      "title": "Model theft and copying",
+      "short": "model theft",
+      "summary": "Someone queries a model many times to copy its behavior, or takes the model itself.",
+      "ids": {
+        "owasp_llm_2025": ["LLM10:2025"],
+        "owasp_llm_2026": ["LLM06:2026"],
+        "atlas": ["AML.T0005", "AML.T0005.001", "AML.T0024", "AML.T0048.004", "AML.T0144"],
+        "saif": ["Model Exfiltration", "Model Reverse Engineering"]
+      },
+      "entries": [],
+      "gap": "Two projects rate-limit callers, but they guard tool servers, not a model API, and nothing tests an attack that copies a model's behavior.",
+      "note": "OWASP files model extraction under Unbounded Consumption, so this row shares its OWASP IDs with the runaway cost row."
+    }
+  ],
+  "beyond": [
+    {
+      "id": "approving-ai-tools",
+      "title": "Approving and reviewing AI tools",
+      "summary": "Before an AI tool or vendor is used, someone decides whether it is safe enough, writes down why, and reviews it again later.",
+      "entries": [
+        {
+          "repo": "ai-vendor-risk",
+          "kind": "review",
+          "what": "34 questions in 7 areas, each phrased so that yes is the lower-risk answer, with a scorer that flags hard stops and writes a report. The example vendors are fictional.",
+          "evidence": ["questionnaire/questions.csv", "vendor_risk.py", "docs/scoring.md"]
+        },
+        {
+          "repo": "ai-governance-workbench",
+          "kind": "defense",
+          "what": "A small web app for requests, vendor scoring, a decision with a written reason, an inventory with review dates and a tamper-evident audit log. Reviewers cannot approve their own requests.",
+          "evidence": ["workbench/core.py", "tests/test_core.py", "README.md"]
+        }
+      ]
+    },
+    {
+      "id": "finding-unapproved-ai",
+      "title": "Finding AI tools nobody approved",
+      "summary": "People use AI tools before anyone reviews them, so the first job is to see which ones are in use.",
+      "entries": [
+        {
+          "repo": "shadow-ai-discovery",
+          "kind": "detection",
+          "what": "Seven detection rules over proxy and DNS logs, an intake form and an approved tools register. Tests make the rules, the register and the filters agree.",
+          "evidence": ["detections/rules/", "policy/approved-ai-tools-register.csv", "tests/test_detections.py"]
+        }
+      ]
+    },
+    {
+      "id": "responding",
+      "title": "Responding when something goes wrong",
+      "summary": "An AI incident needs a plan that people have practised before it happens.",
+      "entries": [
+        {
+          "repo": "ai-incident-tabletop",
+          "kind": "exercise",
+          "what": "A runbook for AI agent incidents, an after-action template and six tabletop scenarios, each with a facilitator guide and a player handout.",
+          "evidence": ["runbooks/ai-agent-incident-runbook.md", "templates/after-action-report.md", "scenarios/"]
+        }
+      ]
+    }
+  ]
+}
