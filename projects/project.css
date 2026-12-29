@@ -17,6 +17,7 @@ h2{font-size:22px;font-weight:600;letter-spacing:-.01em;margin:0 0 10px}
 p{margin:0 0 14px}
 ul{margin:0 0 14px;padding-left:20px}li{margin:0 0 8px}
 .links{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 36px;padding:0;list-style:none}
+.tldr + .links{margin-top:-16px}
 .links a{display:inline-block;padding:9px 16px;border:1.5px solid var(--navy);border-radius:6px;color:var(--navy);font-weight:600;font-size:15px;text-decoration:none;transition:background-color .15s ease}
 @media (hover:hover){.links a:hover{background:var(--hover)}}
 footer{border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:14px}

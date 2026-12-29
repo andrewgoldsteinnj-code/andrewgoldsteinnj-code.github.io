@@ -3,7 +3,7 @@
 Source for my personal page: https://andrewgoldsteinnj-code.github.io
 
 ## About this site
-- `projects/` has one page for each of thirteen projects, with the walkthrough video (closed captions; synthetic voice) embedded on the page.
+- `projects/` has one page for each of thirteen projects, with the walkthrough video (closed captions; synthetic voice) embedded on the page. A row of links under the summary holds the demo (if there is one) and the code, so nobody scrolls past the video for them. A test checks that every page has the row and that its demo matches the home page card.
 - `how-the-videos-are-made/` explains how the videos are made with AI. Project footers link to it instead of repeating an AI note on every page. Every page is static and has its own Content-Security-Policy.
 - Static HTML served by GitHub Pages: `index.html` plus self-contained demo pages in `demos/`. No build step, no framework.
 - Each project card has a still frame from its video (`projects/*/thumb.jpg`, taken from `walkthrough.mp4`) that links to the project page, and the card title links there too. Cards line up row by row with CSS subgrid.

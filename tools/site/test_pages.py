@@ -154,6 +154,46 @@ def home_policy(html):
     return policy
 
 
+class ProjectPages(unittest.TestCase):
+    """Every project page puts its actions (the demo, if there is one, and the code)
+    in one row under the summary, above the video, so nobody scrolls for them."""
+
+    def pages(self):
+        found = sorted((ROOT / "projects").glob("*/index.html"))
+        self.assertEqual(len(found), 13, "expected one page for each of the thirteen projects")
+        return found
+
+    def test_the_action_row_sits_between_the_summary_and_the_video(self):
+        for page in self.pages():
+            html = page.read_text()
+            self.assertEqual(html.count('<ul class="links">'), 1, f"{page.parent.name}: expected one links row")
+            tldr = html.index('class="tldr"')
+            row = html.index('<ul class="links">')
+            video = html.index('<figure class="video">')
+            self.assertTrue(tldr < row < video, f"{page.parent.name}: the links row is not under the summary")
+
+    def test_every_page_links_its_own_code(self):
+        for page in self.pages():
+            row = re.search(r'<ul class="links">(.*?)</ul>', page.read_text(), re.S).group(1)
+            hrefs = re.findall(r'href="([^"]+)"', row)
+            self.assertIn(f"https://github.com/andrewgoldsteinnj-code/{page.parent.name}", hrefs, page.parent.name)
+
+    def test_the_demo_link_matches_the_card_on_the_home_page(self):
+        cards = {}
+        for foot in parse_home().cards:
+            slug = foot[0][0].split("/")[1]  # "projects/<slug>/"
+            cards[slug] = {href for href, text in foot if text == "Try it"}
+        for page in self.pages():
+            slug = page.parent.name
+            row = re.search(r'<ul class="links">(.*?)</ul>', page.read_text(), re.S).group(1)
+            on_page = {
+                href.replace("../../", "", 1)
+                for href, text in re.findall(r'<a href="([^"]+)"[^>]*>([^<]+)</a>', row)
+                if text == "Try it in your browser"
+            }
+            self.assertEqual(on_page, cards[slug], f"{slug}: the page and its card link different demos")
+
+
 class HomeSecurity(unittest.TestCase):
     """The home page has a policy like the other pages. Its one inline style and
     one inline script are allowed by hash, so editing either one means updating
