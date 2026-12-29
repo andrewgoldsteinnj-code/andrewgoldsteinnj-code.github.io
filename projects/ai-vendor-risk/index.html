@@ -18,6 +18,7 @@
   <h1>AI Vendor Risk Questionnaire</h1>
   <p class="tldr"><strong>TL;DR</strong> 34 questions for deciding whether to approve an AI vendor, each written so that yes is the lower-risk answer, plus a scorer that turns the answers into a risk tier.</p>
   <ul class="links">
+    <li><a href="../../demos/workbench-lab/">Try it in your browser</a></li>
     <li><a href="https://github.com/andrewgoldsteinnj-code/ai-vendor-risk" rel="noopener">Code on GitHub</a></li>
   </ul>
   <figure class="video">
@@ -31,6 +32,7 @@
   <section><h2>Situation</h2><p>Before a business buys an AI tool, someone has to ask the vendor the right questions. Generic security questionnaires miss what matters for products that take actions on their own.</p></section>
   <section><h2>What I built</h2><p>The questions cover seven areas, such as training on your data, which tools an agent may use and whether every tool call is logged. Some are hard stops that must be fixed or formally accepted before approval. The scorer is one small Python file with no packages. It combines weighted answers and hard stops into a tier and prints a report with the vendor's own note beside each hard stop. Framework references were checked against the NIST text.</p></section>
   <section><h2>Result</h2><p>In the recording, a fictional agent platform called Scout answers that training is only partly off, tools are on for every agent, and only final messages are logged. It rates High, at about 60% weighted risk, with its hard stops listed. Agent and tool permissions is the worst area at 89%. A fictional meeting summarizer that takes no actions rates Medium with no hard stops.</p></section>
+  <section><h2>Try it</h2><p>The AI Governance Workbench demo asks these 34 questions and scores them with a copy of this scorer. Ask for a tool, switch to a reviewer, fill in Scout's answers and score the vendor: it comes out High at 60.1% risk, as in the recording. The page runs a JavaScript copy of the scorer, and a test in the workbench repo compares it with the Python on a few hundred scripted sessions. <a href="../../demos/workbench-lab/">Try it in your browser</a>.</p></section>
   </div>
   <footer>
     <p>Both vendors are fictional, and the weights are one person's judgment. A vendor's yes is a claim, not checked evidence.</p>
