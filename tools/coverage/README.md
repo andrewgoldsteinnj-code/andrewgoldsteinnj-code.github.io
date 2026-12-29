@@ -48,6 +48,8 @@ The status is computed, never typed in, so it cannot drift from the entries.
 3. Run `python3 tools/coverage/build.py build --repos-dir DIR`.
 4. Run the tests, then commit `matrix.json` and `coverage/index.html` together. A test fails if the committed page is not what the script writes today.
 
+`reviewed` in `matrix.json` stays `false` until Andrew has said he read the page. While it is `false`, the page footer says only that the page was built with Claude Code. Set it to `true` after he says he has read it, rebuild, and add "and reviewed by Andrew Goldstein" to the last line of this README in the same commit.
+
 ## Refreshing the sources
 
 `python3 tools/coverage/build.py refresh` reads the newest ATLAS data file listed in the MITRE ATLAS repo's `dist/manifest.yaml`, the three OWASP list pages and the SAIF risks page, then rewrites `sources.json`. It stops without writing when a page's layout has changed so the parser finds nothing, or when the ATLAS file is not the release the manifest names. After a refresh, run `build`. A new OWASP or SAIF entry makes `check` fail until a row covers it, and an ATLAS ID that was removed fails the same way.
@@ -66,4 +68,4 @@ The page counts public repos only. `--overlay FILE` points at a private JSON fil
 - Tested means one control held against that project's own attacks. It does not mean the risk is solved.
 - Nothing here runs a model or calls a cloud service. The projects behind the map use scripted stand-ins, fictional data and local runs, and the page says so.
 
-Built with Claude Code and reviewed by Andrew Goldstein.
+Built with Claude Code.

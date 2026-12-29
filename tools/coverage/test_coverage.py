@@ -316,6 +316,13 @@ class ValidateTests(unittest.TestCase):
         self.assertProblem("schema must be 1", lambda m, s: m.update(schema=2))
         self.assertProblem("checked must be a date", lambda m, s: m.update(checked="29 December"))
 
+    def test_the_reviewed_flag_must_be_true_or_false(self):
+        self.assertEqual(self.problems(lambda m, s: m.update(reviewed=True)), [])
+        self.assertEqual(self.problems(lambda m, s: m.update(reviewed=False)), [])
+        for bad in ("yes", 1, None, "false"):
+            with self.subTest(value=bad):
+                self.assertProblem("reviewed must be true or false", lambda m, s, v=bad: m.update(reviewed=v))
+
     def test_an_id_that_is_not_in_the_saved_sources(self):
         self.assertProblem("is not in sources.json", lambda m, s: m["rows"][0]["ids"]["atlas"].append("AML.T9999"))
 
@@ -522,8 +529,18 @@ class RenderTests(unittest.TestCase):
         self.assertIn("3 techniques and 1 mitigations", self.page)
         self.assertIn("2026.12, released 2026-12-23", self.page)
 
-    def test_the_footer_says_how_it_was_built(self):
-        self.assertIn("Built with Claude Code and reviewed by Andrew Goldstein.", self.page)
+    def test_the_footer_does_not_claim_a_review_until_the_flag_is_true(self):
+        self.assertIn("<p>Built with Claude Code. Visits are counted without cookies.</p>", self.page)
+        self.assertNotIn("reviewed by", self.page)
+        matrix = tiny_matrix()
+        matrix["reviewed"] = False
+        self.assertEqual(self.page, build.render(matrix, tiny_sources()))
+
+    def test_the_footer_names_the_reviewer_once_the_flag_is_true(self):
+        matrix = tiny_matrix()
+        matrix["reviewed"] = True
+        page = build.render(matrix, tiny_sources())
+        self.assertIn("<p>Built with Claude Code and reviewed by Andrew Goldstein. Visits are counted without cookies.</p>", page)
 
     def test_the_page_says_it_counts_only_public_projects(self):
         self.assertIn("It counts only public projects.", self.page)
@@ -645,6 +662,14 @@ class CommittedFileTests(unittest.TestCase):
             found = re.search(r'<meta http-equiv="Content-Security-Policy" content="([^"]*)"', text)
             self.assertIsNotNone(found, path)
             self.assertEqual(found.group(1), build.CSP, f"{path.relative_to(ROOT)} has a different policy")
+
+    def test_the_footer_matches_the_reviewed_flag_in_the_matrix(self):
+        page = build.PAGE_PATH.read_text(encoding="utf-8")
+        if self.matrix.get("reviewed") is True:
+            self.assertIn("Built with Claude Code and reviewed by Andrew Goldstein.", page)
+        else:
+            self.assertIn("Built with Claude Code. Visits are counted without cookies.", page)
+            self.assertNotIn("reviewed by", page, "the footer claims a review that matrix.json says has not happened")
 
     def test_the_committed_page_has_the_same_safety_properties(self):
         page = build.PAGE_PATH.read_text(encoding="utf-8")

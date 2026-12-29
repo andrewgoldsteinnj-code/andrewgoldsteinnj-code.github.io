@@ -1,6 +1,7 @@
 {
   "schema": 1,
   "checked": "2026-12-29",
+  "reviewed": false,
   "repos": {
     "agent-blast-radius": {"name": "Agent Blast Radius Analyzer", "public": true, "commit": "2d930017858d25bf5cfefb0314cb702fd3cd7a9d"},
     "agent-honeypot": {"name": "Agent Honeypot", "public": true, "commit": "fa9218d052efca78eef7d1c269e2d22165d78937"},

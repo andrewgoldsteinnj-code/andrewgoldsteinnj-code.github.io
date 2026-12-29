@@ -374,6 +374,8 @@ def validate(matrix, sources, repos_dir=None, site_root=None):
         err("matrix.json: schema must be 1")
     if not re.match(r"^\d{4}-\d{2}-\d{2}$", str(matrix.get("checked", ""))):
         err("matrix.json: checked must be a date, YYYY-MM-DD")
+    if "reviewed" in matrix and not isinstance(matrix["reviewed"], bool):
+        err("matrix.json: reviewed must be true or false")
     known = sources.get("sources", {})
     repos = matrix.get("repos", {})
     for name, repo in repos.items():
@@ -616,6 +618,8 @@ def render(matrix, sources):
     retrieved = sources["retrieved"]
     counts = summary_counts(rows)
     tldr = tldr_text(rows)
+    # The footer says Andrew reviewed the page only after he has said he read it (matrix.json "reviewed").
+    credit = "Built with Claude Code and reviewed by Andrew Goldstein." if matrix.get("reviewed") is True else "Built with Claude Code."
     description = (
         f"Which AI security risks from the OWASP, MITRE ATLAS and Google SAIF lists have a public project "
         f"that runs an attack and tests the control: {counts['tested']} tested, {counts['partly']} partly, "
@@ -733,7 +737,7 @@ def render(matrix, sources):
   </section>
   </div>
   <footer>
-    <p>Built with Claude Code and reviewed by Andrew Goldstein. Visits are counted without cookies.</p>
+    <p>{credit} Visits are counted without cookies.</p>
     <p id="views-line" hidden>Views of this page: <span id="views"></span></p>
   </footer>
 </main>
