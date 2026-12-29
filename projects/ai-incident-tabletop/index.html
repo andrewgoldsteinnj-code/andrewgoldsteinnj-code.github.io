@@ -17,6 +17,10 @@
   <p class="back"><a href="../../#projects">Back to all projects</a></p>
   <h1>AI Incident Tabletop Pack</h1>
   <p class="tldr"><strong>TL;DR</strong> Six 90 minute exercises for a security team, such as a poisoned supplier document that makes an agent email customer data out, plus a runbook and an after-action template.</p>
+  <ul class="links">
+    <li><a href="../../demos/tabletop/">Try it in your browser</a></li>
+    <li><a href="https://github.com/andrewgoldsteinnj-code/ai-incident-tabletop" rel="noopener">Code on GitHub</a></li>
+  </ul>
   <figure class="video">
     <video controls preload="none" poster="poster.png" width="1280" height="720">
       <source src="walkthrough.mp4" type="video/mp4">
@@ -29,9 +33,6 @@
   <section><h2>What I built</h2><p>Six scenarios. Four use one fictional company: a poisoned supplier document, a memory feature that leaks HR details, a poisoned wiki that sends employees to a fake VPN link, and a payment agent with too much permission. A fifth, for a fictional mortgage servicer, has a drafting assistant that sends letters nobody reads. A sixth has a caller imitating the CFO who talks a treasury team into having its AI agent change a vendor's bank details and release a payment. Each has a facilitator guide with timed injects and discussion questions, and a one-page player handout with no injects in it. A runbook covers triage, containment, evidence, recovery and lessons learned, and a template records the after-action report.</p><p>The technical side of scenario 1 matches the Agent Identity Lab demo, so a facilitator can show the attack and then the control.</p></section>
   <section><h2>Result</h2><p>Six scenarios and one runbook, with framework references to NIST SP 800-61 Rev. 3, the OWASP Top 10 for LLM Applications 2025 and MITRE ATLAS. The references were checked on Dec 5, 2026. The OWASP numbers were confirmed through secondary guides, not the OWASP page itself, and the pack says so. One OWASP ID in scenario 5 was not checked at the source, and scenario 6 cites no real-world case. MITRE has since moved one of the ATLAS techniques the pack cites (AML.T0057, now AML.T0085.002), and the pack has not been updated yet.</p></section>
   <section><h2>Try it</h2><p>A solo version of scenario 4 (the payment agent) and scenario 6 (the call from the CFO) runs in your browser. You get five steps and pick what you would do at each one, see whether it matches good practice or is a gap, and finish with an after-action sheet to copy or print. Which choices count as good practice is my judgment, a solo run misses the group discussion that makes a tabletop work, and it has not been tested with a screen reader on a phone or in browsers other than Chromium. <a href="../../demos/tabletop/">Try the solo tabletop</a>.</p></section>
-  <ul class="links">
-    <li><a href="https://github.com/andrewgoldsteinnj-code/ai-incident-tabletop" rel="noopener">Code on GitHub</a></li>
-  </ul>
   </div>
   <footer>
     <p>Not yet run with a real team, and the company and people are fictional.</p>
