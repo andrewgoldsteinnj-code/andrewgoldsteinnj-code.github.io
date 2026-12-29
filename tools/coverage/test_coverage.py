@@ -252,6 +252,14 @@ class ParserTests(unittest.TestCase):
         self.assertEqual(list(found), ["Data Poisoning", "Prompt Injection", "Rogue & Misused Actions"])
 
 
+class FetchTests(unittest.TestCase):
+    def test_only_https_urls_are_fetched(self):
+        for url in ("file:///etc/passwd", "http://example.test/x", "ftp://example.test/x", "//example.test/x", ""):
+            with self.subTest(url=url):
+                with self.assertRaises(ValueError):
+                    build._fetch(url)
+
+
 class BuildSourcesTests(unittest.TestCase):
     def reader(self, **overrides):
         files = {

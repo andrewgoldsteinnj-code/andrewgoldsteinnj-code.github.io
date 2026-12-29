@@ -227,7 +227,10 @@ def parse_saif(page):
 # ---------------------------------------------------------------------------
 
 def _fetch(url):
+    if not url.startswith("https://"):
+        raise ValueError(f"refusing to fetch a URL that is not https: {url}")
     request = urllib.request.Request(url, headers={"User-Agent": "coverage-map-refresh"})
+    # nosemgrep: dynamic-urllib-use-detected  (the scheme is checked to be https just above)
     with urllib.request.urlopen(request, timeout=60) as response:
         return response.read()
 
