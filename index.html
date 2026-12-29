@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-IpvwjlRlV1pf6KcrJw1q8YYKb2j9BNLwKELERPlbMqI=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://agoldstein.goatcounter.com; script-src 'self' 'sha256-MCStW2VGcAzDBWrWvikKe76j0jPrBzGugx23wZVuTAQ=' https://gc.zgo.at; connect-src https://agoldstein.goatcounter.com; media-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Andrew Goldstein | AI Agent Security</title>
 <meta name="description" content="Andrew Goldstein, security engineer focused on AI agent security and red teaming. Selected work, projects and certifications.">
 <meta property="og:title" content="Andrew Goldstein | AI Agent Security">
@@ -156,6 +157,20 @@
   .arch .col { fill: var(--muted); font-size: 12px; letter-spacing: 0.08em; }
   .arch .ln { stroke: var(--muted); stroke-width: 1.5; fill: none; marker-end: url(#a); }
   .arch .ar { fill: var(--muted); }
+  .arch-scroll { overflow-x: auto; }
+  .arch-scroll:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; }
+  .arch-hint { display: none; margin: 0 0 8px; font-size: 14px; color: var(--muted); }
+  @media (max-width: 40rem) {
+    .arch svg { min-width: 720px; }
+    .arch-hint { display: block; }
+  }
+
+  .quick { margin: 0 0 44px; }
+  .quick-label { margin: 0 0 10px; font-size: 15px; color: var(--muted); }
+  .quick-demos { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; padding: 0; list-style: none; }
+  .quick-demos a { display: inline-block; padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font-size: 15px; font-weight: 500; text-decoration: none; }
+  @media (hover: hover) { .quick-demos a:hover { border-color: var(--navy); } }
+  .quick-more { margin: 0; font-size: 15px; color: var(--muted); }
 </style>
 </head>
 <body>
@@ -183,6 +198,20 @@
   </header>
 
   <div class="body">
+  <nav class="quick" aria-label="Demos and sections">
+    <p class="quick-label">Try a demo. Each one runs in your browser on made-up data.</p>
+    <ul class="quick-demos">
+      <li><a href="demos/blast-radius/">Blast radius analyzer</a></li>
+      <li><a href="demos/spending-limits/">Agent spending limits</a></li>
+      <li><a href="demos/policy-gate.html">Agent tool gate</a></li>
+      <li><a href="demos/tabletop/">Solo incident tabletop</a></li>
+      <li><a href="demos/workbench-lab/">AI governance workbench</a></li>
+      <li><a href="demos/shadow-ai-rules/">Shadow AI rules</a></li>
+      <li><a href="demos/eval-lab/">AI eval scorers</a></li>
+    </ul>
+    <p class="quick-more"><a href="coverage/">AI security coverage map</a> · <a href="#about">About</a> · <a href="#work">Selected work</a></p>
+  </nav>
+
   <section class="projects" aria-labelledby="projects">
     <h2 id="projects">Projects</h2>
     <p class="intro">Thirteen projects on AI governance, risk and agent security. The first three cover approving AI tools, finding unapproved ones, and testing them. Each has a short captioned video (<a href="how-the-videos-are-made/">made with AI</a>), tests and a list of known limits, and uses only fictional or public data. Every number comes from that project's own tests or reports. Click a picture to play the video, or a title to open the page.</p>
@@ -228,21 +257,21 @@
         <h3><a href="projects/agent-blast-radius/">Agent Blast Radius Analyzer</a></h3>
         <p>Describe an agent's tools and credentials in a small file. The page, which runs only in your browser, shows what a fooled agent could reach and the fewest permission cuts that stop it.</p>
         <p class="result"><strong>On the sample inbox assistant the risk score goes from 75 (critical) to 30 (medium)</strong> after removing one tool, send_email. Samples are fictional.</p>
-        <p class="foot"><a href="demos/blast-radius/">Try out the demo</a> · <a href="https://github.com/andrewgoldsteinnj-code/agent-blast-radius" rel="noopener">View the code</a></p>
+        <p class="foot"><a href="projects/agent-blast-radius/">Read the project page</a> · <a href="demos/blast-radius/">Try it</a> · <a href="https://github.com/andrewgoldsteinnj-code/agent-blast-radius" rel="noopener">View the code</a></p>
       </li>
       <li class="card">
         <a class="thumb" href="projects/agent-identity-lab/"><img src="projects/agent-identity-lab/thumb.jpg" width="960" height="540" loading="lazy" alt="Terminal showing the demo run: the researcher's publish call is denied and the writer's publish call is allowed."><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z"/></svg></span><span class="dur" aria-hidden="true">1:53</span><span class="sr">Play the Agent Identity Lab video walkthrough, 1:53</span></a>
         <h3><a href="projects/agent-identity-lab/">Agent Identity Lab</a></h3>
         <p>Two AI agents each get their own short-lived token, and a tool server denies anything not on that agent's list. One document the researcher reads carries a planted instruction to publish; the call is denied and logged.</p>
         <p class="result"><strong>13 prompt injection cases each run end to end and all end in a denial.</strong> The identity provider is simulated OIDC, not a real one.</p>
-        <p class="foot"><a href="demos/policy-gate.html">Try out the demo</a> · <a href="https://github.com/andrewgoldsteinnj-code/agent-identity-lab" rel="noopener">View the code</a></p>
+        <p class="foot"><a href="projects/agent-identity-lab/">Read the project page</a> · <a href="demos/policy-gate.html">Try it</a> · <a href="https://github.com/andrewgoldsteinnj-code/agent-identity-lab" rel="noopener">View the code</a></p>
       </li>
       <li class="card">
         <a class="thumb" href="projects/agent-policy-proxy/"><img src="projects/agent-policy-proxy/thumb.jpg" width="960" height="540" loading="lazy" alt="Terminal showing a fooled agent's publish calls refused with reasons such as tool not allowed and unknown tool."><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z"/></svg></span><span class="dur" aria-hidden="true">1:50</span><span class="sr">Play the Agent Policy Proxy video walkthrough, 1:50</span></a>
         <h3><a href="projects/agent-policy-proxy/">Agent Policy Proxy</a></h3>
         <p>A small Go service between an AI agent and its tool server. It checks the token, asks a Cedar policy, writes an audit line, and only then forwards the call. It can also hold an agent's purchases to a budget, a merchant list and an approval line.</p>
         <p class="result"><strong>In the demo, 3 calls are allowed and 7 are refused,</strong> including a hidden-character tool name and a forged token.</p>
-        <p class="foot"><a href="projects/agent-policy-proxy/">Read the project page</a> · <a href="demos/spending-limits/">Try the spending limits</a> · <a href="https://github.com/andrewgoldsteinnj-code/agent-policy-proxy" rel="noopener">View the code</a></p>
+        <p class="foot"><a href="projects/agent-policy-proxy/">Read the project page</a> · <a href="demos/spending-limits/">Try it</a> · <a href="https://github.com/andrewgoldsteinnj-code/agent-policy-proxy" rel="noopener">View the code</a></p>
       </li>
       <li class="card">
         <a class="thumb" href="projects/aws-confused-deputy-lab/"><img src="projects/aws-confused-deputy-lab/thumb.jpg" width="960" height="540" loading="lazy" alt="Terminal showing the fixed trust policy that requires an external ID and a tenant tag."><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z"/></svg></span><span class="dur" aria-hidden="true">2:10</span><span class="sr">Play the AWS Confused Deputy Lab video walkthrough, 2:10</span></a>
@@ -281,6 +310,8 @@
       </li>
     </ul>
     <figure class="arch">
+      <p class="arch-hint">Scroll the picture sideways to see all of it.</p>
+      <div class="arch-scroll" tabindex="0" role="region" aria-label="How the projects fit together">
       <svg viewBox="0 0 900 330" role="img" aria-labelledby="archT archD">
         <title id="archT">How the projects fit together</title>
         <desc id="archD">Three groups: stop (Identity Lab, MCP server, AWS lab), find (Blast Radius Analyzer), and respond and govern (tabletop, vendor risk questionnaire, governance workbench). The AppSec pipeline checks the code of all of them.</desc>
@@ -300,6 +331,7 @@
         <path class="ln" d="M760 172 L760 186"/>
         <rect class="box" x="20" y="272" width="860" height="44" rx="8"/><text x="36" y="299">AppSec pipeline: secret, dependency and code scans on every repo above</text>
       </svg>
+      </div>
       <figcaption>The tabletop's first scenario uses the same attack as the Identity Lab. The Blast Radius samples include the lab's real policy. The workbench uses the vendor questionnaire as its assessment step.</figcaption>
     </figure>
   </section>
