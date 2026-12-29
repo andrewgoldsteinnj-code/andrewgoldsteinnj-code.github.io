@@ -4,7 +4,7 @@
     "tabletop": {
       "repo": "ai-incident-tabletop",
       "path": "demo",
-      "commit": "4552798e4d48414de92a0852a5307e28e40eb898",
+      "commit": "5f34fb4f6fe8e1e481f97e0b039d13735782f12f",
       "skip": [
         "options.json"
       ],
@@ -15,7 +15,7 @@
           "site": "1d90afb590084792f690afdfdcfb21f951f970490133c2833afd6899462c2515"
         },
         "index.html": {
-          "source": "50f2634271fab2930d9385837bf08a4f387cab9b556565aaa29106fade316c3b",
+          "source": "50fc9ca018528fc75a394a619be0841ff73a3dddafb907ccbac3489800b8e2b1",
           "site": "c68ba8502e17c4b7576da338105007e7962473991f307a7f93a78dc762f6643a"
         },
         "scenarios.js": {
@@ -31,17 +31,17 @@
     "spending-limits": {
       "repo": "agent-policy-proxy",
       "path": "playground",
-      "commit": "b3b2bd4e2bd4939030a7d25b924e61bc43cea6b7",
+      "commit": "65f49364b09a0f8c36fd585f25dd386893ec608c",
       "skip": [],
       "reviewed": false,
       "files": {
         "index.html": {
-          "source": "719b10800d060c53a1a83069a23316a86fb706bc5c1297c847ddc63178cddb1c",
+          "source": "6124859b2af2c5c65f3f1f7ab0587d6322985bd66bf997aadae51dc1df686449",
           "site": "6143a8c9603f14a0d50bd9f4d68a7561f914410ea6b12c7a0c5f772845c65e13"
         },
         "playground.css": {
-          "source": "06a180ee9ab147665a2958c3e57f2b10f12e7410b81a766751474ea02b21c579",
-          "site": "06a180ee9ab147665a2958c3e57f2b10f12e7410b81a766751474ea02b21c579"
+          "source": "11f095e0fa25750b3d38fed056d4cebc72af7b65875231dcdb319fe17a8f9e0c",
+          "site": "11f095e0fa25750b3d38fed056d4cebc72af7b65875231dcdb319fe17a8f9e0c"
         },
         "playground.js": {
           "source": "dd6f89a93fa3690919c6a741e1206f654e0f1261c3f3c61f0acf0c1dc1b7ca33",
@@ -53,7 +53,7 @@
         },
         "site.css": {
           "source": null,
-          "site": "f38f22591883290532a50b867c5a868b49700406f23f7bf7491be406329ece25"
+          "site": "9f5e7aa1a6b3d06e310ce6bd548fb77127738375ab1ff506969d52067148de29"
         },
         "wasm_exec.js": {
           "source": "0c949f4996f9a89698e4b5c586de32249c3b69b7baadb64d220073cc04acba14",

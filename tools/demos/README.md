@@ -31,19 +31,19 @@ python3 -m unittest discover -s tools/demos -v
 
 Every file is byte for byte the source file except these:
 
-- Both `index.html` files get a back link to the project page, a page description for link previews and, while `reviewed` is `false`, one sentence edited to drop "reviewed by Andrew Goldstein".
-- `demos/spending-limits/index.html` also loads `site.css`, which the site adds. It makes the results table readable on a phone (the table could not get narrower than 581px, so the whole page scrolled sideways) and fixes the Run button's text in dark mode (white on light blue, a 2.1 to 1 contrast). `playground.css` is untouched.
+- Both `index.html` files get a back link to the project page and a page description for link previews.
+- `demos/spending-limits/index.html` also loads `site.css`, which the site adds. On a phone it shows each attempt as a small block instead of a table row. The proxy's own phone fix (agent-policy-proxy PR 10) keeps the page from scrolling sideways by letting the table scroll inside its box, but at 390px the Result column starts off screen (it begins at 376px and the box ends at 370px), and nothing on the page says to swipe. In blocks, the outcome and the amount are in view at once. `site.css` loads after `playground.css` and undoes its `white-space:nowrap` on cells. `playground.css` itself is untouched.
 - `options.json` is left out of the tabletop copy. It is input for the source repo's data script and the page never loads it.
 
 The edits are listed in `PATCHES` and `ADDED` in `sync.py`. A sync stops if an edit does not match the source exactly once.
 
 ## The review line
 
-The source pages say "reviewed by Andrew Goldstein". The copies drop that until he has said he has read them. After he does, set `reviewed` to `true` for the demo in `sources.json`, run `sync`, and the source's own wording comes back. A test fails if a page claims a review while its flag is `false`.
+Both source pages dropped "reviewed by Andrew Goldstein" until he has read them (ai-incident-tabletop PR 6, agent-policy-proxy PR 10), and the copies carry the sources' own words. This tool adds no claim and removes none. After he says he has read a page, the source repo's owner puts the line back there. Then run `sync --ref origin/main`, set `reviewed` to `true` for that demo in `sources.json`, and commit both. A test fails if a copy claims a review while its flag is `false`, so a restored line cannot reach the site by accident.
 
 ## The WebAssembly file
 
-`playground.wasm` is about 5 MB and is a build output, not something to read. On Dec 29, 2026, `scripts/build-playground.sh --check` ran in agent-policy-proxy at the recorded commit with Go 1.27.5. It rebuilt the file, and the bytes matched the committed copy, which is the copy here. A new version adds another 5 MB to this repo's history, so refresh it only when the proxy's purchase limits change.
+`playground.wasm` is about 5 MB and is a build output, not something to read. On Dec 29, 2026, `scripts/build-playground.sh --check` ran in agent-policy-proxy at b3b2bd4 with Go 1.27.5. It rebuilt the file, and the bytes matched the committed copy, which is the copy here. The recorded commit has since moved to 65f4936. That change touched only the page, its stylesheet and the proxy's progress log, not the Go code, so the file is the same one. A new version adds another 5 MB to this repo's history, so refresh it only when the proxy's purchase limits change.
 
 ## What the page tests cover
 

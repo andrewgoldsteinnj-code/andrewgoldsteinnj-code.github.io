@@ -276,12 +276,27 @@ class CopyTests(unittest.TestCase):
                     self.assertRegex(h["source"], r"^[0-9a-f]{64}$")
                     self.assertEqual(h["source"] != h["site"], changed, "%s/%s" % (name, fname))
 
-    def test_the_unreviewed_edit_only_removes_the_review_claim(self):
+    def test_no_edit_adds_or_removes_a_review_claim(self):
+        # The source pages carry the right wording themselves now (ai-incident-tabletop
+        # PR 6 and agent-policy-proxy PR 10). This tool only adds a back link, a
+        # description and a stylesheet link, so a claim can only come from the source,
+        # and check() stops it while the demo's flag is false.
         for name in COPIED:
-            for old, new in sync.PATCHES[name]["unreviewed"]:
-                self.assertIn("reviewed by Andrew Goldstein", old)
-                self.assertNotIn("reviewed", new)
-                self.assertTrue(new.startswith(old[: old.index("Built with Claude Code") + len("Built with Claude Code")]))
+            self.assertNotIn("unreviewed", sync.PATCHES[name])
+            for old, new in sync.PATCHES[name]["always"]:
+                self.assertNotIn("reviewed", old.lower())
+                self.assertNotIn("reviewed", new.lower())
+
+    def test_the_added_stylesheet_only_does_the_phone_table(self):
+        css = sync.ADDED["spending-limits"]["site.css"]
+        # The proxy fixed the Run button's dark-mode contrast at source with the same
+        # color, so the site does not repeat it.
+        self.assertNotIn("prefers-color-scheme", css)
+        self.assertIn("@media (max-width:40rem)", css)
+        # The proxy's phone rule sets white-space:nowrap on cells. The blocks must wrap.
+        self.assertIn("white-space:normal", css)
+        self.assertNotIn("\u2014", css)
+        self.assertNotIn("\u2013", css)
 
 
 class LinkTests(unittest.TestCase):
