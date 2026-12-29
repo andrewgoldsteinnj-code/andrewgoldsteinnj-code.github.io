@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://agoldstein.goatcounter.com; script-src 'self' https://gc.zgo.at; connect-src https://agoldstein.goatcounter.com; media-src 'self'; base-uri 'none'; form-action 'none'">
 <title>AI Incident Tabletop Pack | Andrew Goldstein</title>
-<meta name="description" content="Four 90 minute exercises for a security team handling incidents that involve AI agents, plus a runbook and an after-action template.">
+<meta name="description" content="Six 90 minute exercises for a security team handling incidents that involve AI agents, plus a runbook, an after-action template and a solo version you can try in a browser.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231e3a8a'/%3E%3Ctext x='16' y='22' font-family='sans-serif' font-size='15' font-weight='700' fill='%23ffffff' text-anchor='middle'%3EAG%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,7 +16,7 @@
 <main>
   <p class="back"><a href="../../#projects">Back to all projects</a></p>
   <h1>AI Incident Tabletop Pack</h1>
-  <p class="tldr"><strong>TL;DR</strong> Four 90 minute exercises for a security team, such as a poisoned supplier document that makes an agent email customer data out, plus a runbook and an after-action template.</p>
+  <p class="tldr"><strong>TL;DR</strong> Six 90 minute exercises for a security team, such as a poisoned supplier document that makes an agent email customer data out, plus a runbook and an after-action template.</p>
   <figure class="video">
     <video controls preload="none" poster="poster.png" width="1280" height="720">
       <source src="walkthrough.mp4" type="video/mp4">
@@ -26,15 +26,16 @@
   </figure>
   <div class="body">
   <section><h2>Situation</h2><p>Most incident response plans were written before companies gave AI agents tools and data access. A prompt injection that makes an agent send data out does not look like malware, and the first person to notice is often a business user, not the security team.</p></section>
-  <section><h2>What I built</h2><p>Four scenarios for one fictional company: a poisoned supplier document, a memory feature that leaks HR details, a poisoned wiki that sends employees to a fake VPN link, and a payment agent with too much permission. Each has a facilitator guide with timed injects and discussion questions. Scenario 1 also has a one-page player handout with no injects in it. A runbook covers triage, containment, evidence, recovery and lessons learned, and a template records the after-action report.</p><p>The technical side of scenario 1 matches the Agent Identity Lab demo, so a facilitator can show the attack and then the control.</p></section>
-  <section><h2>Result</h2><p>Four scenarios and one runbook, with framework references to NIST SP 800-61 Rev. 3, the OWASP Top 10 for LLM Applications 2025 and MITRE ATLAS. The references were checked on Dec 5, 2026. The OWASP numbers were confirmed through secondary guides, not the OWASP page itself, and the pack says so.</p></section>
+  <section><h2>What I built</h2><p>Six scenarios. Four use one fictional company: a poisoned supplier document, a memory feature that leaks HR details, a poisoned wiki that sends employees to a fake VPN link, and a payment agent with too much permission. A fifth, for a fictional mortgage servicer, has a drafting assistant that sends letters nobody reads. A sixth has a caller imitating the CFO who talks a treasury team into having its AI agent change a vendor's bank details and release a payment. Each has a facilitator guide with timed injects and discussion questions, and a one-page player handout with no injects in it. A runbook covers triage, containment, evidence, recovery and lessons learned, and a template records the after-action report.</p><p>The technical side of scenario 1 matches the Agent Identity Lab demo, so a facilitator can show the attack and then the control.</p></section>
+  <section><h2>Result</h2><p>Six scenarios and one runbook, with framework references to NIST SP 800-61 Rev. 3, the OWASP Top 10 for LLM Applications 2025 and MITRE ATLAS. The references were checked on Dec 5, 2026. The OWASP numbers were confirmed through secondary guides, not the OWASP page itself, and the pack says so. One OWASP ID in scenario 5 was not checked at the source, and scenario 6 cites no real-world case. MITRE has since moved one of the ATLAS techniques the pack cites (AML.T0057, now AML.T0085.002), and the pack has not been updated yet.</p></section>
+  <section><h2>Try it</h2><p>A solo version of scenario 4 (the payment agent) and scenario 6 (the call from the CFO) runs in your browser. You get five steps and pick what you would do at each one, see whether it matches good practice or is a gap, and finish with an after-action sheet to copy or print. Which choices count as good practice is my judgment, a solo run misses the group discussion that makes a tabletop work, and it has not been tested with a screen reader on a phone or in browsers other than Chromium. <a href="../../demos/tabletop/">Try the solo tabletop</a>.</p></section>
   <ul class="links">
     <li><a href="https://github.com/andrewgoldsteinnj-code/ai-incident-tabletop" rel="noopener">Code on GitHub</a></li>
   </ul>
   </div>
   <footer>
     <p>Not yet run with a real team, and the company and people are fictional.</p>
-    <p>Built with Claude Code and reviewed by Andrew Goldstein. <a href="../../how-the-videos-are-made/">How the videos are made</a>. Visits are counted without cookies.</p>
+    <p>Built with Claude Code. <a href="../../how-the-videos-are-made/">How the videos are made</a>. Visits are counted without cookies.</p>
     <p id="views-line" hidden>Views of this page: <span id="views"></span></p>
   </footer>
 </main>

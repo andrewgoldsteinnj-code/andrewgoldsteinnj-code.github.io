@@ -1,0 +1,233 @@
+#!/usr/bin/env python3
+"""Copy the hosted demos from their source repos and check they have not drifted.
+
+Two demos on this site are built and tested in other repos. The copies here are
+never edited by hand. tools/demos/sources.json records where each copy came
+from (repo, commit) and a SHA-256 for every file, before and after the small
+edits listed in PATCHES below.
+
+  python3 tools/demos/sync.py check
+      Verify that every file under demos/<name>/ matches the record. This is
+      what the unit tests and scripts/check.sh run. It reads no other repo.
+
+  python3 tools/demos/sync.py sync --repos-dir ~/code
+      Recopy each demo at the commit in sources.json, from a clone found at
+      <repos-dir>/<repo>.
+
+  python3 tools/demos/sync.py sync --repos-dir ~/code --ref origin/main
+      Move every demo to a newer commit, then rewrite sources.json.
+
+Standard library only. It reads git objects with `git cat-file` and writes
+bytes. It never runs, imports or renders anything it copies.
+"""
+import argparse
+import datetime
+import hashlib
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+SOURCES = Path(__file__).with_name("sources.json")
+
+BACK = '<p><a href="{href}">Back to the project page</a></p>'
+
+# Files the site adds beside a copy. They are not part of the source repo and
+# are written by sync like everything else, so nothing under demos/ is edited by hand.
+ADDED = {
+    "spending-limits": {
+        "site.css": """/* Added by this site. It is not part of the agent-policy-proxy playground.
+   It uses the page's own colors and variables, and playground.css is untouched.
+   1. Dark mode: the Run button had white text on light blue, a 2.1 to 1 contrast.
+      It now uses the page's dark background color for its text.
+   2. Phones: the six column results table cannot get narrower than 581px, so the
+      whole page scrolled sideways. Under 40rem each attempt is a small block instead. */
+@media (prefers-color-scheme:dark){
+  #run{color:var(--bg)}
+}
+@media (max-width:40rem){
+  #results thead{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  #results,#results tbody{display:block}
+  #results tr{display:grid;grid-template-columns:1.6rem 1fr auto;column-gap:.5rem;row-gap:.1rem;padding:.6rem 0;border-bottom:1px solid var(--line)}
+  #results td{display:block;min-width:0;padding:0;border:0;overflow-wrap:anywhere}
+  #results td:nth-child(1){grid-column:1;grid-row:1;color:var(--muted)}
+  #results td:nth-child(2){grid-column:2;grid-row:1;font-weight:600}
+  #results td:nth-child(4){grid-column:3;grid-row:1}
+  #results td:nth-child(3){grid-column:2 / -1;grid-row:2;color:var(--muted)}
+  #results td:nth-child(5){grid-column:2 / -1;grid-row:3}
+  #results td:nth-child(6){grid-column:2 / -1;grid-row:4;color:var(--muted);text-align:left}
+  #results td:nth-child(6)::before{content:"Spent so far "}
+}
+"""
+    },
+}
+
+# The only edits made to a copied file. Each "old" string must occur exactly
+# once in the source, or the sync stops. "always" edits add a back link and a
+# page description. "unreviewed" edits drop the claim that Andrew Goldstein
+# reviewed the page; they apply while the demo's "reviewed" flag in
+# sources.json is false, which is until he says he has read the page.
+PATCHES = {
+    "tabletop": {
+        "file": "index.html",
+        "always": [
+            (
+                "<title>Solo tabletop: AI incident practice</title>\n",
+                "<title>Solo tabletop: AI incident practice</title>\n"
+                '<meta name="description" content="Step through a fictional AI incident on your own, '
+                "pick a move at each of five steps, and get an after-action sheet. "
+                'Runs in your browser. Nothing is sent or stored.">\n',
+            ),
+            (
+                "<header>\n  <h1>Solo tabletop</h1>",
+                "<header>\n  " + BACK.format(href="../../projects/ai-incident-tabletop/") + "\n  <h1>Solo tabletop</h1>",
+            ),
+        ],
+        "unreviewed": [
+            ("Built with Claude Code, reviewed by Andrew Goldstein. ", "Built with Claude Code. "),
+        ],
+    },
+    "spending-limits": {
+        "file": "index.html",
+        "always": [
+            (
+                "<title>Agent spending limits: playground</title>\n",
+                "<title>Agent spending limits: playground</title>\n"
+                '<meta name="description" content="Change a budget, a merchant list or an approval line '
+                "and watch a sample AI agent's purchases get stopped. The checks are the Agent Policy "
+                'Proxy\'s Go code running in your browser. No real money.">\n',
+            ),
+            (
+                '<header>\n  <p class="kicker">Playground</p>',
+                "<header>\n  " + BACK.format(href="../../projects/agent-policy-proxy/") + '\n  <p class="kicker">Playground</p>',
+            ),
+            (
+                '<link rel="stylesheet" href="playground.css">\n',
+                '<link rel="stylesheet" href="playground.css">\n<link rel="stylesheet" href="site.css">\n',
+            ),
+        ],
+        "unreviewed": [
+            (" Built with Claude Code and reviewed by Andrew Goldstein.</p>", " Built with Claude Code.</p>"),
+        ],
+    },
+}
+
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def load():
+    return json.loads(SOURCES.read_text(encoding="utf-8"))
+
+
+def apply_patches(text, patches):
+    """Apply (old, new) string edits. Each old string must occur exactly once."""
+    for old, new in patches:
+        if text.count(old) != 1:
+            raise ValueError("edit does not match exactly once in the source: " + repr(old[:70]))
+        text = text.replace(old, new)
+    return text
+
+
+def patches_for(name, reviewed):
+    spec = PATCHES[name]
+    return spec["always"] + ([] if reviewed else spec["unreviewed"])
+
+
+def check(root=ROOT, record=None):
+    """Return a list of problems. An empty list means every copy matches its record."""
+    record = record if record is not None else load()
+    problems = []
+    for name, d in record["demos"].items():
+        folder = root / "demos" / name
+        have = {p.name for p in folder.iterdir() if p.is_file()} if folder.is_dir() else set()
+        want = set(d["files"])
+        for extra in sorted(have - want):
+            problems.append("demos/%s/%s is not in the record" % (name, extra))
+        for gone in sorted(want - have):
+            problems.append("demos/%s/%s is missing" % (name, gone))
+        for fname, hashes in d["files"].items():
+            path = folder / fname
+            if path.is_file() and sha(path.read_bytes()) != hashes["site"]:
+                problems.append(
+                    "demos/%s/%s differs from the record. Copies are not edited by hand. Run sync." % (name, fname)
+                )
+        page = folder / PATCHES[name]["file"]
+        if d.get("reviewed") is not True and page.is_file() and "reviewed by" in page.read_text(encoding="utf-8").lower():
+            problems.append("demos/%s/%s claims a review, but reviewed is false in sources.json" % (name, page.name))
+    return problems
+
+
+def git_bytes(repo, *args):
+    # The arguments are fixed git subcommands plus a commit id and a path read
+    # from git itself, and no shell is involved.
+    out = subprocess.run(["git", "-C", str(repo), *args], check=True, capture_output=True)
+    return out.stdout
+
+
+def sync(repos_dir, ref=None, root=ROOT, date=None):
+    record = load()
+    for name, d in record["demos"].items():
+        repo = Path(repos_dir) / d["repo"]
+        if not (repo / ".git").exists():
+            raise SystemExit("no clone of %s at %s" % (d["repo"], repo))
+        commit = git_bytes(repo, "rev-parse", "--verify", (ref or d["commit"]) + "^{commit}").decode().strip()
+        listing = git_bytes(repo, "ls-tree", "-r", "-z", "--name-only", commit, d["path"] + "/").decode()
+        files = {}
+        for full in filter(None, listing.split("\0")):
+            rel = full[len(d["path"]) + 1:]
+            if "/" in rel:
+                raise SystemExit("%s: %s is in a subfolder, which this tool does not copy" % (name, full))
+            if rel in d.get("skip", []):
+                continue
+            files[rel] = git_bytes(repo, "cat-file", "blob", commit + ":" + full)
+        folder = root / "demos" / name
+        folder.mkdir(parents=True, exist_ok=True)
+        for old in folder.iterdir():
+            if old.is_file() and old.name not in files and old.name not in ADDED.get(name, {}):
+                old.unlink()
+        record_files = {}
+        for rel in sorted(files):
+            source = files[rel]
+            site = source
+            if rel == PATCHES[name]["file"]:
+                site = apply_patches(source.decode("utf-8"), patches_for(name, d.get("reviewed") is True)).encode("utf-8")
+            (folder / rel).write_bytes(site)
+            record_files[rel] = {"source": sha(source), "site": sha(site)}
+        for rel, text in sorted(ADDED.get(name, {}).items()):
+            (folder / rel).write_bytes(text.encode("utf-8"))
+            record_files[rel] = {"source": None, "site": sha(text.encode("utf-8"))}
+        record_files = dict(sorted(record_files.items()))
+        d["commit"] = commit
+        d["files"] = record_files
+    record["retrieved"] = date or datetime.date.today().isoformat()
+    SOURCES.write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
+    problems = check(root, record)
+    if problems:
+        raise SystemExit("\n".join(problems))
+    print("synced %d demos" % len(record["demos"]))
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    sub = ap.add_subparsers(dest="cmd")
+    sub.add_parser("check")
+    s = sub.add_parser("sync")
+    s.add_argument("--repos-dir", required=True)
+    s.add_argument("--ref")
+    s.add_argument("--date")
+    args = ap.parse_args(argv)
+    if args.cmd == "sync":
+        sync(args.repos_dir, args.ref, date=args.date)
+        return 0
+    problems = check()
+    for p in problems:
+        print("FAIL " + p)
+    print("demos: %s" % ("%d problems" % len(problems) if problems else "all copies match the record"))
+    return 1 if problems else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
