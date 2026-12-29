@@ -103,6 +103,16 @@ PATCHES = {
             ),
         ],
     },
+    "tool-pin-check": {
+        "file": "index.html",
+        "always": [
+            (
+                "<main>\n  <h1>Hardened MCP server: try the tool pin check</h1>",
+                "<main>\n  " + BACK.format(href="../../projects/agent-mcp-hardened/")
+                + "\n  <h1>Hardened MCP server: try the tool pin check</h1>",
+            ),
+        ],
+    },
 }
 
 

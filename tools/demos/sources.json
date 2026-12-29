@@ -60,6 +60,42 @@
           "site": "0c949f4996f9a89698e4b5c586de32249c3b69b7baadb64d220073cc04acba14"
         }
       }
+    },
+    "tool-pin-check": {
+      "repo": "agent-mcp-hardened",
+      "path": "web",
+      "commit": "eca7352d783d7a3def402b30e169bbf390f1f68d",
+      "skip": [
+        "README.md",
+        "parity-check.js"
+      ],
+      "reviewed": false,
+      "files": {
+        "app.js": {
+          "source": "fdca6018d4e635d633c804be355ea95f24b5da24c1cc37557701b40325c156a2",
+          "site": "fdca6018d4e635d633c804be355ea95f24b5da24c1cc37557701b40325c156a2"
+        },
+        "data.js": {
+          "source": "29ecfd609b7a2e21f2be01e0de1e5fbfb4f0311f0f23fe4dd48f0b647fab4757",
+          "site": "29ecfd609b7a2e21f2be01e0de1e5fbfb4f0311f0f23fe4dd48f0b647fab4757"
+        },
+        "index.html": {
+          "source": "05ac5ba9a4479015ffcf30c479cfd1538d0ab79e321de7002f520b71fd85df3e",
+          "site": "1f3eaaffce5b321e64aca7e991c5e5362c3b1698ebbe38ade5761a3b49de4571"
+        },
+        "pin.js": {
+          "source": "bede7ad3761011070a6c4010e4227ff2bd0b5f96fa6c2e8af0f28fb7a3e6cb25",
+          "site": "bede7ad3761011070a6c4010e4227ff2bd0b5f96fa6c2e8af0f28fb7a3e6cb25"
+        },
+        "scenarios.js": {
+          "source": "bd63bb18e4e5ee06203a7dafee75a9544a6f7025607489f842388dfe0cb2d725",
+          "site": "bd63bb18e4e5ee06203a7dafee75a9544a6f7025607489f842388dfe0cb2d725"
+        },
+        "style.css": {
+          "source": "2f89966af9ec740c27270a8d87a49ea0a6a2cf1574c74eb32b59df86a075d999",
+          "site": "2f89966af9ec740c27270a8d87a49ea0a6a2cf1574c74eb32b59df86a075d999"
+        }
+      }
     }
   }
 }

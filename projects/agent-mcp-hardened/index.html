@@ -18,6 +18,7 @@
   <h1>Hardened MCP Server</h1>
   <p class="tldr"><strong>TL;DR</strong> A small tool server for AI agents where every client has its own key and a short tool list, and everything else is refused and logged.</p>
   <ul class="links">
+    <li><a href="../../demos/tool-pin-check/">Try it in your browser</a></li>
     <li><a href="https://github.com/andrewgoldsteinnj-code/agent-mcp-hardened" rel="noopener">Code on GitHub</a></li>
   </ul>
   <figure class="video">
@@ -31,6 +32,7 @@
   <section><h2>Situation</h2><p>Agents call tools through servers like this one, and a note an agent reads can carry a hidden instruction. Labelling text as untrusted doesn't stop a model from obeying it. A missing tool does.</p></section>
   <section><h2>What I built</h2><p>The server runs on the local machine only. Each client has a key and a list of tools it may call. A reader can list and read notes. An editor can also add one. Input is checked strictly, and every call writes one audit line that keeps a hash of the arguments, so a secret in a request never lands in a file.</p><p>A client-side check compares each tool the server lists against a lock file of approved hashes, which catches a server that quietly changes a tool.</p></section>
   <section><h2>Result</h2><p>In the recording, a note holds a planted instruction to write. The reader obeys, the server refuses, and the log shows it. A path that climbs out of the notes folder, an unknown tool and an unknown key all fail the same way. Changing one hash in a copy of the lock file makes the client check fail, as it would for an edited tool. Eleven controls were broken on purpose during development, and each break made at least one test fail.</p></section>
+  <section><h2>Try it</h2><p>The tool pin check runs in your browser on the three sample tools. Change one word of a description, loosen a limit in a schema, rename a tool or add one, and the check fails with the same messages the command prints. The page runs a JavaScript copy of the hash and the comparison, and a test in the repo hashes more than 1,500 edited tools both ways and fails on any difference. <a href="../../demos/tool-pin-check/">Try it in your browser</a>.</p></section>
   </div>
   <footer>
     <p>The notes and clients are fictional samples, and it runs on this computer only.</p>
