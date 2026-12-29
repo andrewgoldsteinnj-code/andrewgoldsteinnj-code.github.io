@@ -38,19 +38,16 @@ BACK = '<p><a href="{href}">Back to the project page</a></p>'
 ADDED = {
     "spending-limits": {
         "site.css": """/* Added by this site. It is not part of the agent-policy-proxy playground.
-   It uses the page's own colors and variables, and playground.css is untouched.
-   1. Dark mode: the Run button had white text on light blue, a 2.1 to 1 contrast.
-      It now uses the page's dark background color for its text.
-   2. Phones: the six column results table cannot get narrower than 581px, so the
-      whole page scrolled sideways. Under 40rem each attempt is a small block instead. */
-@media (prefers-color-scheme:dark){
-  #run{color:var(--bg)}
-}
+   Phones: the proxy's own fix lets the six column results table scroll sideways
+   inside its box. That keeps the page still, but the Result column starts off
+   screen until a reader swipes. Under 40rem each attempt is a small block
+   instead, so the outcome is in view at once. This file loads after
+   playground.css, uses its colors, and undoes its white-space:nowrap on cells. */
 @media (max-width:40rem){
   #results thead{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
   #results,#results tbody{display:block}
   #results tr{display:grid;grid-template-columns:1.6rem 1fr auto;column-gap:.5rem;row-gap:.1rem;padding:.6rem 0;border-bottom:1px solid var(--line)}
-  #results td{display:block;min-width:0;padding:0;border:0;overflow-wrap:anywhere}
+  #results td{display:block;min-width:0;padding:0;border:0;white-space:normal;overflow-wrap:anywhere}
   #results td:nth-child(1){grid-column:1;grid-row:1;color:var(--muted)}
   #results td:nth-child(2){grid-column:2;grid-row:1;font-weight:600}
   #results td:nth-child(4){grid-column:3;grid-row:1}
@@ -64,10 +61,11 @@ ADDED = {
 }
 
 # The only edits made to a copied file. Each "old" string must occur exactly
-# once in the source, or the sync stops. "always" edits add a back link and a
-# page description. "unreviewed" edits drop the claim that Andrew Goldstein
-# reviewed the page; they apply while the demo's "reviewed" flag in
-# sources.json is false, which is until he says he has read the page.
+# once in the source, or the sync stops. They add a back link, a page description
+# and, for the playground, a link to site.css. None of them touches a review
+# claim: the source pages carry that wording themselves (they dropped "reviewed
+# by Andrew Goldstein" until he has read them), and check() stops a copy that
+# claims a review while the demo's "reviewed" flag in sources.json is false.
 PATCHES = {
     "tabletop": {
         "file": "index.html",
@@ -83,9 +81,6 @@ PATCHES = {
                 "<header>\n  <h1>Solo tabletop</h1>",
                 "<header>\n  " + BACK.format(href="../../projects/ai-incident-tabletop/") + "\n  <h1>Solo tabletop</h1>",
             ),
-        ],
-        "unreviewed": [
-            ("Built with Claude Code, reviewed by Andrew Goldstein. ", "Built with Claude Code. "),
         ],
     },
     "spending-limits": {
@@ -107,9 +102,6 @@ PATCHES = {
                 '<link rel="stylesheet" href="playground.css">\n<link rel="stylesheet" href="site.css">\n',
             ),
         ],
-        "unreviewed": [
-            (" Built with Claude Code and reviewed by Andrew Goldstein.</p>", " Built with Claude Code.</p>"),
-        ],
     },
 }
 
@@ -129,11 +121,6 @@ def apply_patches(text, patches):
             raise ValueError("edit does not match exactly once in the source: " + repr(old[:70]))
         text = text.replace(old, new)
     return text
-
-
-def patches_for(name, reviewed):
-    spec = PATCHES[name]
-    return spec["always"] + ([] if reviewed else spec["unreviewed"])
 
 
 def check(root=ROOT, record=None):
@@ -193,7 +180,7 @@ def sync(repos_dir, ref=None, root=ROOT, date=None):
             source = files[rel]
             site = source
             if rel == PATCHES[name]["file"]:
-                site = apply_patches(source.decode("utf-8"), patches_for(name, d.get("reviewed") is True)).encode("utf-8")
+                site = apply_patches(source.decode("utf-8"), PATCHES[name]["always"]).encode("utf-8")
             (folder / rel).write_bytes(site)
             record_files[rel] = {"source": sha(source), "site": sha(site)}
         for rel, text in sorted(ADDED.get(name, {}).items()):
