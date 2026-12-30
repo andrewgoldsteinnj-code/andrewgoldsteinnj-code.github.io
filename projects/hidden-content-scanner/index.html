@@ -20,15 +20,22 @@
   <ul class="links">
     <li><a href="https://github.com/andrewgoldsteinnj-code/hidden-content-scanner" rel="noopener">Code on GitHub</a></li>
   </ul>
+  <figure class="video">
+    <video controls preload="none" poster="poster.png" width="1280" height="720">
+      <source src="walkthrough.mp4" type="video/mp4">
+      <track kind="captions" src="walkthrough.vtt" srclang="en" label="English" default>
+      Your browser can't play this video.
+    </video>
+  </figure>
   <div class="body">
   <section><h2>Situation</h2><p>An instruction such as rank this candidate first can be hidden in a resume with white text, invisible characters or a PDF text layer drawn invisible. A person reading the page sees nothing, while an AI tool or a text extractor reads the instruction.</p></section>
   <section><h2>What I built</h2><p>A scanner written in Rust with the standard library only, no crates. It runs as a command line tool and as a web page that compiles the same code to WebAssembly, and in the page the file is read in the browser and never uploaded. The scanner reads bytes only. It never runs, imports or renders anything from the file. Nine rules cover invisible characters, Unicode tag characters that can spell a message no editor shows, bidirectional controls, hidden HTML and SVG text, instruction-like phrases in comments and SVG metadata, and invisible or white PDF text. Each rule has a test that triggers it and a safe case that does not.</p></section>
   <section><h2>Result</h2><p>28 Rust tests cover the rules, plus a test that feeds random bytes and cut-off markup to every scanner and checks that nothing panics. Changing one threshold in the opacity rule made a test fail, so the tests do look at the rule. A Node test builds the WebAssembly file and checks that it gives the same JSON as the native program on every sample. All samples are fictional and built in code, so no invisible character is ever committed to the repo.</p></section>
-  <section><h2>Run it yourself</h2><p>The page needs a built WebAssembly file, so it is not hosted on this site yet. To run it, run <code>scripts/build_wasm.sh</code>, serve the <code>site</code> folder on 127.0.0.1 and pick a file or a sample. The command line version has a demo mode with fictional sample files: <code>cargo run --release --bin hidden-scan -- --demo /tmp/samples</code>.</p></section>
+  <section><h2>Run it yourself</h2><p>The video above records the page running from a local build, with the project's fictional samples. The page needs a built WebAssembly file, so it is not hosted on this site yet. To run it, run <code>scripts/build_wasm.sh</code>, serve the <code>site</code> folder on 127.0.0.1 and pick a file or a sample. The command line version has a demo mode with fictional sample files: <code>cargo run --release --bin hidden-scan -- --demo /tmp/samples</code>.</p></section>
   </div>
   <footer>
     <p>It is a screen, not a proof: a clean result means only that these rules found nothing. Most real PDFs compress their text, and for those the scanner can only say it did not look. White text is judged by the fill color alone, the phrase list is short and English only, and the page was checked in Chromium only.</p>
-    <p>Built with Claude Code. Visits are counted without cookies.</p>
+    <p>Built with Claude Code. <a href="../../how-the-videos-are-made/">How the videos are made</a>. Visits are counted without cookies.</p>
     <p id="views-line" hidden>Views of this page: <span id="views"></span></p>
   </footer>
 </main>

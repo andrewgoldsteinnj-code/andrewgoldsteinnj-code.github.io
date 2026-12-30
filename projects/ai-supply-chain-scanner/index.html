@@ -20,15 +20,22 @@
   <ul class="links">
     <li><a href="https://github.com/andrewgoldsteinnj-code/ai-supply-chain-scanner" rel="noopener">Code on GitHub</a></li>
   </ul>
+  <figure class="video">
+    <video controls preload="none" poster="poster.png" width="1280" height="720">
+      <source src="walkthrough.mp4" type="video/mp4">
+      <track kind="captions" src="walkthrough.vtt" srclang="en" label="English" default>
+      Your browser can't play this video.
+    </video>
+  </figure>
   <div class="body">
   <section><h2>Situation</h2><p>Loading a pickled model file can run code, and an MCP config can start a server from an unpinned package, over plain http or by piping a download into a shell. A scanner for these problems has to be safe to point at a hostile folder, so it cannot load or run what it is checking.</p></section>
   <section><h2>What I built</h2><p>A scanner that reads files and syntax trees. It reads pickle files and torch checkpoints opcode by opcode and lists what a load would import, rating calls such as os.system, subprocess, eval, exec, open and sockets as critical. Python files are read as syntax trees. Thirteen rules, ASC-001 to ASC-030, cover dangerous pickle imports, unsafe deserialization, torch.load without weights_only, trust_remote_code, hub models without a pinned revision, MCP servers started from unpinned packages, over plain http or by piping a download into a shell, a credential written in an MCP config, and AI dependencies without an exact version. Secret values are never printed, only the variable name.</p></section>
   <section><h2>Result</h2><p>A test proves the scanner does not run what it scans, using a pickle that would create a file if anyone loaded it. The scanner exits with 1 when anything is high or worse. A demo mode builds a sample project with planted problems at run time and scans it, and no pickle file is ever committed to the repo.</p></section>
-  <section><h2>Run it yourself</h2><p><code>python -m scanner --demo</code> scans a generated sample project with planted problems, and <code>python -m scanner PATH</code> scans a folder of your own.</p></section>
+  <section><h2>Run it yourself</h2><p><code>python -m scanner --demo</code> scans a generated sample project with planted problems, and <code>python -m scanner PATH</code> scans a folder of your own. The video above replays the output of the first command, captured from a real run, in a terminal-style page. It is not a live session.</p></section>
   </div>
   <footer>
     <p>It is not a full pickle analyzer, and a clean result does not mean a file is safe. The dangerous and usual import lists are short and made by hand, and the code rules match direct calls only. It was tested on the demo project and unit cases, not on a real corpus. The demo data is fictional.</p>
-    <p>Built with Claude Code. Visits are counted without cookies.</p>
+    <p>Built with Claude Code. <a href="../../how-the-videos-are-made/">How the videos are made</a>. Visits are counted without cookies.</p>
     <p id="views-line" hidden>Views of this page: <span id="views"></span></p>
   </footer>
 </main>

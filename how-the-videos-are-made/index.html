@@ -16,13 +16,13 @@
 <main>
   <p class="back"><a href="../#projects">Back to all projects</a></p>
   <h1>How the videos are made</h1>
-  <p class="tldr"><strong>TL;DR</strong> Every walkthrough video on this site is made with AI and speaks with a local voice model checked by hash before it loads. The first set builds its scenes from each project's own files and stops if the narration and the files disagree. Nine demo videos added on Dec 30 record each demo page's source files instead, and they do not have that automated check.</p>
+  <p class="tldr"><strong>TL;DR</strong> Every walkthrough video on this site is made with AI and speaks with a local voice model checked by hash before it loads. The first set builds its scenes from each project's own files and stops if the narration and the files disagree. Nine demo videos added on Dec 30 record each demo page's source files instead. Videos for the newer projects, also from Dec 30, record a project's own web page or replay text captured from a real run in a terminal-style page. None of the Dec 30 videos has that automated check.</p>
   <div class="body">
   <section><h2>What is AI and what is not</h2>
     <ul>
       <li>The voice is synthetic. It is Kokoro-82M, an open model run on the CPU, not a recording of me.</li>
-      <li>The scripts, captions and narration of the first set were drafted with Claude Code and reviewed by me. Those of the nine demo videos from Dec 30 were drafted with Claude Code and have not been reviewed yet.</li>
-      <li>The screens are real output from each project, recorded in a headless browser, except where the video labels a scene as a sample.</li>
+      <li>The scripts, captions and narration of the first set were drafted with Claude Code and reviewed by me. Those of the Dec 30 videos, the nine demo videos and the ones for the newer projects, were drafted with Claude Code and have not been reviewed yet.</li>
+      <li>The screens are real output from each project, recorded in a headless browser, except where the video labels a scene as a sample. In a terminal replay the output was captured from a real run and is then replayed on screen.</li>
       <li>Every company, person and system in the videos is fictional, or comes from public data.</li>
     </ul>
   </section>
@@ -43,6 +43,14 @@
       <li><strong>There is no automated narration check.</strong> The recorder does not compare the narration with what the page shows. Each script was written after Claude read the page's text (results, labels and limits), and sampled frames of every finished video were looked at. Nothing re-checks them when a page changes, so the narration can go stale until someone records the video again.</li>
     </ul>
   </section>
+  <section><h2>Videos for the newer projects, Dec 30</h2>
+    <p>These are for projects that have a page and public code but no demo page on this site. Each is made in one of two ways. The voice is the same Kokoro model, loaded the same way as in the nine demo videos above.</p>
+    <ul>
+      <li><strong>Page recordings.</strong> The hidden content scanner has a web page in its own repository. The recorder builds that page's WebAssembly file from the project's main branch, serves the page on 127.0.0.1 and drives it in headless Chromium, with the same cursor, step label and switched-off content security policy as the demo videos. It also hides the page's footer. The page is not hosted on this site, so the video is the only place to see it here.</li>
+      <li><strong>Terminal replays.</strong> A command line tool has no page to record. For these, the command is run for real on a clone of the project's main branch, on the project's own sample data, and the text it prints is saved. The video then shows a page styled like a terminal that types the command and prints the saved lines one at a time. Nothing runs during the recording. It is a replay of saved text, not a live shell, and the title card and the title bar of the replay say so.</li>
+      <li><strong>There is no automated narration check here either.</strong> Each script was written after Claude read the project's README and the captured output, and Claude compared the numbers in the narration with them before the video was added to this site. Nothing re-checks them when the project changes, so the narration can go stale until someone records the video again.</li>
+    </ul>
+  </section>
   <section><h2>Why build it this way</h2>
     <p>A demo video is a claim about what the software does. Building it from the project's own output, and failing when the two disagree, keeps the video honest after the code changes. Running the voice locally from checked files means no project text is sent to an outside service and no model code is downloaded at run time.</p>
   </section>
@@ -52,7 +60,8 @@
       <li><strong>Works for the first set:</strong> if the project changes so the narration is no longer true, the build stops instead of publishing a wrong video.</li>
       <li><strong>Does not:</strong> each project still needs its own capture and record script, which is the slowest part.</li>
       <li><strong>Does not:</strong> the voice is clear but flat, and technical words often need respelling.</li>
-      <li><strong>Does not:</strong> the Dec 30 demo videos have no automated check, so a change to a demo page can leave their narration out of date.</li>
+      <li><strong>Does not:</strong> the Dec 30 videos have no automated check, so a change to a demo page or a project can leave their narration out of date.</li>
+      <li><strong>Does not:</strong> a terminal replay shows saved text from one real run. It is not a live demo, and it does not show the tool running on your machine.</li>
       <li><strong>Does not:</strong> some scenes are not live runs, for example a scanner run shown outside GitHub Actions. The video says so when that happens.</li>
     </ul>
   </section>

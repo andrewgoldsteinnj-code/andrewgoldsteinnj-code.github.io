@@ -219,7 +219,7 @@
 
   <section class="projects" aria-labelledby="projects">
     <h2 id="projects">Projects</h2>
-    <p class="intro">Thirteen projects on AI governance, risk and agent security. The first three cover approving AI tools, finding unapproved ones, and testing them. Each has a short captioned video (<a href="how-the-videos-are-made/">made with AI</a>), tests and a list of known limits, and uses only fictional or public data. Every number comes from that project's own tests or reports. Click a picture to play the video, or a title to open the page. Thirteen more, with no video yet, are under <a href="#more-projects">More projects</a> below the map.</p>
+    <p class="intro">Thirteen projects on AI governance, risk and agent security. The first three cover approving AI tools, finding unapproved ones, and testing them. Each has a short captioned video (<a href="how-the-videos-are-made/">made with AI</a>), tests and a list of known limits, and uses only fictional or public data. Every number comes from that project's own tests or reports. Click a picture to play the video, or a title to open the page. Thirteen more, some with a short video, are under <a href="#more-projects">More projects</a> below the map.</p>
     <p class="intro">To see what the projects add up to, the <a href="coverage/">AI security coverage map</a> lines them up against the OWASP, MITRE ATLAS and Google SAIF risk lists and shows which risks are tested, which are only partly covered and which have nothing yet.</p>
     <ul class="grid">
       <li class="card">
@@ -343,7 +343,7 @@
 
   <section class="projects" aria-labelledby="more-projects">
     <h2 id="more-projects">More projects</h2>
-    <p class="intro">Thirteen more projects on the same terms: tests, a list of known limits, and only fictional or public data. Each has a page and public code but no video yet. Every number comes from that project's README and results files. Click a title to open the page.</p>
+    <p class="intro">Thirteen more projects on the same terms: tests, a list of known limits, and only fictional or public data. Each has a page and public code. A play button means the project has a short captioned video, and the others have none yet. Every number comes from that project's README and results files. Click a title to open the page.</p>
     <ul class="grid">
       <li class="card">
         <div class="nothumb">Sample report. No video yet.</div>
@@ -360,7 +360,7 @@
         <p class="foot"><a href="projects/citizen-agent-review-kit/">Read the project page</a> · <a href="https://github.com/andrewgoldsteinnj-code/citizen-agent-review-kit" rel="noopener">View the code</a></p>
       </li>
       <li class="card">
-        <div class="nothumb">Python tool. No video yet.</div>
+        <a class="thumb" href="projects/agent-identity-inventory/"><img src="projects/agent-identity-inventory/thumb.jpg" width="960" height="540" loading="lazy" alt="Terminal replay of the inventory report for the sample list: 11 identities, 8 with at least one finding, and a table of counts by severity."><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z"/></svg></span><span class="dur" aria-hidden="true">1:45</span><span class="sr">Play the Agent Identity Inventory video walkthrough, 1:45</span></a>
         <h3><a href="projects/agent-identity-inventory/">Agent Identity Inventory</a></h3>
         <p>Checks a list of agent identities against nine rules, such as no owner, a shared credential or a token used after it expired.</p>
         <p class="result"><strong>8 of 11 sample identities have findings.</strong> Every rule fires at least once, and the tool never prints a credential value.</p>
@@ -388,14 +388,14 @@
         <p class="foot"><a href="projects/secure-rag-reference-app/">Read the project page</a> · <a href="https://github.com/andrewgoldsteinnj-code/secure-rag-reference-app" rel="noopener">View the code</a></p>
       </li>
       <li class="card">
-        <div class="nothumb">Rust tool and web page. No video yet.</div>
+        <a class="thumb" href="projects/hidden-content-scanner/"><img src="projects/hidden-content-scanner/thumb.jpg" width="960" height="540" loading="lazy" alt="The scanner page listing three findings on a fictional resume web page: hidden white text and two instruction-like phrases."><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z"/></svg></span><span class="dur" aria-hidden="true">1:54</span><span class="sr">Play the Hidden Content Scanner video walkthrough, 1:54</span></a>
         <h3><a href="projects/hidden-content-scanner/">Hidden Content Scanner</a></h3>
         <p>Finds text in a resume, web page, SVG or PDF that a person cannot see but an AI tool can read. Rust with no crates, as a command line tool and a web page.</p>
         <p class="result"><strong>Nine rules and 28 Rust tests.</strong> A clean result means only that these rules found nothing.</p>
         <p class="foot"><a href="projects/hidden-content-scanner/">Read the project page</a> · <a href="https://github.com/andrewgoldsteinnj-code/hidden-content-scanner" rel="noopener">View the code</a></p>
       </li>
       <li class="card">
-        <div class="nothumb">Python scanner. No video yet.</div>
+        <a class="thumb" href="projects/ai-supply-chain-scanner/"><img src="projects/ai-supply-chain-scanner/thumb.jpg" width="960" height="540" loading="lazy" alt="Terminal replay of the scanner's demo run, ending with the count: 4 critical, 4 high, 2 medium, 5 low."><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z"/></svg></span><span class="dur" aria-hidden="true">1:46</span><span class="sr">Play the AI Supply-Chain Scanner video walkthrough, 1:46</span></a>
         <h3><a href="projects/ai-supply-chain-scanner/">AI Supply-Chain Scanner</a></h3>
         <p>Scans a project folder for risky ways of loading AI models and tools, without loading a model or running anything it finds.</p>
         <p class="result"><strong>Thirteen rules.</strong> A test proves a hostile pickle in the scanned folder is never run.</p>

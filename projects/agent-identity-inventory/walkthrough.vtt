@@ -1,0 +1,91 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:02.474
+This is the agent identity inventory.
+
+2
+00:00:02.474 --> 00:00:09.060
+It answers one question: which identities do our
+agents run as, and which of them are risky?
+
+3
+00:00:09.060 --> 00:00:16.808
+You give it a list of agent identities, and it checks
+each one against nine rules and writes a report.
+
+4
+00:00:16.808 --> 00:00:19.520
+Everything in this video is sample data.
+
+5
+00:00:20.425 --> 00:00:24.977
+This is a replay of a real run
+on the sample file.
+
+6
+00:00:24.977 --> 00:00:30.289
+The date is passed in, so the same file
+always gives the same report.
+
+7
+00:00:30.289 --> 00:00:34.462
+The report says eleven identities, eight
+with at least one finding.
+
+8
+00:00:34.462 --> 00:00:39.395
+The summary counts one critical finding, six
+high, three medium and five low.
+
+9
+00:00:40.299 --> 00:00:42.262
+Findings are sorted critical first.
+
+10
+00:00:42.262 --> 00:00:49.722
+The critical one is an oauth app that was used after it
+expired, so expiry is not being enforced.
+
+11
+00:00:49.722 --> 00:01:00.324
+Then the high ones: one key shared by two agents, wildcard and admin scopes, an
+identity with no owner, and an agent running on a person's token.
+
+12
+00:01:00.324 --> 00:01:04.643
+Each finding names the rule, what
+was seen, and a fix.
+
+13
+00:01:05.550 --> 00:01:13.756
+Below the findings is the inventory itself, one row per identity,
+with its owner, its scopes and the rules it triggered.
+
+14
+00:01:13.756 --> 00:01:15.319
+Three identities are clean.
+
+15
+00:01:15.319 --> 00:01:20.790
+Every rule fires at least once in the
+sample, so each one is shown.
+
+16
+00:01:21.693 --> 00:01:23.154
+You supply the inventory.
+
+17
+00:01:23.154 --> 00:01:30.826
+The tool does not call a cloud, an identity provider or a
+vault, so real use would need collectors for each.
+
+18
+00:01:30.826 --> 00:01:37.767
+The thresholds, such as sixty days unused and one hundred
+eighty days old, are choices and not a standard.
+
+19
+00:01:37.767 --> 00:01:43.612
+It looks at what a credential looks like, and
+not at what the agent can reach.
