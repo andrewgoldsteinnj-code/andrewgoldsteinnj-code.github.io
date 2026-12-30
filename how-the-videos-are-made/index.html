@@ -16,7 +16,7 @@
 <main>
   <p class="back"><a href="../#projects">Back to all projects</a></p>
   <h1>How the videos are made</h1>
-  <p class="tldr"><strong>TL;DR</strong> Every walkthrough video on this site is made with AI and speaks with a local voice model checked by hash before it loads. The first set builds its scenes from each project's own files and stops if the narration and the files disagree. Nine demo videos added on Dec 30 record the hosted demo pages instead, and they do not have that check.</p>
+  <p class="tldr"><strong>TL;DR</strong> Every walkthrough video on this site is made with AI and speaks with a local voice model checked by hash before it loads. The first set builds its scenes from each project's own files and stops if the narration and the files disagree. Nine demo videos added on Dec 30 record each demo page's source files instead, and they do not have that automated check.</p>
   <div class="body">
   <section><h2>What is AI and what is not</h2>
     <ul>
@@ -36,11 +36,11 @@
     </ol>
   </section>
   <section><h2>The nine demo videos from Dec 30</h2>
-    <p>These record the hosted demo pages on this site: the solo tabletop (scenario 6), the spending limits playground, the tool pin check, the tripwire tester, the confused-deputy lab, the gate explorer, the shopping agent tab of the eval lab, the risk acceptance register and the priority score page of the AI for X backbone. Eight sit in the demo section of their project pages. The ninth is the main video on the backbone's project page and replaces the one made on Dec 11. They are made a little differently from the first set.</p>
+    <p>These record the demo pages themselves: the solo tabletop (scenario 6), the spending limits playground, the tool pin check, the tripwire tester, the confused-deputy lab, the gate explorer, the shopping agent tab of the eval lab, the risk acceptance register and the priority score page of the AI for X backbone. Eight sit in the demo section of their project pages. The ninth is the main video on the backbone's project page and replaces the one made on Dec 11. Each recording is made from the page's source files in the project's main branch, not from the copy hosted on this site, so a hosted copy that is out of date can differ from what a video shows. They are made a little differently from the first set.</p>
     <ul>
-      <li><strong>The page is the real page.</strong> A script drives each demo page in headless Chromium, served from the project's main branch on 127.0.0.1 with no network. The recorder turns off the page's content security policy so it can draw a cursor and a step label on top. Nothing else about the page is changed.</li>
+      <li><strong>The page is the real page.</strong> A script drives each demo page in headless Chromium, served from a checkout of the project's main branch on the build machine (127.0.0.1, no network). The copy hosted on this site is not opened. The recorder turns off the page's content security policy so it can draw a cursor and a step label on top. Nothing else about the page is changed.</li>
       <li><strong>The voice is the same model, loaded a different way.</strong> The vetted safetensors file was not available for these. The recorder loads the original Kokoro-82M weights file (kokoro-v1_0.pth) with PyTorch's weights-only loader, which refuses anything but tensors and plain containers, after checking its SHA-256 against the value Hugging Face lists for it.</li>
-      <li><strong>There is no narration check.</strong> The recorder does not compare the narration with what the page shows. If a page changes, the narration can go stale until someone records the video again and reads it.</li>
+      <li><strong>There is no automated narration check.</strong> The recorder does not compare the narration with what the page shows. Each script was written after Claude read the page's text (results, labels and limits), and sampled frames of every finished video were looked at. Nothing re-checks them when a page changes, so the narration can go stale until someone records the video again.</li>
     </ul>
   </section>
   <section><h2>Why build it this way</h2>
@@ -52,7 +52,7 @@
       <li><strong>Works for the first set:</strong> if the project changes so the narration is no longer true, the build stops instead of publishing a wrong video.</li>
       <li><strong>Does not:</strong> each project still needs its own capture and record script, which is the slowest part.</li>
       <li><strong>Does not:</strong> the voice is clear but flat, and technical words often need respelling.</li>
-      <li><strong>Does not:</strong> the Dec 30 demo videos have no such check, so a change to a demo page can leave their narration out of date.</li>
+      <li><strong>Does not:</strong> the Dec 30 demo videos have no automated check, so a change to a demo page can leave their narration out of date.</li>
       <li><strong>Does not:</strong> some scenes are not live runs, for example a scanner run shown outside GitHub Actions. The video says so when that happens.</li>
     </ul>
   </section>
