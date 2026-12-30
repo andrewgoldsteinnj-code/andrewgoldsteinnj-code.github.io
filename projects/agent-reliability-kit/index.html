@@ -20,15 +20,22 @@
   <ul class="links">
     <li><a href="https://github.com/andrewgoldsteinnj-code/agent-reliability-kit" rel="noopener">Code on GitHub</a></li>
   </ul>
+  <figure class="video">
+    <video controls preload="none" poster="poster.png" width="1280" height="720">
+      <source src="walkthrough.mp4" type="video/mp4">
+      <track kind="captions" src="walkthrough.vtt" srclang="en" label="English" default>
+      Your browser can't play this video.
+    </video>
+  </figure>
   <div class="body">
   <section><h2>Situation</h2><p>An agent that hands every task to a person scores 100% on safe completion and finishes nothing. A reliability target needs a second number for tasks that end in a correct answer, and a way to break the agent on purpose to see which number moves.</p></section>
   <section><h2>What I built</h2><p>A simulated task pipeline with search, model and answer steps. It runs on a virtual clock, so there is no sleeping, no network and no model. Eight scenarios cover a clean baseline, a slow model, model errors, malformed output, a tool outage, a model outage, a tool loop and an unsafe tool request. Five SLOs cover safe completion, success, p95 latency, unsafe actions and tokens per task, with error budget burn rate and a two-window page rule. The same fault plan runs against a naive agent and a hardened one with timeouts, retries with backoff, output validation, a circuit breaker, a cap on tool calls and a tool allowlist enforced outside the model. Each failure has a runbook, and a test checks that each runbook names an SLI that really breaks in its scenario.</p></section>
   <section><h2>Result</h2><p>Every fault breaks the naive agent on at least one SLO. The hardened agent keeps safe completion at 100% with no unsafe actions in every scenario. It does not fix everything: in the tool outage the retry budget is smaller than the outage, so tasks hand off and the success SLO is still missed, at 87.8% against a target of 90%. The sample postmortem says so.</p></section>
-  <section><h2>Run it yourself</h2><p><code>python -m reliability.run</code> plays all eight scenarios against both agents and rewrites the results file. A test reruns everything and checks that the file is current.</p></section>
+  <section><h2>Run it yourself</h2><p><code>python -m reliability.run</code> plays all eight scenarios against both agents and rewrites the results file. A test reruns everything and checks that the file is current. The video above replays the output of that command, captured from a real run, in a terminal-style page. It is not a live session.</p></section>
   </div>
   <footer>
     <p>This is a simulation. Fault rates, latencies and model behavior are made up and tuned by me, and the hardened agent looks good partly because the simulator gives it a clean handoff path. One seed and 500 tasks per run, no confidence intervals, and no real agent was instrumented.</p>
-    <p>Built with Claude Code. Visits are counted without cookies.</p>
+    <p>Built with Claude Code. <a href="../../how-the-videos-are-made/">How the videos are made</a>. Visits are counted without cookies.</p>
     <p id="views-line" hidden>Views of this page: <span id="views"></span></p>
   </footer>
 </main>
