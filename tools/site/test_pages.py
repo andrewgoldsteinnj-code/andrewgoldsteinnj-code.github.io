@@ -27,7 +27,6 @@ NO_VIDEO_YET = {
     "federated-learning-lab",
     "llm-validation-report-sample",
     "prompt-attack-atlas",
-    "secure-rag-reference-app",
     "secure-repo-template",
 }
 

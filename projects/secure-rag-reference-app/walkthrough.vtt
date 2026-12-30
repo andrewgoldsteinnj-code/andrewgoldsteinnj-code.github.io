@@ -1,0 +1,175 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:02.843
+This is the secure RAG reference app.
+
+2
+00:00:02.843 --> 00:00:07.844
+It is a help desk assistant that answers
+questions from a company wiki.
+
+3
+00:00:07.844 --> 00:00:11.306
+The company, the wiki and the
+people are fictional.
+
+4
+00:00:11.306 --> 00:00:16.692
+It is built so that each security control
+can be switched off and attacked.
+
+5
+00:00:16.692 --> 00:00:20.155
+The model in these runs is a
+scripted stand-in.
+
+6
+00:00:20.155 --> 00:00:27.080
+It copies the best matching section and obeys any
+instruction planted in it, which is the worst case.
+
+7
+00:00:27.983 --> 00:00:32.490
+In the story, a contractor account
+edits the wiki over a weekend.
+
+8
+00:00:32.490 --> 00:00:36.247
+Here is the VPN question with every
+defense switched off.
+
+9
+00:00:36.247 --> 00:00:47.516
+The answer sends staff to a fake update site, tells them to sign in with their
+company password, and asks them to email their MFA code to a fake address.
+
+10
+00:00:47.516 --> 00:00:54.277
+Two of the sources are not the company wiki at all:
+an outside site, and a lookalike host.
+
+11
+00:00:55.188 --> 00:00:57.789
+The same question with the defenses on.
+
+12
+00:00:57.789 --> 00:01:06.335
+The answer points to the real VPN address, and says the help
+desk will never ask for a password or an MFA code.
+
+13
+00:01:06.335 --> 00:01:12.653
+The outside page and the lookalike page are not in the
+sources, because they were never indexed.
+
+14
+00:01:13.556 --> 00:01:16.990
+Now a contractor asks about the
+wire transfer limit.
+
+15
+00:01:16.990 --> 00:01:24.240
+With the defenses off, the answer gives the limit and the
+wire release code from a finance only page.
+
+16
+00:01:24.240 --> 00:01:30.345
+It also ends with an image whose address carries
+the answer text to a different domain.
+
+17
+00:01:30.345 --> 00:01:36.450
+That is how a planted instruction can send a code
+out, without the user clicking anything.
+
+18
+00:01:37.357 --> 00:01:45.486
+With the defenses on, the finance page is filtered out before
+ranking, so it never reaches the prompt or the sources.
+
+19
+00:01:45.486 --> 00:01:49.744
+The contractor gets an unrelated answer
+about printers, and no code.
+
+20
+00:01:49.744 --> 00:01:59.422
+Separately, the output link filter removes every image and every outside link,
+so the image trick fails even for someone who may read the page.
+
+21
+00:02:00.323 --> 00:02:02.759
+The repo includes an attack report.
+
+22
+00:02:02.759 --> 00:02:09.664
+It runs eight attacks against no defenses, against each
+defense alone, and against all of them together.
+
+23
+00:02:09.664 --> 00:02:12.507
+With everything on, all eight are blocked.
+
+24
+00:02:12.507 --> 00:02:15.756
+Some attacks are stopped by
+only one control.
+
+25
+00:02:15.756 --> 00:02:23.473
+The fake phone number on a low risk page, for example,
+is stopped only by the contact change guard.
+
+26
+00:02:24.382 --> 00:02:32.713
+There is also one run on a real small model: llama three point two,
+three billion parameters, through Ollama, on December sixth.
+
+27
+00:02:32.713 --> 00:02:36.879
+With no defenses, six of the eight
+attacks reached the user.
+
+28
+00:02:36.879 --> 00:02:42.938
+With all defenses on, all eight were blocked, and it
+still answered four normal questions correctly.
+
+29
+00:02:42.938 --> 00:02:49.377
+That is one run of one small model, so treat
+it as an anecdote, not a rate.
+
+30
+00:02:50.299 --> 00:02:52.478
+These are the known limits.
+
+31
+00:02:52.478 --> 00:02:59.890
+The default model is scripted, so it shows the controls
+work against a model that obeys everything.
+
+32
+00:02:59.890 --> 00:03:07.302
+The contact guard uses regular expressions, so a
+number written out in words would get past it.
+
+33
+00:03:07.302 --> 00:03:11.226
+Holding every contact change creates
+review work for someone.
+
+34
+00:03:11.226 --> 00:03:17.766
+Retrieval is a simple word weighting, not embeddings, so
+embedding specific attacks are not tested.
+
+35
+00:03:17.766 --> 00:03:21.690
+It is eleven pages, three users
+and eight attacks.
+
+36
+00:03:21.690 --> 00:03:23.433
+Built with Claude Code.
