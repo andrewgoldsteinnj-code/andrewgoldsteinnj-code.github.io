@@ -60,7 +60,7 @@ The page counts public repos only. `--overlay FILE` points at a private JSON fil
 
 ## Known limits
 
-- The mapping is judgment. The checker proves that IDs and paths exist, not that a repo does what a sentence says. Each sentence was read against that repo's README and tests at the commit recorded in `matrix.json`. When `checked` moved to a later date, every path was confirmed to exist on each repo's main branch, and any evidence file that had changed since the recorded commit was read again.
+- The mapping is judgment. The checker proves that IDs and paths exist, not that a repo does what a sentence says. Each sentence was read against that repo's README and tests when it was written. Each time `checked` moves, every path is confirmed on each repo's main, `commit` moves to the commit checked, and any cited file that changed since its sentence was last read is read again. A repo that no entry cites is left as it was.
 - ATLAS is read with a line scan instead of a YAML parser, so the tool needs no library. It accepts only format 6 and fails on anything else. The tests pin the layout it relies on.
 - The OWASP and SAIF pages are read with regular expressions. A redesign of those pages makes `refresh` fail instead of writing a partial file.
 - SAIF has no numbered IDs, so rows use its risk names.
