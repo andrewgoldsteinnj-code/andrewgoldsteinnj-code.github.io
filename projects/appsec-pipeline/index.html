@@ -18,6 +18,7 @@
   <h1>AppSec Pipeline</h1>
   <p class="tldr"><strong>TL;DR</strong> One reusable GitHub Actions workflow that runs a secret scan, a dependency scan, a code scan and an SBOM build, with pinned free tools and no write access.</p>
   <ul class="links">
+    <li><a href="../../demos/appsec-gate-explorer/">Try it in your browser</a></li>
     <li><a href="https://github.com/andrewgoldsteinnj-code/appsec-pipeline" rel="noopener">Code on GitHub</a></li>
   </ul>
   <figure class="video">
@@ -31,10 +32,11 @@
   <section><h2>Situation</h2><p>Every repo needs the same few checks, and copying a workflow into each one means each copy drifts. A pipeline that downloads tools at run time also becomes a way in if those downloads are not checked.</p></section>
   <section><h2>What I built</h2><p>One workflow that other repos call from their own CI. It runs gitleaks over the full history, OSV-Scanner on the lockfiles, Semgrep in its official image pinned by digest, and Syft for a CycloneDX SBOM. An opt-in baseline scan with OWASP ZAP covers a web app. A Jenkinsfile runs the same stages with the same pins and gates.</p><p>Only two first-party actions are used, pinned to commit SHAs. There are no paid services, no accounts and no write token. A local script, <code>scripts/check.sh</code>, runs the same stages on a laptop, so the result is known before anything is pushed.</p></section>
   <section><h2>Result</h2><p>Every downloaded tool is checked against a pinned hash before it runs. The workflow blocks on any secret finding, on high or critical dependency findings that have a fix, and on high-severity code findings. A test fails if the generated workflow or Jenkinsfile is out of date with its source. On Dec 6, the Jenkinsfile passed a clean demo app and failed a copy with a planted secret, vulnerable dependencies and an unsafe call in all four gate stages.</p></section>
+  <section><h2>Try it</h2><p>The gate explorer page runs in your browser. Pick a situation, such as an old dependency, risky code or a scan that broke, or edit a sample scanner report, and it shows what each of the three gates prints, how it exits and which of the five jobs fail. A "move the line" control on each gate shows what a different threshold would do, which the real gates do not offer. The reports are hand-written samples. The page runs a JavaScript copy of the gates, so tests compare it with the Python on 27,000 generated reports and 6,400 changed samples. I also made 64 deliberate wrong edits to the copy to see whether the tests notice. They caught 62, and the other 2 change nothing a visitor can see.</p></section>
   </div>
   <footer>
     <p>The blocking thresholds are my choices, and only the free tool set is covered.</p>
-    <p>Built with Claude Code and reviewed by Andrew Goldstein. <a href="../../how-the-videos-are-made/">How the videos are made</a>. Visits are counted without cookies.</p>
+    <p>Built with Claude Code. <a href="../../how-the-videos-are-made/">How the videos are made</a>. Visits are counted without cookies.</p>
     <p id="views-line" hidden>Views of this page: <span id="views"></span></p>
   </footer>
 </main>

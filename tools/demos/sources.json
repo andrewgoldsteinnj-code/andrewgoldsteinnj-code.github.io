@@ -166,6 +166,40 @@
           "site": "c7b29d947933ba123f5b58341755135f1df0e7ad819426b759bb44f8bf1ea988"
         }
       }
+    },
+    "appsec-gate-explorer": {
+      "repo": "appsec-pipeline",
+      "path": "web",
+      "commit": "b05b2ea1ff01842ec86ea86c4e93e855b1b11191",
+      "skip": [
+        "README.md",
+        "parity-check.js",
+        "samples.json",
+        "samples/"
+      ],
+      "reviewed": false,
+      "files": {
+        "app.js": {
+          "source": "c0eda3c73e2c672886a7c5a12bfb8efc51394543ff757e05d560aac301704bf2",
+          "site": "c0eda3c73e2c672886a7c5a12bfb8efc51394543ff757e05d560aac301704bf2"
+        },
+        "gates.js": {
+          "source": "6b0f307812a948d62bfa1220919dc1cc2b0f806d7223e893a1c71298a4f36929",
+          "site": "6b0f307812a948d62bfa1220919dc1cc2b0f806d7223e893a1c71298a4f36929"
+        },
+        "index.html": {
+          "source": "ad3200c5f452e63a7f55689eb95c4563b0f71a857addc106736beff6ba65f8e5",
+          "site": "f97283b2162e0beb23b66043eed9d410a2427299be7e6b25f90a462ebeb8d72e"
+        },
+        "samples.js": {
+          "source": "e3c9cdf02b4c78fbc97f0116b8a3b17f742ce59bf40ca402d240d2eecdef1c10",
+          "site": "e3c9cdf02b4c78fbc97f0116b8a3b17f742ce59bf40ca402d240d2eecdef1c10"
+        },
+        "style.css": {
+          "source": "42a18285eec587b65abbaf746cf4b77bd9505b364c324c7f2d4b643ed6be53f6",
+          "site": "42a18285eec587b65abbaf746cf4b77bd9505b364c324c7f2d4b643ed6be53f6"
+        }
+      }
     }
   }
 }

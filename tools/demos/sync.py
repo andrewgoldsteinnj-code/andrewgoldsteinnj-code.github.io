@@ -133,6 +133,16 @@ PATCHES = {
             ),
         ],
     },
+    "appsec-gate-explorer": {
+        "file": "index.html",
+        "always": [
+            (
+                "<main>\n  <h1>AppSec Pipeline: try the gates</h1>",
+                "<main>\n  " + BACK.format(href="../../projects/appsec-pipeline/")
+                + "\n  <h1>AppSec Pipeline: try the gates</h1>",
+            ),
+        ],
+    },
 }
 
 
@@ -195,10 +205,10 @@ def sync(repos_dir, ref=None, root=ROOT, date=None):
         files = {}
         for full in filter(None, listing.split("\0")):
             rel = full[len(d["path"]) + 1:]
+            if any(rel == s or (s.endswith("/") and rel.startswith(s)) for s in d.get("skip", [])):
+                continue
             if "/" in rel:
                 raise SystemExit("%s: %s is in a subfolder, which this tool does not copy" % (name, full))
-            if rel in d.get("skip", []):
-                continue
             files[rel] = git_bytes(repo, "cat-file", "blob", commit + ":" + full)
         folder = root / "demos" / name
         folder.mkdir(parents=True, exist_ok=True)

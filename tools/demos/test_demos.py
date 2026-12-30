@@ -12,18 +12,20 @@ import hashlib
 import json
 import re
 import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
 from html.parser import HTMLParser
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import sync  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 DEMOS = ROOT / "demos"
-COPIED = ("tabletop", "spending-limits", "tool-pin-check", "tripwire-tester", "confused-deputy-lab")
+COPIED = ("tabletop", "spending-limits", "tool-pin-check", "tripwire-tester", "confused-deputy-lab", "appsec-gate-explorer")
 
 # Calls a demo page must not make. A demo reads its own data and writes text
 # with textContent. It does not open sockets, store anything or run strings as code.
@@ -211,7 +213,7 @@ class PageSafetyTests(unittest.TestCase):
         self.assertEqual(wasm[:4], b"\0asm")
 
     def test_copied_pages_have_a_working_back_link_and_description(self):
-        for name, slug in (("tabletop", "ai-incident-tabletop"), ("spending-limits", "agent-policy-proxy"), ("tool-pin-check", "agent-mcp-hardened"), ("tripwire-tester", "agent-honeypot"), ("confused-deputy-lab", "aws-confused-deputy-lab")):
+        for name, slug in (("tabletop", "ai-incident-tabletop"), ("spending-limits", "agent-policy-proxy"), ("tool-pin-check", "agent-mcp-hardened"), ("tripwire-tester", "agent-honeypot"), ("confused-deputy-lab", "aws-confused-deputy-lab"), ("appsec-gate-explorer", "appsec-pipeline")):
             parser = parsed_page(name)
             self.assertIn("../../projects/%s/" % slug, parser.urls)
             self.assertTrue((ROOT / "projects" / slug / "index.html").is_file())
@@ -260,6 +262,40 @@ class CopyTests(unittest.TestCase):
             sync.apply_patches("<p>a</p><p>a</p>", [("<p>a</p>", "<p>b</p>")])
         self.assertEqual(sync.apply_patches("<p>a</p>", [("a", "b")]), "<p>b</p>")
 
+    def test_a_skip_entry_ending_in_a_slash_leaves_out_a_whole_subfolder(self):
+        # appsec-pipeline's web/ has a samples/ folder that only builds samples.js and is never loaded
+        # by the page. The tool copies no subfolders, so it must be named in skip, and only that way.
+        src = self.tmp / "repos" / "src-repo"
+        (src / "web" / "samples").mkdir(parents=True)
+        (src / "web" / "index.html").write_text("<main>\n  <h1>T</h1></main>", encoding="utf-8")
+        (src / "web" / "samples" / "a.json").write_text("{}", encoding="utf-8")
+
+        def git(*args):
+            run = ["git", "-C", str(src), "-c", "user.name=test", "-c", "user.email=test@example.test", *args]
+            return subprocess.run(run, check=True, capture_output=True, text=True).stdout.strip()
+
+        git("init", "-q")
+        git("add", "-A")
+        git("commit", "-q", "-m", "sample")
+        commit = git("rev-parse", "HEAD")
+
+        def run_sync(skip):
+            record = {"retrieved": "2026-01-01", "demos": {"x": {"repo": "src-repo", "path": "web", "commit": commit, "skip": skip, "reviewed": False, "files": {}}}}
+            out = self.tmp / "site"
+            (out / "demos").mkdir(parents=True, exist_ok=True)
+            with mock.patch.object(sync, "load", lambda: json.loads(json.dumps(record))), \
+                    mock.patch.object(sync, "SOURCES", self.tmp / "sources.json"), \
+                    mock.patch.dict(sync.PATCHES, {"x": {"file": "index.html", "always": []}}):
+                sync.sync(self.tmp / "repos", root=out, date="2026-01-01")
+            return sorted(p.name for p in (out / "demos" / "x").iterdir())
+
+        with self.assertRaises(SystemExit) as stop:
+            run_sync([])
+        self.assertIn("subfolder", str(stop.exception))
+        with self.assertRaises(SystemExit):
+            run_sync(["samples"])  # without the slash it names a file, not the folder
+        self.assertEqual(run_sync(["samples/"]), ["index.html"])
+
     def test_the_record_is_well_formed(self):
         record = sync.load()
         self.assertEqual(set(record["demos"]), set(COPIED))
@@ -302,7 +338,7 @@ class CopyTests(unittest.TestCase):
 class LinkTests(unittest.TestCase):
     def test_the_home_page_and_project_pages_link_to_each_copied_demo(self):
         home = (ROOT / "index.html").read_text(encoding="utf-8")
-        for name, slug in (("tabletop", "ai-incident-tabletop"), ("spending-limits", "agent-policy-proxy"), ("tool-pin-check", "agent-mcp-hardened"), ("tripwire-tester", "agent-honeypot"), ("confused-deputy-lab", "aws-confused-deputy-lab")):
+        for name, slug in (("tabletop", "ai-incident-tabletop"), ("spending-limits", "agent-policy-proxy"), ("tool-pin-check", "agent-mcp-hardened"), ("tripwire-tester", "agent-honeypot"), ("confused-deputy-lab", "aws-confused-deputy-lab"), ("appsec-gate-explorer", "appsec-pipeline")):
             self.assertTrue('href="demos/%s/"' % name in home, "the home page has no link to demos/%s/" % name)
             project = (ROOT / "projects" / slug / "index.html").read_text(encoding="utf-8")
             self.assertTrue('href="../../demos/%s/"' % name in project, "projects/%s has no link to demos/%s/" % (slug, name))
