@@ -1,0 +1,115 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:03.980
+This is a secure repo template
+with an AI quality gate.
+
+2
+00:00:03.980 --> 00:00:09.900
+It is a starting point for a small Python repo
+that an AI coding agent works in.
+
+3
+00:00:09.900 --> 00:00:20.694
+It puts the checks where the agent sees them while it works, pins the prompts and
+model versions an app depends on, and keeps a human in front of every merge.
+
+4
+00:00:20.694 --> 00:00:25.570
+The model id and the prompt in the repo are
+samples, labelled as samples.
+
+5
+00:00:26.473 --> 00:00:28.485
+Here is the pin file.
+
+6
+00:00:28.485 --> 00:00:41.361
+Each model is an exact version, never latest, with the date it was typed in, and a status
+that stays sample until a person checks the id against the provider's model list.
+
+7
+00:00:41.361 --> 00:00:43.776
+Each prompt file has a checksum.
+
+8
+00:00:43.776 --> 00:00:46.593
+The check command passes when
+everything matches.
+
+9
+00:00:47.494 --> 00:00:50.816
+Now a prompt gets changed, in
+a scratch copy.
+
+10
+00:00:50.816 --> 00:00:54.138
+One extra line is added to
+the sample prompt.
+
+11
+00:00:54.138 --> 00:00:57.091
+The check fails, and says
+which prompt changed.
+
+12
+00:00:57.091 --> 00:00:59.675
+The loader refuses to use it, too.
+
+13
+00:00:59.675 --> 00:01:11.119
+The only way to accept the change is to update the pin on purpose, and the repo's
+rules say to name the prompt and what was re-tested in the pull request.
+
+14
+00:01:16.467 --> 00:01:18.934
+The repo also ships agent permissions.
+
+15
+00:01:18.934 --> 00:01:24.690
+They deny reading environment files and key
+files, pushing to main, and force pushes.
+
+16
+00:01:24.690 --> 00:01:32.091
+Hooks run the linter after every Python edit, and block
+the agent from finishing while the tests fail.
+
+17
+00:01:32.091 --> 00:01:37.437
+The tests include checks on the repo
+itself, and here the suite passes.
+
+18
+00:01:40.836 --> 00:01:42.791
+These are the known limits.
+
+19
+00:01:42.791 --> 00:01:53.351
+The merge ruleset is a file, not a setting, and it only takes effect where
+GitHub allows rulesets, so until then the code owners file is advice.
+
+20
+00:01:53.351 --> 00:01:58.436
+The required check names have not been
+confirmed against a real GitHub run.
+
+21
+00:01:58.436 --> 00:02:03.130
+Pins prove a prompt did not
+change, not that it is good.
+
+22
+00:02:03.130 --> 00:02:07.823
+The lint hook only covers edits made
+through the agent's edit tools.
+
+23
+00:02:07.823 --> 00:02:14.081
+The hygiene tests read workflows as plain
+text, so they are a net, not a proof.
+
+24
+00:02:14.081 --> 00:02:15.646
+Built with Claude Code.

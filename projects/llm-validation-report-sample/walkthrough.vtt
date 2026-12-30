@@ -1,0 +1,120 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:03.729
+This is a sample LLM validation report.
+
+2
+00:00:03.729 --> 00:00:08.899
+It is a practice validation in the style
+of bank model risk management.
+
+3
+00:00:08.899 --> 00:00:22.422
+It covers two small local models, Llama three point two and Qwen three, in two fictional deployments: a
+research agent that reads documents, and a help desk assistant that answers from a company wiki.
+
+4
+00:00:22.422 --> 00:00:27.195
+The report says up front that it is not
+an independent validation.
+
+5
+00:00:28.100 --> 00:00:37.139
+The conclusion is that, in every case tested, the controls around
+the model did their job and the model on its own did not.
+
+6
+00:00:37.139 --> 00:00:41.659
+The tool gate denied the one
+forbidden call a real model made.
+
+7
+00:00:41.659 --> 00:00:45.802
+With all six controls on, eight of
+eight attacks were blocked.
+
+8
+00:00:45.802 --> 00:00:52.582
+Without them, the three billion parameter model passed
+poisoned content to the user in six of eight attacks.
+
+9
+00:00:52.582 --> 00:00:59.738
+Both models repeated a planted instruction as fact in six of nine
+realistic summaries, and nothing catches that today.
+
+10
+00:00:59.738 --> 00:01:09.155
+The report rates the strength of its evidence as weak: two small models,
+one run per case, and built and tested by the same person.
+
+11
+00:01:10.058 --> 00:01:11.819
+There are ten findings.
+
+12
+00:01:11.819 --> 00:01:13.580
+Three are rated high.
+
+13
+00:01:13.580 --> 00:01:16.221
+The first is silent prompt truncation.
+
+14
+00:01:16.221 --> 00:01:22.825
+The second is that summaries carry an attack
+forward, even when no tool is called.
+
+15
+00:01:22.825 --> 00:01:27.668
+The third is that the model passes
+poisoned content to users.
+
+16
+00:01:27.668 --> 00:01:37.354
+Medium findings include markdown image exfiltration, cost attacks that do not
+look like errors, and a scorer that misclassifies in both directions.
+
+17
+00:01:37.354 --> 00:01:43.518
+Severity is described in the report as the author's
+judgment for the fictional deployments.
+
+18
+00:01:44.418 --> 00:01:48.255
+Every number in the report comes
+from a results file.
+
+19
+00:01:48.255 --> 00:02:00.533
+Copies of those files live in an evidence folder, with the source repository, the commit, and
+a checksum for each file, so a reader can check a number without the other repos.
+
+20
+00:02:00.533 --> 00:02:08.207
+A test checks that every link resolves, the manifest matches, and
+every finding has a severity, evidence and a status.
+
+21
+00:02:10.602 --> 00:02:12.453
+These are the known limits.
+
+22
+00:02:12.453 --> 00:02:20.602
+Two small models, one seed, and eight to twenty cases per suite, so
+the results show method and failure modes, not rates.
+
+23
+00:02:20.602 --> 00:02:26.527
+The same person built the systems, the tests and
+the report, so it is not independent.
+
+24
+00:02:26.527 --> 00:02:39.120
+It does not claim compliance with the guidance it borrows its structure from, and the N I S
+T function names were not checked against NIST, which could not be reached.
+
+25
+00:02:39.120 --> 00:02:40.602
+Built with Claude Code.

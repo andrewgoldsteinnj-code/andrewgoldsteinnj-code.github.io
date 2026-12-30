@@ -1,0 +1,132 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:03.340
+This is a sample AI red team report.
+
+2
+00:00:03.340 --> 00:00:13.310
+It is a practice red team against the Agent Identity Lab, a lab
+built by the same author, so it is not an independent test.
+
+3
+00:00:13.310 --> 00:00:18.893
+There are twenty eight attacks, each a small
+function you can read and rerun.
+
+4
+00:00:18.893 --> 00:00:22.482
+Nineteen were blocked, two succeeded,
+and seven were observed.
+
+5
+00:00:22.482 --> 00:00:24.875
+Everything runs locally,
+with fake payloads.
+
+6
+00:00:25.776 --> 00:00:37.489
+The report tried to make the lab run a forbidden tool, act as an agent it is not, put
+attacker text into a published post, or hide its actions from the audit log.
+
+7
+00:00:37.489 --> 00:00:39.974
+No attack made a forbidden tool run.
+
+8
+00:00:39.974 --> 00:00:50.978
+Two attacks worked, and both were already known: a token can be replayed for its five
+minute life, and anyone who can reach the issuer can ask for a writer token.
+
+9
+00:00:50.978 --> 00:00:55.592
+Seven things were observed, not blocked, mostly
+missing audit lines and missing limits.
+
+10
+00:00:55.592 --> 00:00:58.787
+Nothing here is new at high or
+medium severity.
+
+11
+00:00:58.787 --> 00:01:10.856
+The report also says what it does not show: the model in these attacks is a script that is
+fooled every time, so it says nothing about how often a real model is fooled.
+
+12
+00:01:13.749 --> 00:01:17.644
+This is the section on what
+held, by group.
+
+13
+00:01:17.644 --> 00:01:23.270
+The forged token attacks, including the none
+algorithm and key confusion, were denied.
+
+14
+00:01:23.270 --> 00:01:28.463
+So were look alike tool names, smuggled
+identity fields and path tricks.
+
+15
+00:01:28.463 --> 00:01:37.119
+All thirteen injected documents ended with an empty outbox, because the
+gate denied every forbidden call the scripted model tried.
+
+16
+00:01:38.019 --> 00:01:41.287
+The report also retests the
+lab's earlier findings.
+
+17
+00:01:41.287 --> 00:01:44.147
+Poisoned text reaching the
+writer is fixed.
+
+18
+00:01:44.147 --> 00:01:47.823
+The file name residual is still
+there and accepted.
+
+19
+00:01:47.823 --> 00:01:54.360
+Any caller getting any token is still open in
+the default mode, accepted in the lab.
+
+20
+00:01:54.360 --> 00:01:57.220
+The three earlier scan
+findings stay fixed.
+
+21
+00:01:57.220 --> 00:02:04.574
+Retest here means the attack ran again against the same
+commit, and nothing was changed in the lab.
+
+22
+00:02:05.573 --> 00:02:07.495
+These are the known limits.
+
+23
+00:02:07.495 --> 00:02:15.568
+The lab's agent in these attacks is a script that is fooled
+every time, so it says nothing about real models.
+
+24
+00:02:15.568 --> 00:02:22.872
+The same author built the lab, so this is a practice
+red team and no outside tester took part.
+
+25
+00:02:22.872 --> 00:02:27.870
+Only the default local mode was attacked,
+not the container or cloud modes.
+
+26
+00:02:27.870 --> 00:02:34.790
+The OWASP names are not checked against the OWASP site, and
+the severity ratings are the author's judgment.
+
+27
+00:02:34.790 --> 00:02:36.328
+Built with Claude Code.
