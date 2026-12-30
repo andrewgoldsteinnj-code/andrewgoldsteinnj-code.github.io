@@ -18,6 +18,7 @@
   <h1>AI for X Backbone</h1>
   <p class="tldr"><strong>TL;DR</strong> A rebuildable database of public US data for finding industries and jobs where AI is used least. Every raw file is recorded with its source and SHA-256 hash.</p>
   <ul class="links">
+    <li><a href="../../demos/priority-score/">Try it in your browser</a></li>
     <li><a href="https://github.com/andrewgoldsteinnj-code/ai-for-x-backbone" rel="noopener">Code on GitHub</a></li>
   </ul>
   <figure class="video">
@@ -31,10 +32,11 @@
   <section><h2>Situation</h2><p>Finding the industries and jobs where AI is used least depends on public data. If the data cannot be rebuilt, or a hidden number quietly becomes a zero, the answer cannot be checked.</p></section>
   <section><h2>What I built</h2><p>A database made only from public US data. Each raw file is recorded with its source and its SHA-256 hash, and the database is rebuilt from those files.</p></section>
   <section><h2>Result</h2><p>The database holds 96 industries and 1,016 occupations. Where a source suppresses a value, the database leaves it empty and never stores a zero. These are counts of what it holds, not findings about where AI is used.</p></section>
+  <section><h2>Try it</h2><p>The priority score page runs in your browser, on 12 made-up industries. Pick one and it shows the four numbers behind its score, how each one ranks against the other eleven, and the score and place that come out. You can mark a number as not measured and watch the score and place change, or count every missing number as 0 to see what the build deliberately never does. The page runs a JavaScript copy of the scoring rule, so tests compare it with the real Python on the 12 sample industries and 2,580 generated cases, and fail on any difference. I also made 81 deliberate wrong edits to the copy to see whether the tests notice. They caught 80, and the other one changes nothing a visitor can see. The page reads no Census or O*NET data, so it says nothing about a real industry.</p></section>
   </div>
   <footer>
     <p>The video uses made-up sample rows.</p>
-    <p>Built with Claude Code and reviewed by Andrew Goldstein. <a href="../../how-the-videos-are-made/">How the videos are made</a>. Visits are counted without cookies.</p>
+    <p>Built with Claude Code. <a href="../../how-the-videos-are-made/">How the videos are made</a>. Visits are counted without cookies.</p>
     <p id="views-line" hidden>Views of this page: <span id="views"></span></p>
   </footer>
 </main>
