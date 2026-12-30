@@ -22,11 +22,8 @@ SKIP_DIRS = {".git", "node_modules", "tools", "scripts"}
 # here fails the tests below, so a page never goes without a video by accident.
 NO_VIDEO_YET = {
     "ai-red-team-report",
-    "ai-security-lab",
     "ai-soc-detection-lab",
-    "federated-learning-lab",
     "llm-validation-report-sample",
-    "prompt-attack-atlas",
     "secure-repo-template",
 }
 

@@ -1,0 +1,149 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:02.639
+This is the prompt attack atlas.
+
+2
+00:00:02.639 --> 00:00:08.863
+It is three small experiments on prompt attacks,
+written in pure Python with no libraries.
+
+3
+00:00:08.863 --> 00:00:13.427
+A classifier that tries to tell attack
+prompts from normal ones.
+
+4
+00:00:13.427 --> 00:00:17.576
+A map of two thousand six
+hundred and sixty prompts.
+
+5
+00:00:17.576 --> 00:00:20.481
+And an anomaly detector over agent logs.
+
+6
+00:00:20.481 --> 00:00:26.705
+It uses two public datasets from Hugging Face,
+and the raw files are not committed.
+
+7
+00:00:27.608 --> 00:00:31.673
+The classifier is a simple word
+weighting with logistic regression.
+
+8
+00:00:31.673 --> 00:00:37.771
+Trained and tested on the jailbreak set, it scores
+ninety eight point two percent accuracy.
+
+9
+00:00:37.771 --> 00:00:45.495
+But trained on the jailbreak set and tested on the
+injections set, it scores fifty six point nine percent.
+
+10
+00:00:45.495 --> 00:00:49.560
+And the other way round, forty
+one point two percent.
+
+11
+00:00:49.560 --> 00:00:56.065
+Both are called prompt attacks, but long role play
+jailbreaks and short injections look very different.
+
+12
+00:00:56.065 --> 00:01:02.163
+A short keyword list, written before looking at
+results, has high precision and low recall.
+
+13
+00:01:03.068 --> 00:01:06.117
+There is a caution on the high score.
+
+14
+00:01:06.117 --> 00:01:10.309
+Some test prompts are copies or near
+copies of training prompts.
+
+15
+00:01:10.309 --> 00:01:16.408
+In the jailbreak test set, six are exact copies,
+and about eleven percent are very close.
+
+16
+00:01:16.408 --> 00:01:21.363
+The repo says to treat the ninety eight
+percent as an upper bound.
+
+17
+00:01:22.265 --> 00:01:26.883
+This is the atlas, a two dimensional
+map of all the prompts.
+
+18
+00:01:26.883 --> 00:01:30.346
+Red dots are attacks and blue
+dots are benign.
+
+19
+00:01:30.346 --> 00:01:34.580
+Some regions are almost all red,
+and others mix the two.
+
+20
+00:01:39.430 --> 00:01:40.232
+Ten clusters.
+
+21
+00:01:40.232 --> 00:01:51.863
+Three are mostly attacks: one built around the phrase mode enabled, at ninety eight point six
+percent attacks, one of long jailbreak prompts, and one around do anything now.
+
+22
+00:01:51.863 --> 00:02:03.895
+But the map also mostly separates the two datasets and the language, so the German and topic
+word clusters come from the injections set, and mix attacks with normal prompts.
+
+23
+00:02:12.134 --> 00:02:14.855
+Last, anomaly detection on
+synthetic agent sessions.
+
+24
+00:02:14.855 --> 00:02:22.632
+The isolation forest does about as well as a simple z score
+rule, and both catch the loud anomalies perfectly.
+
+25
+00:02:22.632 --> 00:02:31.574
+Both are weak on the stealthy case, a small shift within the
+normal range, at about point six three and point six seven.
+
+26
+00:02:31.574 --> 00:02:40.129
+The data is synthetic, made by the author, so the scores say how
+well the method finds the anomalies the author designed.
+
+27
+00:02:41.030 --> 00:02:43.119
+These are the known limits.
+
+28
+00:02:43.119 --> 00:02:52.731
+It is a word weighting with logistic regression, not a fine tuned language
+model, and a transformer would likely do better across datasets.
+
+29
+00:02:52.731 --> 00:02:54.821
+The anomaly data is synthetic.
+
+30
+00:02:54.821 --> 00:03:04.433
+There is one seed and one split per dataset, with no confidence
+intervals, and the labels in the datasets were taken as given.
+
+31
+00:03:04.433 --> 00:03:06.105
+Built with Claude Code.
