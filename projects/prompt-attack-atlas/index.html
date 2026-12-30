@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://agoldstein.goatcounter.com; script-src 'self' https://gc.zgo.at; connect-src https://agoldstein.goatcounter.com; media-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Prompt Attack Atlas | Andrew Goldstein</title>
+<meta name="description" content="A prompt attack classifier, a cluster map and an isolation forest for agent logs, all written from scratch in Python on two public datasets, with a leakage check.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231e3a8a'/%3E%3Ctext x='16' y='22' font-family='sans-serif' font-size='15' font-weight='700' fill='%23ffffff' text-anchor='middle'%3EAG%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../project.css">
+</head>
+<body>
+<main>
+  <p class="back"><a href="../../#more-projects">Back to all projects</a></p>
+  <h1>Prompt Attack Atlas</h1>
+  <p class="tldr"><strong>TL;DR</strong> Three small experiments on prompt attacks in pure Python: a classifier, a map of the prompts and an anomaly detector for agent logs.</p>
+  <ul class="links">
+    <li><a href="https://github.com/andrewgoldsteinnj-code/prompt-attack-atlas" rel="noopener">Code on GitHub</a></li>
+    <li><a href="https://github.com/andrewgoldsteinnj-code/prompt-attack-atlas/blob/main/results/atlas.svg" rel="noopener">See the map</a></li>
+  </ul>
+  <div class="body">
+  <section><h2>Situation</h2><p>Public datasets of prompt attacks exist, so the first question is whether a simple model can tell attack prompts from normal ones. The second is whether a model trained on one dataset still works on another. The third is whether an isolation forest finds unusual agent sessions better than a plain z-score rule.</p></section>
+  <section><h2>What I built</h2><p>All the code is written in the repo with no libraries: the TF-IDF, the logistic regression, the k-means, the PCA map and the isolation forest. The data is two public Hugging Face datasets, jackhhao/jailbreak-classification and deepset/prompt-injections, both tagged apache-2.0 on their pages. The raw files are not committed. A manifest records each dataset's revision, licence tag and file hashes. The classifier is compared with a keyword rule written before looking at results, and a leakage check counts test prompts that also appear, or nearly appear, in the training set. The anomaly detector runs on synthetic agent sessions.</p></section>
+  <section><h2>Result</h2><p>Inside one dataset the classifier scores 98.2%. Trained on the jailbreak set and tested on the injections set it scores 56.9%, and the other way round 41.2%. The in-dataset scores are flattered, because some test prompts are copies or near copies of training prompts, so 98% is an upper bound. The map finds some real attack families, such as a cluster built around the phrase mode enabled that is 98.6% attacks, but it also mostly separates the two datasets and the language. On synthetic sessions the isolation forest does about as well as a z-score rule, and both do poorly on the stealthy case, with an AUROC of 0.63 and 0.67.</p></section>
+  <section><h2>Run it yourself</h2><p><code>python -m atlas.data</code> downloads the two datasets, then <code>python -m atlas.run</code> and <code>python -m atlas.readme</code> rebuild the results. It takes about 15 seconds.</p></section>
+  </div>
+  <footer>
+    <p>This is TF-IDF with logistic regression, not a fine-tuned language model, and a transformer would likely do better across datasets. The anomaly data is synthetic and made by me, so the scores say how well the method finds the anomalies I designed, and no real agent logs were used. One seed and one split per dataset, small test sets, labels taken as given, and settings were not tuned.</p>
+    <p>Built with Claude Code. Visits are counted without cookies.</p>
+    <p id="views-line" hidden>Views of this page: <span id="views"></span></p>
+  </footer>
+</main>
+<script src="/gc-settings.js"></script>
+<script data-goatcounter="https://agoldstein.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+<noscript><img src="https://agoldstein.goatcounter.com/count?p=/projects/prompt-attack-atlas/" alt="" width="1" height="1"></noscript>
+<script src="/counter.js"></script>
+</body>
+</html>

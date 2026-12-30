@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://agoldstein.goatcounter.com; script-src 'self' https://gc.zgo.at; connect-src https://agoldstein.goatcounter.com; media-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Federated Learning Lab | Andrew Goldstein</title>
+<meta name="description" content="Pure Python federated learning attacks and defenses on synthetic data: poisoning, a backdoor, update inversion and membership inference, over five seeds.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231e3a8a'/%3E%3Ctext x='16' y='22' font-family='sans-serif' font-size='15' font-weight='700' fill='%23ffffff' text-anchor='middle'%3EAG%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../project.css">
+</head>
+<body>
+<main>
+  <p class="back"><a href="../../#more-projects">Back to all projects</a></p>
+  <h1>Federated Learning Lab</h1>
+  <p class="tldr"><strong>TL;DR</strong> Attacks a small federated learning setup, defends it and reports every number, including the ones that look bad.</p>
+  <ul class="links">
+    <li><a href="https://github.com/andrewgoldsteinnj-code/federated-learning-lab" rel="noopener">Code on GitHub</a></li>
+  </ul>
+  <div class="body">
+  <section><h2>Situation</h2><p>Federated learning trains one model across many clients without collecting their data. The updates the clients send can still be poisoned, can leak the data they came from, and can hide a backdoor.</p></section>
+  <section><h2>What I built</h2><p>Pure Python with the standard library only. The model is logistic regression on made-up data, with 20 clients, 30 rounds and five seeds. The lab runs four attacks: model poisoning by sign flipping, a backdoor with a trigger feature, update inversion by the server and membership inference. It tests defenses against them: median, trimmed mean, clipping to the median norm and client-level differential privacy. The attacker share, clip norm and noise levels are fixed in one config file before running and were not tuned. Every number in the README comes from a results file, and a test checks that the README block is current.</p></section>
+  <section><h2>Result</h2><p>With 10% of clients flipping the sign of their updates, plain averaging falls from 72.0% to 54.5% accuracy, while median, trimmed mean and clipping stay near 71%. Under plain averaging the backdoor rate is 94.1%, against about 33% with no attack. Differential privacy with a fixed clip and noise level did not stop it here. Epsilon stays above 6 even at the largest noise level tried, which is a weak guarantee, and without protection the server recovers a client's example exactly.</p></section>
+  <section><h2>Run it yourself</h2><p><code>python -m pytest -q</code> runs the tests, <code>python -m fl.run</code> takes about a minute and writes the results file, and <code>python -m fl.readme</code> rebuilds the results block in the README.</p></section>
+  </div>
+  <footer>
+    <p>This is not Flower. The clients run in one process with no network, and the data is synthetic. Logistic regression on 30 features and 20 clients says little about deep models or real data. The attackers are simple and do not know the defense, so the defense numbers are upper bounds. With five seeds, small differences between rows are not significant.</p>
+    <p>Built with Claude Code. Visits are counted without cookies.</p>
+    <p id="views-line" hidden>Views of this page: <span id="views"></span></p>
+  </footer>
+</main>
+<script src="/gc-settings.js"></script>
+<script data-goatcounter="https://agoldstein.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+<noscript><img src="https://agoldstein.goatcounter.com/count?p=/projects/federated-learning-lab/" alt="" width="1" height="1"></noscript>
+<script src="/counter.js"></script>
+</body>
+</html>

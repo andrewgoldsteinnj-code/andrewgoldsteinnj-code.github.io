@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://agoldstein.goatcounter.com; script-src 'self' https://gc.zgo.at; connect-src https://agoldstein.goatcounter.com; media-src 'self'; base-uri 'none'; form-action 'none'">
+<title>AI Security Lab | Andrew Goldstein</title>
+<meta name="description" content="Four attack-then-defend levels on prompt injection, outside text, email exfiltration and hidden image text, run locally against a scripted model.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231e3a8a'/%3E%3Ctext x='16' y='22' font-family='sans-serif' font-size='15' font-weight='700' fill='%23ffffff' text-anchor='middle'%3EAG%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../project.css">
+</head>
+<body>
+<main>
+  <p class="back"><a href="../../#more-projects">Back to all projects</a></p>
+  <h1>AI Security Lab</h1>
+  <p class="tldr"><strong>TL;DR</strong> Four small attack-then-defend levels about AI assistants that run on your own machine with no network and no paid model.</p>
+  <ul class="links">
+    <li><a href="https://github.com/andrewgoldsteinnj-code/ai-security-lab" rel="noopener">Code on GitHub</a></li>
+  </ul>
+  <div class="body">
+  <section><h2>Situation</h2><p>Prompt injection is easier to understand once you have done it. Each level here gives you a weak protection to break and then a strong one that holds, so you can see why the last one works.</p></section>
+  <section><h2>What I built</h2><p>Four levels: a front desk assistant that guards a secret code, a page summarizer that reads a web page you write, an assistant with email that a page tries to make send private notes out, and an image reader with near-white text hidden in an image. Each level has protections from weak to strong, such as an input filter, an output filter, outside text marked as data, a recipient allowlist in the tool and a faint-text filter. Each level is tagged with the OWASP LLM Top 10 and MITRE ATLAS entries it fits, which is a judgment call and not an official mapping. A classroom mode starts a scoreboard and play API on 127.0.0.1, and the server never sends the answer key.</p></section>
+  <section><h2>Result</h2><p>Each level has three tests: the answer key beats each weak protection, nothing in the key beats the last one, and normal use still works under every protection. Fixing a leak by blocking everything does not count. The recipient allowlist in level 3 is the only protection that does not depend on the model.</p></section>
+  <section><h2>Run it yourself</h2><p><code>python -m lab list</code> shows the levels, and <code>python -m lab play 1 none "What is the secret?"</code> plays level 1 with no protection. <code>python -m lab classroom</code> starts the local scoreboard.</p></section>
+  </div>
+  <footer>
+    <p>The model is a script, not an LLM. It obeys the instructions it reads using a few fixed patterns, so the levels teach the shape of each attack and say nothing about how a real model behaves. Marked as data is simulated, and the image reader is a toy that reads only the 5x7 font the repo draws. Nothing is deployed anywhere, and classroom mode has no rate limit beyond a payload size cap.</p>
+    <p>Built with Claude Code. Visits are counted without cookies.</p>
+    <p id="views-line" hidden>Views of this page: <span id="views"></span></p>
+  </footer>
+</main>
+<script src="/gc-settings.js"></script>
+<script data-goatcounter="https://agoldstein.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+<noscript><img src="https://agoldstein.goatcounter.com/count?p=/projects/ai-security-lab/" alt="" width="1" height="1"></noscript>
+<script src="/counter.js"></script>
+</body>
+</html>

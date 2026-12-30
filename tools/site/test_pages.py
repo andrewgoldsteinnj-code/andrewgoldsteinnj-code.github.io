@@ -17,6 +17,25 @@ ROOT = Path(__file__).resolve().parents[2]
 HOME = ROOT / "index.html"
 SKIP_DIRS = {".git", "node_modules", "tools", "scripts"}
 
+# Projects whose page and card have no video yet. A project leaves this set when it gets a
+# captioned video (its card then gets a play button). A page with no video that is not listed
+# here fails the tests below, so a page never goes without a video by accident.
+NO_VIDEO_YET = {
+    "agent-identity-inventory",
+    "agent-reliability-kit",
+    "ai-red-team-report",
+    "ai-security-lab",
+    "ai-soc-detection-lab",
+    "ai-supply-chain-scanner",
+    "citizen-agent-review-kit",
+    "federated-learning-lab",
+    "hidden-content-scanner",
+    "llm-validation-report-sample",
+    "prompt-attack-atlas",
+    "secure-rag-reference-app",
+    "secure-repo-template",
+}
+
 
 def pages():
     found = []
@@ -109,13 +128,28 @@ class HomePage(unittest.TestCase):
 
     def test_every_card_footer_uses_the_same_words(self):
         home = parse_home()
-        self.assertEqual(len(home.cards), 13, "expected one footer per project card")
+        self.assertEqual(len(home.cards), 26, "expected one footer per project card")
         for foot in home.cards:
             texts = [t for _, t in foot]
             self.assertEqual(texts[0], "Read the project page", foot)
             self.assertEqual(texts[-1], "View the code", foot)
             middle = texts[1:-1]
             self.assertIn(middle, ([], ["Try it"]), foot)
+
+    def test_a_card_has_a_play_button_only_when_its_video_exists(self):
+        html = HOME.read_text()
+        cards = [c for grid in re.findall(r'<ul class="grid">(.*?)</ul>', html, re.S)
+                 for c in re.findall(r'<li class="card">(.*?)</li>', grid, re.S)]
+        self.assertEqual(len(cards), 26, "expected one card for each of the twenty-six projects")
+        for card in cards:
+            slug = re.search(r'<h3><a href="projects/([^/]+)/">', card).group(1)
+            has_video = 'class="thumb"' in card
+            self.assertEqual(has_video, slug not in NO_VIDEO_YET,
+                             f"{slug}: the card and NO_VIDEO_YET disagree about whether it has a video")
+            if has_video:
+                for name in ("walkthrough.mp4", "walkthrough.vtt"):
+                    self.assertTrue((ROOT / "projects" / slug / name).is_file(),
+                                    f"{slug}: the play button needs {name}")
 
     def test_every_local_link_exists(self):
         home = parse_home()
@@ -156,11 +190,13 @@ def home_policy(html):
 
 class ProjectPages(unittest.TestCase):
     """Every project page puts its actions (the demo, if there is one, and the code)
-    in one row under the summary, above the video, so nobody scrolls for them."""
+    in one row under the summary, above the video (or the text, on a page with no
+    video yet), so nobody scrolls for them."""
 
     def pages(self):
         found = sorted((ROOT / "projects").glob("*/index.html"))
-        self.assertEqual(len(found), 13, "expected one page for each of the thirteen projects")
+        self.assertEqual(len(found), 26, "expected one page for each of the twenty-six projects")
+        self.assertTrue(NO_VIDEO_YET <= {p.parent.name for p in found}, "NO_VIDEO_YET names a project with no page")
         return found
 
     def test_the_action_row_sits_between_the_summary_and_the_video(self):
@@ -169,14 +205,19 @@ class ProjectPages(unittest.TestCase):
             self.assertEqual(html.count('<ul class="links">'), 1, f"{page.parent.name}: expected one links row")
             tldr = html.index('class="tldr"')
             row = html.index('<ul class="links">')
-            video = html.index('<figure class="video">')
-            self.assertTrue(tldr < row < video, f"{page.parent.name}: the links row is not under the summary")
+            below = html.find('<figure class="video">')
+            if below == -1:
+                below = html.index('<div class="body">')
+            self.assertTrue(tldr < row < below, f"{page.parent.name}: the links row is not under the summary")
 
     def test_every_video_has_a_caption_track_and_all_its_files(self):
         for page in self.pages():
             html = page.read_text()
             videos = re.findall(r"<video\b.*?</video>", html, re.S)
-            self.assertTrue(videos, f"{page.parent.name}: no video")
+            if page.parent.name in NO_VIDEO_YET:
+                self.assertEqual(videos, [], f"{page.parent.name} has a video: take it out of NO_VIDEO_YET")
+                continue
+            self.assertTrue(videos, f"{page.parent.name}: no video (list it in NO_VIDEO_YET only on purpose)")
             for video in videos:
                 self.assertIn('<track kind="captions"', video, f"{page.parent.name}: a video has no caption track")
                 for name in re.findall(r'\b(?:poster|src)="([^"]+)"', video):

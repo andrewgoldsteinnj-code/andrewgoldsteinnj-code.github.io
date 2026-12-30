@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://agoldstein.goatcounter.com; script-src 'self' https://gc.zgo.at; connect-src https://agoldstein.goatcounter.com; media-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Agent Identity Inventory | Andrew Goldstein</title>
+<meta name="description" content="Checks a list of AI agent identities against nine rules, such as no owner, a shared credential or use after expiry, and writes a Markdown report and a CSV.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231e3a8a'/%3E%3Ctext x='16' y='22' font-family='sans-serif' font-size='15' font-weight='700' fill='%23ffffff' text-anchor='middle'%3EAG%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../project.css">
+</head>
+<body>
+<main>
+  <p class="back"><a href="../../#more-projects">Back to all projects</a></p>
+  <h1>Agent Identity Inventory</h1>
+  <p class="tldr"><strong>TL;DR</strong> A small tool that checks a list of AI agent identities against nine rules and reports which ones are risky.</p>
+  <ul class="links">
+    <li><a href="https://github.com/andrewgoldsteinnj-code/agent-identity-inventory" rel="noopener">Code on GitHub</a></li>
+    <li><a href="https://github.com/andrewgoldsteinnj-code/agent-identity-inventory/blob/main/examples/report.md" rel="noopener">Example report</a></li>
+  </ul>
+  <div class="body">
+  <section><h2>Situation</h2><p>A first question about agent risk is which identities the agents run as. A key with no owner, one credential shared by two agents, or a token that is still in use after it expired is easy to miss in a spreadsheet.</p></section>
+  <section><h2>What I built</h2><p>You give the tool a JSON inventory and it writes a Markdown report and a CSV. Nine rules, AII-001 to AII-009, check for no owner, no expiry date, no use for 60 days, one credential used by more than one agent, a wildcard or admin scope, an agent running on a person's token, use after expiry, an age over 180 days, and a credential that was never used. Findings sort critical first. The tool never prints or stores a credential value, only a short hash prefix. A second command finds credential variables in MCP-style config files and makes inventory stubs from them.</p></section>
+  <section><h2>Result</h2><p>The sample inventory has 11 made-up identities. 8 have findings, 3 are clean, and every rule fires at least once. The report date is passed in, so the same file always gives the same report, and the exit code is 1 when a high or critical finding exists.</p></section>
+  <section><h2>Run it yourself</h2><p><code>python -m inventory report samples/inventory.sample.json --as-of 2026-12-15</code> writes the report for the sample, and adding <code>--csv</code> writes the CSV.</p></section>
+  </div>
+  <footer>
+    <p>You supply the inventory. The tool does not call a cloud, an identity provider or a vault, and the discover command reads only MCP-style JSON config files. The thresholds, such as 60 days unused and 180 days old, are my choices and not from a standard. Companies, people, agents and fingerprints in the sample are made up.</p>
+    <p>Built with Claude Code. Visits are counted without cookies.</p>
+    <p id="views-line" hidden>Views of this page: <span id="views"></span></p>
+  </footer>
+</main>
+<script src="/gc-settings.js"></script>
+<script data-goatcounter="https://agoldstein.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+<noscript><img src="https://agoldstein.goatcounter.com/count?p=/projects/agent-identity-inventory/" alt="" width="1" height="1"></noscript>
+<script src="/counter.js"></script>
+</body>
+</html>

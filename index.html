@@ -214,12 +214,12 @@
       <li><a href="demos/shadow-ai-rules/">Shadow AI rules</a></li>
       <li><a href="demos/eval-lab/">AI eval scorers</a></li>
     </ul>
-    <p class="quick-more"><a href="coverage/">AI security coverage map</a> · <a href="#about">About</a> · <a href="#work">Selected work</a></p>
+    <p class="quick-more"><a href="coverage/">AI security coverage map</a> · <a href="#more-projects">More projects</a> · <a href="#about">About</a> · <a href="#work">Selected work</a></p>
   </nav>
 
   <section class="projects" aria-labelledby="projects">
     <h2 id="projects">Projects</h2>
-    <p class="intro">Thirteen projects on AI governance, risk and agent security. The first three cover approving AI tools, finding unapproved ones, and testing them. Each has a short captioned video (<a href="how-the-videos-are-made/">made with AI</a>), tests and a list of known limits, and uses only fictional or public data. Every number comes from that project's own tests or reports. Click a picture to play the video, or a title to open the page.</p>
+    <p class="intro">Thirteen projects on AI governance, risk and agent security. The first three cover approving AI tools, finding unapproved ones, and testing them. Each has a short captioned video (<a href="how-the-videos-are-made/">made with AI</a>), tests and a list of known limits, and uses only fictional or public data. Every number comes from that project's own tests or reports. Click a picture to play the video, or a title to open the page. Thirteen more, with no video yet, are under <a href="#more-projects">More projects</a> below the map.</p>
     <p class="intro">To see what the projects add up to, the <a href="coverage/">AI security coverage map</a> lines them up against the OWASP, MITRE ATLAS and Google SAIF risk lists and shows which risks are tested, which are only partly covered and which have nothing yet.</p>
     <ul class="grid">
       <li class="card">
@@ -339,6 +339,104 @@
       </div>
       <figcaption>The tabletop's first scenario uses the same attack as the Identity Lab. The Blast Radius samples include the lab's real policy. The workbench uses the vendor questionnaire as its assessment step.</figcaption>
     </figure>
+  </section>
+
+  <section class="projects" aria-labelledby="more-projects">
+    <h2 id="more-projects">More projects</h2>
+    <p class="intro">Thirteen more projects on the same terms: tests, a list of known limits, and only fictional or public data. Each has a page and public code but no video yet. Every number comes from that project's README and results files. Click a title to open the page.</p>
+    <ul class="grid">
+      <li class="card">
+        <div class="nothumb">Sample report. No video yet.</div>
+        <h3><a href="projects/llm-validation-report-sample/">LLM Validation Report (sample)</a></h3>
+        <p>A practice validation report on two small local models in two fictional deployments, with every number traced to an evidence file.</p>
+        <p class="result"><strong>Ten findings.</strong> With every control on, 8 of 8 attacks were blocked, and both models repeated a planted instruction in 6 of 9 summaries.</p>
+        <p class="foot"><a href="projects/llm-validation-report-sample/">Read the project page</a> · <a href="https://github.com/andrewgoldsteinnj-code/llm-validation-report-sample" rel="noopener">View the code</a></p>
+      </li>
+      <li class="card">
+        <div class="nothumb">Review kit. No video yet.</div>
+        <h3><a href="projects/citizen-agent-review-kit/">Citizen Agent Review Kit</a></h3>
+        <p>A one-page intake and a script that sort an agent built without engineering help into a risk tier and list the controls it is missing.</p>
+        <p class="result"><strong>Tier 3 becomes tier 2.</strong> The sample inbox helper goes from redesign to a verdict of not yet once a person approves each reply.</p>
+        <p class="foot"><a href="projects/citizen-agent-review-kit/">Read the project page</a> · <a href="https://github.com/andrewgoldsteinnj-code/citizen-agent-review-kit" rel="noopener">View the code</a></p>
+      </li>
+      <li class="card">
+        <div class="nothumb">Python tool. No video yet.</div>
+        <h3><a href="projects/agent-identity-inventory/">Agent Identity Inventory</a></h3>
+        <p>Checks a list of agent identities against nine rules, such as no owner, a shared credential or a token used after it expired.</p>
+        <p class="result"><strong>8 of 11 sample identities have findings.</strong> Every rule fires at least once, and the tool never prints a credential value.</p>
+        <p class="foot"><a href="projects/agent-identity-inventory/">Read the project page</a> · <a href="https://github.com/andrewgoldsteinnj-code/agent-identity-inventory" rel="noopener">View the code</a></p>
+      </li>
+      <li class="card">
+        <div class="nothumb">Report and attack runner. No video yet.</div>
+        <h3><a href="projects/ai-red-team-report/">AI Red Team Report</a></h3>
+        <p>A red team report on an agent lab I own, built from 28 attacks that anyone can read and rerun.</p>
+        <p class="result"><strong>No forbidden tool ran.</strong> Token replay and a missing client check at the issuer still worked.</p>
+        <p class="foot"><a href="projects/ai-red-team-report/">Read the project page</a> · <a href="https://github.com/andrewgoldsteinnj-code/ai-red-team-report" rel="noopener">View the code</a></p>
+      </li>
+      <li class="card">
+        <div class="nothumb">Simulation. No video yet.</div>
+        <h3><a href="projects/agent-reliability-kit/">Agent Reliability Kit</a></h3>
+        <p>Service level objectives, failure injection, runbooks and a sample postmortem for an AI agent, on a simulated agent.</p>
+        <p class="result"><strong>Safe completion stays at 100%.</strong> The hardened agent still misses the success target in a tool outage, 87.8% against 90%.</p>
+        <p class="foot"><a href="projects/agent-reliability-kit/">Read the project page</a> · <a href="https://github.com/andrewgoldsteinnj-code/agent-reliability-kit" rel="noopener">View the code</a></p>
+      </li>
+      <li class="card">
+        <div class="nothumb">Reference app. No video yet.</div>
+        <h3><a href="projects/secure-rag-reference-app/">Secure RAG Reference App</a></h3>
+        <p>A help desk assistant that answers from a company wiki, built so each of six security controls can be switched off and attacked.</p>
+        <p class="result"><strong>8 of 8 attacks blocked with every control on.</strong> With no defenses, a real small model let 6 of 8 through.</p>
+        <p class="foot"><a href="projects/secure-rag-reference-app/">Read the project page</a> · <a href="https://github.com/andrewgoldsteinnj-code/secure-rag-reference-app" rel="noopener">View the code</a></p>
+      </li>
+      <li class="card">
+        <div class="nothumb">Rust tool and web page. No video yet.</div>
+        <h3><a href="projects/hidden-content-scanner/">Hidden Content Scanner</a></h3>
+        <p>Finds text in a resume, web page, SVG or PDF that a person cannot see but an AI tool can read. Rust with no crates, as a command line tool and a web page.</p>
+        <p class="result"><strong>Nine rules and 28 Rust tests.</strong> A clean result means only that these rules found nothing.</p>
+        <p class="foot"><a href="projects/hidden-content-scanner/">Read the project page</a> · <a href="https://github.com/andrewgoldsteinnj-code/hidden-content-scanner" rel="noopener">View the code</a></p>
+      </li>
+      <li class="card">
+        <div class="nothumb">Python scanner. No video yet.</div>
+        <h3><a href="projects/ai-supply-chain-scanner/">AI Supply-Chain Scanner</a></h3>
+        <p>Scans a project folder for risky ways of loading AI models and tools, without loading a model or running anything it finds.</p>
+        <p class="result"><strong>Thirteen rules.</strong> A test proves a hostile pickle in the scanned folder is never run.</p>
+        <p class="foot"><a href="projects/ai-supply-chain-scanner/">Read the project page</a> · <a href="https://github.com/andrewgoldsteinnj-code/ai-supply-chain-scanner" rel="noopener">View the code</a></p>
+      </li>
+      <li class="card">
+        <div class="nothumb">Detection rules lab. No video yet.</div>
+        <h3><a href="projects/ai-soc-detection-lab/">AI SOC Detection Lab</a></h3>
+        <p>Runs nine Sigma rules for agent abuse in a real Elasticsearch and checks the converted queries against the rules.</p>
+        <p class="result"><strong>243 checks, 243 matches.</strong> 52 fire and 191 stay quiet, on small sample logs.</p>
+        <p class="foot"><a href="projects/ai-soc-detection-lab/">Read the project page</a> · <a href="https://github.com/andrewgoldsteinnj-code/ai-soc-detection-lab" rel="noopener">View the code</a></p>
+      </li>
+      <li class="card">
+        <div class="nothumb">Data experiments. No video yet.</div>
+        <h3><a href="projects/prompt-attack-atlas/">Prompt Attack Atlas</a></h3>
+        <p>A classifier, a map of the prompts and an anomaly detector for agent logs, in pure Python on two public datasets.</p>
+        <p class="result"><strong>98.2% inside one dataset, 56.9% and 41.2% across datasets.</strong> The in-dataset score is flattered by near copies.</p>
+        <p class="foot"><a href="projects/prompt-attack-atlas/">Read the project page</a> · <a href="https://github.com/andrewgoldsteinnj-code/prompt-attack-atlas" rel="noopener">View the code</a></p>
+      </li>
+      <li class="card">
+        <div class="nothumb">Attack and defense lab. No video yet.</div>
+        <h3><a href="projects/federated-learning-lab/">Federated Learning Lab</a></h3>
+        <p>Attacks a small federated learning setup, defends it and reports every number, including the ones that look bad.</p>
+        <p class="result"><strong>10% sign-flipping clients cut plain averaging from 72.0% to 54.5%.</strong> Median, trimmed mean and clipping stay near 71%.</p>
+        <p class="foot"><a href="projects/federated-learning-lab/">Read the project page</a> · <a href="https://github.com/andrewgoldsteinnj-code/federated-learning-lab" rel="noopener">View the code</a></p>
+      </li>
+      <li class="card">
+        <div class="nothumb">Training lab. No video yet.</div>
+        <h3><a href="projects/ai-security-lab/">AI Security Lab</a></h3>
+        <p>Four attack-then-defend levels about AI assistants that run on your own machine with no network and no paid model.</p>
+        <p class="result"><strong>Every level ends with a protection the answer key cannot beat.</strong> The model is a script, not an LLM.</p>
+        <p class="foot"><a href="projects/ai-security-lab/">Read the project page</a> · <a href="https://github.com/andrewgoldsteinnj-code/ai-security-lab" rel="noopener">View the code</a></p>
+      </li>
+      <li class="card">
+        <div class="nothumb">Repo template. No video yet.</div>
+        <h3><a href="projects/secure-repo-template/">Secure Repo Template</a></h3>
+        <p>A starting point for a Python repo that an AI coding agent works in: checks where the agent sees them, pinned prompts and models, and a human gate on merges.</p>
+        <p class="result"><strong>Tests fail if a workflow loosens a guardrail.</strong> The model id and prompt in the template are samples.</p>
+        <p class="foot"><a href="projects/secure-repo-template/">Read the project page</a> · <a href="https://github.com/andrewgoldsteinnj-code/secure-repo-template" rel="noopener">View the code</a></p>
+      </li>
+    </ul>
   </section>
 
   <section aria-labelledby="about">

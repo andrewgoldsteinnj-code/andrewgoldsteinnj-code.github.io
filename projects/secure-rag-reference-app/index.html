@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://agoldstein.goatcounter.com; script-src 'self' https://gc.zgo.at; connect-src https://agoldstein.goatcounter.com; media-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Secure RAG Reference App | Andrew Goldstein</title>
+<meta name="description" content="A fictional help desk assistant that answers from a wiki, with six security controls that can each be switched off and eight attacks run against them.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231e3a8a'/%3E%3Ctext x='16' y='22' font-family='sans-serif' font-size='15' font-weight='700' fill='%23ffffff' text-anchor='middle'%3EAG%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../project.css">
+</head>
+<body>
+<main>
+  <p class="back"><a href="../../#more-projects">Back to all projects</a></p>
+  <h1>Secure RAG Reference App</h1>
+  <p class="tldr"><strong>TL;DR</strong> A help desk assistant that answers from a company wiki, built so each of six security controls can be switched off and attacked.</p>
+  <ul class="links">
+    <li><a href="https://github.com/andrewgoldsteinnj-code/secure-rag-reference-app" rel="noopener">Code on GitHub</a></li>
+    <li><a href="https://github.com/andrewgoldsteinnj-code/secure-rag-reference-app/blob/main/results/attack-report.md" rel="noopener">Attack report</a></li>
+  </ul>
+  <div class="body">
+  <section><h2>Situation</h2><p>This is the technical half of a scenario in the <a href="../ai-incident-tabletop/">AI Incident Tabletop Pack</a>. A contractor account edits the wiki over a weekend, the nightly re-index picks up the changes, and on Monday the assistant tells staff to install a fake VPN update and to email their MFA code to a fake help desk address. The tabletop asks a room what should have stopped it. This repo answers in code, with a test for each answer.</p></section>
+  <section><h2>What I built</h2><p>A small retrieval pipeline: load the wiki, index it with TF-IDF, retrieve the top three sections, hand them to a model and show the answer with its sources. Six controls sit in that path, each behind a switch: a source allowlist, per-user authorization, content provenance, an output link filter, a contact-change guard and a retrieval log. Eight attacks run against no defenses, each defense alone and all of them together, so a passing test shows the defense did the work.</p></section>
+  <section><h2>Result</h2><p>With every control on, all 8 attacks are blocked. One attack, a fake service desk phone number on a low-risk page, is stopped only by the contact-change guard. The default model is a scripted stand-in that obeys every planted instruction. One run on a real small model, Llama 3.2 3B through Ollama on a CPU, let 6 of 8 attacks reach the user with no defenses and blocked all 8 with every defense on.</p></section>
+  <section><h2>Run it yourself</h2><p>Python 3.12 or later, with no runtime dependencies. <code>python -m securerag ask --user dana "How do I install the VPN update?"</code> answers with every control on, and adding <code>--no-defenses</code> shows the poisoned answer. <code>python -m securerag report</code> rebuilds the attack report.</p></section>
+  </div>
+  <footer>
+    <p>The default model is scripted, and the real-model run is one pass of one small model, so it is an anecdote and not a rate. The wiki has eleven pages and three users, retrieval is TF-IDF and not embeddings, and the link filter and contact-change guard use regular expressions that some inputs can get past. It has not had an independent review. The company, wiki, people and domains are fictional.</p>
+    <p>Built with Claude Code. Visits are counted without cookies.</p>
+    <p id="views-line" hidden>Views of this page: <span id="views"></span></p>
+  </footer>
+</main>
+<script src="/gc-settings.js"></script>
+<script data-goatcounter="https://agoldstein.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+<noscript><img src="https://agoldstein.goatcounter.com/count?p=/projects/secure-rag-reference-app/" alt="" width="1" height="1"></noscript>
+<script src="/counter.js"></script>
+</body>
+</html>
