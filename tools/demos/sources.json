@@ -1,5 +1,5 @@
 {
-  "retrieved": "2026-12-29",
+  "retrieved": "2026-12-30",
   "demos": {
     "tabletop": {
       "repo": "ai-incident-tabletop",
@@ -94,6 +94,38 @@
         "style.css": {
           "source": "2f89966af9ec740c27270a8d87a49ea0a6a2cf1574c74eb32b59df86a075d999",
           "site": "2f89966af9ec740c27270a8d87a49ea0a6a2cf1574c74eb32b59df86a075d999"
+        }
+      }
+    },
+    "tripwire-tester": {
+      "repo": "agent-honeypot",
+      "path": "web",
+      "commit": "5e7aa935ca012a7e143342549699e7c2d8cccc55",
+      "skip": [
+        "README.md",
+        "parity-check.js"
+      ],
+      "reviewed": false,
+      "files": {
+        "app.js": {
+          "source": "a77d0d79af3852c402788994f2901fe928c32038ca866ebd1becf5e41dafabb5",
+          "site": "a77d0d79af3852c402788994f2901fe928c32038ca866ebd1becf5e41dafabb5"
+        },
+        "honeypot.js": {
+          "source": "8dc60879a7cef579e2f3da3a5410e27af07c4143d3753980d3dc826de2e21593",
+          "site": "8dc60879a7cef579e2f3da3a5410e27af07c4143d3753980d3dc826de2e21593"
+        },
+        "index.html": {
+          "source": "c19d1ed16b25b9fd27d1eb0c508a677286e6a47a3251e9d55ad6532ec7bf2d3e",
+          "site": "575d464fa853093426807d3dac7444d21da208f9ed2b4f82bec879d93a4f3cfd"
+        },
+        "style.css": {
+          "source": "deb2dcc9ef9051e04bf60d10588e608fc1abe7c27d6419e9f125b0608dd5e664",
+          "site": "deb2dcc9ef9051e04bf60d10588e608fc1abe7c27d6419e9f125b0608dd5e664"
+        },
+        "tables.js": {
+          "source": "8e11b6a6185a9c9285805f89428c5361fb38fbb9597b18c7a08b338de65350b8",
+          "site": "8e11b6a6185a9c9285805f89428c5361fb38fbb9597b18c7a08b338de65350b8"
         }
       }
     }

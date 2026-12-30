@@ -23,7 +23,7 @@ import sync  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 DEMOS = ROOT / "demos"
-COPIED = ("tabletop", "spending-limits", "tool-pin-check")
+COPIED = ("tabletop", "spending-limits", "tool-pin-check", "tripwire-tester")
 
 # Calls a demo page must not make. A demo reads its own data and writes text
 # with textContent. It does not open sockets, store anything or run strings as code.
@@ -211,7 +211,7 @@ class PageSafetyTests(unittest.TestCase):
         self.assertEqual(wasm[:4], b"\0asm")
 
     def test_copied_pages_have_a_working_back_link_and_description(self):
-        for name, slug in (("tabletop", "ai-incident-tabletop"), ("spending-limits", "agent-policy-proxy"), ("tool-pin-check", "agent-mcp-hardened")):
+        for name, slug in (("tabletop", "ai-incident-tabletop"), ("spending-limits", "agent-policy-proxy"), ("tool-pin-check", "agent-mcp-hardened"), ("tripwire-tester", "agent-honeypot")):
             parser = parsed_page(name)
             self.assertIn("../../projects/%s/" % slug, parser.urls)
             self.assertTrue((ROOT / "projects" / slug / "index.html").is_file())
@@ -302,7 +302,7 @@ class CopyTests(unittest.TestCase):
 class LinkTests(unittest.TestCase):
     def test_the_home_page_and_project_pages_link_to_each_copied_demo(self):
         home = (ROOT / "index.html").read_text(encoding="utf-8")
-        for name, slug in (("tabletop", "ai-incident-tabletop"), ("spending-limits", "agent-policy-proxy"), ("tool-pin-check", "agent-mcp-hardened")):
+        for name, slug in (("tabletop", "ai-incident-tabletop"), ("spending-limits", "agent-policy-proxy"), ("tool-pin-check", "agent-mcp-hardened"), ("tripwire-tester", "agent-honeypot")):
             self.assertTrue('href="demos/%s/"' % name in home, "the home page has no link to demos/%s/" % name)
             project = (ROOT / "projects" / slug / "index.html").read_text(encoding="utf-8")
             self.assertTrue('href="../../demos/%s/"' % name in project, "projects/%s has no link to demos/%s/" % (slug, name))

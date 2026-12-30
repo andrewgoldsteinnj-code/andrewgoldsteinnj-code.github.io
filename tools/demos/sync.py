@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Copy the hosted demos from their source repos and check they have not drifted.
 
-Two demos on this site are built and tested in other repos. The copies here are
+Four demos on this site are built and tested in other repos. The copies here are
 never edited by hand. tools/demos/sources.json records where each copy came
 from (repo, commit) and a SHA-256 for every file, before and after the small
 edits listed in PATCHES below.
@@ -110,6 +110,16 @@ PATCHES = {
                 "<main>\n  <h1>Hardened MCP server: try the tool pin check</h1>",
                 "<main>\n  " + BACK.format(href="../../projects/agent-mcp-hardened/")
                 + "\n  <h1>Hardened MCP server: try the tool pin check</h1>",
+            ),
+        ],
+    },
+    "tripwire-tester": {
+        "file": "index.html",
+        "always": [
+            (
+                "<main>\n  <h1>Agent Honeypot: try the tripwire</h1>",
+                "<main>\n  " + BACK.format(href="../../projects/agent-honeypot/")
+                + "\n  <h1>Agent Honeypot: try the tripwire</h1>",
             ),
         ],
     },
