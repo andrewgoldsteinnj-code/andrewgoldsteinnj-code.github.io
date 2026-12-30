@@ -1,0 +1,149 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:02.538
+This is the federated learning lab.
+
+2
+00:00:02.538 --> 00:00:14.876
+Federated learning trains one model across many clients without collecting their data, but the
+updates the clients send can still be poisoned, can leak the data, and can hide a backdoor.
+
+3
+00:00:14.876 --> 00:00:21.245
+This repo shows each attack working and measures the
+defenses, including the numbers that look bad.
+
+4
+00:00:21.245 --> 00:00:25.623
+It is pure Python, on made up
+data, with twenty clients.
+
+5
+00:00:25.623 --> 00:00:30.400
+It is not Flower, and nothing touches
+a network or real data.
+
+6
+00:00:31.301 --> 00:00:32.136
+First, poisoning.
+
+7
+00:00:32.136 --> 00:00:36.730
+Some clients send their update flipped
+and multiplied by minus five.
+
+8
+00:00:36.730 --> 00:00:39.235
+Clean averaging reaches
+seventy two percent.
+
+9
+00:00:39.235 --> 00:00:45.917
+With just two of twenty clients malicious, plain
+averaging falls to fifty four point five percent.
+
+10
+00:00:45.917 --> 00:00:52.599
+The median, the trimmed mean and clipping to the
+median norm all stay near seventy one.
+
+11
+00:00:52.599 --> 00:01:06.381
+With forty percent malicious, the median and clipping drop to about sixty two, and the trimmed mean
+fails at thirty eight percent, as expected, because it only trims twenty percent from each end.
+
+12
+00:01:07.282 --> 00:01:08.508
+Next, a backdoor.
+
+13
+00:01:08.508 --> 00:01:13.414
+Two clients teach the model that a
+trigger feature means class one.
+
+14
+00:01:13.414 --> 00:01:18.729
+The backdoor rate is how often the
+trigger flips a class zero example.
+
+15
+00:01:18.729 --> 00:01:25.270
+Without an attack that rate is already about thirty
+three percent, so that is the baseline.
+
+16
+00:01:25.270 --> 00:01:28.541
+Under attack, plain averaging
+reaches ninety four percent.
+
+17
+00:01:28.541 --> 00:01:33.446
+The median and trimmed mean bring it
+down to the low forties.
+
+18
+00:01:33.446 --> 00:01:38.761
+Differential privacy with these settings does
+not stop it, at sixty nine percent.
+
+19
+00:01:38.761 --> 00:01:40.396
+The page says so.
+
+20
+00:01:41.299 --> 00:01:42.108
+Last, privacy.
+
+21
+00:01:42.108 --> 00:01:47.372
+A curious server reads one client's update
+and tries to recover the example.
+
+22
+00:01:47.372 --> 00:01:51.826
+With no protection it recovers it
+exactly, a score of one.
+
+23
+00:01:51.826 --> 00:02:01.948
+When the client adds noise before sending, the score falls to about seven
+hundredths at the lowest noise tested, and to near zero after that.
+
+24
+00:02:01.948 --> 00:02:07.616
+The page is clear that this is the easiest
+case, one example per update.
+
+25
+00:02:07.616 --> 00:02:16.928
+It also says that central differential privacy does not help here,
+because the server sees the raw update before any noise is added.
+
+26
+00:02:17.836 --> 00:02:19.929
+These are the known limits.
+
+27
+00:02:19.929 --> 00:02:27.048
+It is logistic regression on synthetic features, so
+deep models and real data can differ a lot.
+
+28
+00:02:27.048 --> 00:02:34.166
+The attackers are simple and do not know the defense,
+so the defense numbers are upper bounds.
+
+29
+00:02:34.166 --> 00:02:40.028
+The epsilon values are large, so small noise
+levels are not a real guarantee.
+
+30
+00:02:40.028 --> 00:02:44.216
+With five seeds, small differences
+between rows are not significant.
+
+31
+00:02:44.216 --> 00:02:45.890
+Built with Claude Code.

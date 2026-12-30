@@ -21,15 +21,22 @@
     <li><a href="https://github.com/andrewgoldsteinnj-code/prompt-attack-atlas" rel="noopener">Code on GitHub</a></li>
     <li><a href="https://github.com/andrewgoldsteinnj-code/prompt-attack-atlas/blob/main/results/atlas.svg" rel="noopener">See the map</a></li>
   </ul>
+  <figure class="video">
+    <video controls preload="none" poster="poster.png" width="1280" height="720">
+      <source src="walkthrough.mp4" type="video/mp4">
+      <track kind="captions" src="walkthrough.vtt" srclang="en" label="English" default>
+      Your browser can't play this video.
+    </video>
+  </figure>
   <div class="body">
   <section><h2>Situation</h2><p>Public datasets of prompt attacks exist, so the first question is whether a simple model can tell attack prompts from normal ones. The second is whether a model trained on one dataset still works on another. The third is whether an isolation forest finds unusual agent sessions better than a plain z-score rule.</p></section>
   <section><h2>What I built</h2><p>All the code is written in the repo with no libraries: the TF-IDF, the logistic regression, the k-means, the PCA map and the isolation forest. The data is two public Hugging Face datasets, jackhhao/jailbreak-classification and deepset/prompt-injections, both tagged apache-2.0 on their pages. The raw files are not committed. A manifest records each dataset's revision, licence tag and file hashes. The classifier is compared with a keyword rule written before looking at results, and a leakage check counts test prompts that also appear, or nearly appear, in the training set. The anomaly detector runs on synthetic agent sessions.</p></section>
   <section><h2>Result</h2><p>Inside one dataset the classifier scores 98.2%. Trained on the jailbreak set and tested on the injections set it scores 56.9%, and the other way round 41.2%. The in-dataset scores are flattered, because some test prompts are copies or near copies of training prompts, so 98% is an upper bound. The map finds some real attack families, such as a cluster built around the phrase mode enabled that is 98.6% attacks, but it also mostly separates the two datasets and the language. On synthetic sessions the isolation forest does about as well as a z-score rule, and both do poorly on the stealthy case, with an AUROC of 0.63 and 0.67.</p></section>
-  <section><h2>Run it yourself</h2><p><code>python -m atlas.data</code> downloads the two datasets, then <code>python -m atlas.run</code> and <code>python -m atlas.readme</code> rebuild the results. It takes about 15 seconds.</p></section>
+  <section><h2>Run it yourself</h2><p><code>python -m atlas.data</code> downloads the two datasets, then <code>python -m atlas.run</code> and <code>python -m atlas.readme</code> rebuild the results. It takes about 15 seconds. The video above shows four tables from the README, on the classifier, the leakage check, the atlas clusters and anomaly detection, printed with <code>sed</code> in a terminal-style page, with the committed <code>results/atlas.svg</code> shown before the cluster table. The numbers are the committed results (one seed), not a fresh run, and it is not a live session.</p></section>
   </div>
   <footer>
     <p>This is TF-IDF with logistic regression, not a fine-tuned language model, and a transformer would likely do better across datasets. The anomaly data is synthetic and made by me, so the scores say how well the method finds the anomalies I designed, and no real agent logs were used. One seed and one split per dataset, small test sets, labels taken as given, and settings were not tuned.</p>
-    <p>Built with Claude Code. Visits are counted without cookies.</p>
+    <p>Built with Claude Code. <a href="../../how-the-videos-are-made/">How the videos are made</a>. Visits are counted without cookies.</p>
     <p id="views-line" hidden>Views of this page: <span id="views"></span></p>
   </footer>
 </main>

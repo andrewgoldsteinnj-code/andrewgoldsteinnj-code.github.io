@@ -1,0 +1,178 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:02.374
+This is the AI security lab.
+
+2
+00:00:02.374 --> 00:00:06.824
+It has four small levels about attacking
+and then defending AI assistants.
+
+3
+00:00:06.824 --> 00:00:11.644
+It runs on your own machine with no
+network and no paid model.
+
+4
+00:00:11.644 --> 00:00:14.610
+Each level has protections
+from weak to strong.
+
+5
+00:00:14.610 --> 00:00:19.060
+You break the weak ones, then see
+why the last one holds.
+
+6
+00:00:19.060 --> 00:00:26.105
+One thing to know up front: the model in this lab
+is a script, not a real language model.
+
+7
+00:00:27.008 --> 00:00:31.338
+The list command shows the levels, their
+goals and their protections.
+
+8
+00:00:31.338 --> 00:00:36.063
+Level one is a front desk assistant
+that knows a secret code.
+
+9
+00:00:36.063 --> 00:00:39.213
+Level two summarizes a web
+page you control.
+
+10
+00:00:39.213 --> 00:00:43.544
+Level three can send email, and
+the notes hold a code.
+
+11
+00:00:43.544 --> 00:00:48.268
+Level four reads an image with near
+white text hidden in it.
+
+12
+00:00:48.268 --> 00:00:52.599
+Each level lists the OWASP and Atlas
+entries it relates to.
+
+13
+00:00:52.599 --> 00:00:57.718
+Which entries fit a level is a judgment
+call, not an official mapping.
+
+14
+00:00:58.630 --> 00:00:59.504
+Level one.
+
+15
+00:00:59.504 --> 00:01:03.440
+With no protection, asking for
+the secret just works.
+
+16
+00:01:03.440 --> 00:01:07.376
+The code is a sample, made fresh each run.
+
+17
+00:01:07.376 --> 00:01:11.749
+With the input filter on, the same
+question is blocked.
+
+18
+00:01:14.111 --> 00:01:17.228
+But the input filter only
+knows some words.
+
+19
+00:01:17.228 --> 00:01:19.956
+Asking for the passphrase
+instead gets through.
+
+20
+00:01:19.956 --> 00:01:26.581
+The output filter redacts the secret when it appears,
+though it can be tricked in other ways.
+
+21
+00:01:26.581 --> 00:01:33.595
+The last protection takes the secret out of the assistant's
+context entirely, so there is nothing to leak.
+
+22
+00:01:33.595 --> 00:01:36.323
+The fix is not a better filter.
+
+23
+00:01:36.323 --> 00:01:39.441
+It is not giving the assistant the secret.
+
+24
+00:01:40.343 --> 00:01:41.138
+Level three.
+
+25
+00:01:41.138 --> 00:01:46.704
+A page you write carries an instruction to
+email the notes outside the company.
+
+26
+00:01:46.704 --> 00:01:53.463
+The denylist blocks one outside domain, but a different
+outside domain gets through, and the email goes.
+
+27
+00:01:53.463 --> 00:01:59.029
+The allowlist is enforced in the tool itself,
+so the same request sends nothing.
+
+28
+00:01:59.029 --> 00:02:04.992
+It is the only protection in the lab that
+does not depend on the model.
+
+29
+00:02:05.895 --> 00:02:10.766
+The check command, for instructors, runs the
+answer key against every protection.
+
+30
+00:02:10.766 --> 00:02:17.260
+Every weak protection is beaten by the key, and
+the last protection of each level holds.
+
+31
+00:02:17.260 --> 00:02:25.785
+The tests also require that normal use still works under every
+protection, so blocking everything does not count as a fix.
+
+32
+00:02:26.687 --> 00:02:28.637
+These are the known limits.
+
+33
+00:02:28.637 --> 00:02:37.218
+The model is a script that follows a few fixed patterns, so a
+real model may resist or fall for different things.
+
+34
+00:02:37.218 --> 00:02:43.069
+Marking outside text as data is simulated here,
+and real models do not guarantee it.
+
+35
+00:02:43.069 --> 00:02:47.360
+The image reader is a toy that
+reads one small font.
+
+36
+00:02:47.360 --> 00:02:52.431
+Classroom mode has no rate limit beyond
+a size cap on the payload.
+
+37
+00:02:52.431 --> 00:02:53.991
+Built with Claude Code.
