@@ -21,10 +21,7 @@ SKIP_DIRS = {".git", "node_modules", "tools", "scripts"}
 # captioned video (its card then gets a play button). A page with no video that is not listed
 # here fails the tests below, so a page never goes without a video by accident.
 NO_VIDEO_YET = {
-    "ai-red-team-report",
     "ai-soc-detection-lab",
-    "llm-validation-report-sample",
-    "secure-repo-template",
 }
 
 

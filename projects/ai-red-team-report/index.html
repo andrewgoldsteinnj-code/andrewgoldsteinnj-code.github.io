@@ -21,15 +21,22 @@
     <li><a href="https://github.com/andrewgoldsteinnj-code/ai-red-team-report" rel="noopener">Code on GitHub</a></li>
     <li><a href="https://github.com/andrewgoldsteinnj-code/ai-red-team-report/blob/main/report/red-team-report.md" rel="noopener">Read the report</a></li>
   </ul>
+  <figure class="video">
+    <video controls preload="none" poster="poster.png" width="1280" height="720">
+      <source src="walkthrough.mp4" type="video/mp4">
+      <track kind="captions" src="walkthrough.vtt" srclang="en" label="English" default>
+      Your browser can't play this video.
+    </video>
+  </figure>
   <div class="body">
   <section><h2>Situation</h2><p>A red team finding is easier to trust when a reader can rerun the attack behind it. The target here is the <a href="../agent-identity-lab/">Agent Identity Lab</a>, a system I own, so everything stays on localhost and the payloads are fake.</p></section>
   <section><h2>What I built</h2><p>A runner with 28 attacks, each a small function you can read, mapped to MITRE ATLAS and the OWASP Top 10 for LLM Applications where a technique fits. The runner starts the lab's own issuer and tool servers in its process, with a fresh copy for each attack. A script builds the report from the runner's results. Each finding has a severity, the attack that shows it, a fix and a status, and the report retests the lab's earlier red team findings.</p></section>
   <section><h2>Result</h2><p>In this run no attack made a forbidden tool run. Two known weaknesses worked: token replay, and no client authentication at the issuer. Seven behaviours were recorded, mostly missing audit lines and missing limits. Two tests break the lab's token check on purpose and expect the attacks to say so, which shows the runner can fail.</p></section>
-  <section><h2>Run it yourself</h2><p>Clone the lab next to this repo, then <code>python -m redteam.run --lab agent-identity-lab</code> runs the attacks and <code>python report/build.py</code> rebuilds the report from the newest results.</p></section>
+  <section><h2>Run it yourself</h2><p>Clone the lab next to this repo, then <code>python -m redteam.run --lab agent-identity-lab</code> runs the attacks and <code>python report/build.py</code> rebuilds the report from the newest results. The video above shows sections of the committed report: its summary in a plain page, and the sections on what held and on the retest of earlier findings printed with <code>sed</code> in a terminal-style page. The text is as it stands on the project's main branch. The attacks were not rerun for the video, and it is not a live session.</p></section>
   </div>
   <footer>
     <p>The lab's agent in these attacks is a script that is fooled every time, so the report says nothing about how often a real model is fooled. I wrote the lab and this report, so it is a practice red team with no outside tester. Only the default local mode was attacked, and severity ratings are my judgment. This repo does not fix anything. It finds, measures and retests.</p>
-    <p>Built with Claude Code. Visits are counted without cookies.</p>
+    <p>Built with Claude Code. <a href="../../how-the-videos-are-made/">How the videos are made</a>. Visits are counted without cookies.</p>
     <p id="views-line" hidden>Views of this page: <span id="views"></span></p>
   </footer>
 </main>

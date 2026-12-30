@@ -20,15 +20,22 @@
   <ul class="links">
     <li><a href="https://github.com/andrewgoldsteinnj-code/secure-repo-template" rel="noopener">Code on GitHub</a></li>
   </ul>
+  <figure class="video">
+    <video controls preload="none" poster="poster.png" width="1280" height="720">
+      <source src="walkthrough.mp4" type="video/mp4">
+      <track kind="captions" src="walkthrough.vtt" srclang="en" label="English" default>
+      Your browser can't play this video.
+    </video>
+  </figure>
   <div class="body">
   <section><h2>Situation</h2><p>When an AI coding agent works in a repo, the checks should run while it works, and loosening them should need a person. The prompts and model versions an app depends on can also change without anyone noticing.</p></section>
   <section><h2>What I built</h2><p>A template repo. After every edit to a Python file, a hook runs ruff, including security rules and a complexity limit, and sends the findings back to the agent so it fixes them in the same turn. Another hook stops the agent from finishing while the tests fail. Each prompt file has a sha256 and each model is an exact id, never latest, and a check fails if either drifts. CI uses a read-only token, pins every action to a commit SHA and has no pull_request_target, and tests fail if a workflow loosens any of that. CODEOWNERS and a ruleset file put a person in front of changes to the guardrail files. The agent's own permissions deny reading .env and key files, pushing to main and force pushes. A local script runs the tests, a secret scan, a dependency scan and Semgrep.</p></section>
   <section><h2>Result</h2><p>The guardrails are tested. The hygiene tests fail if a workflow loosens the token, uses an unpinned action or pull_request_target, or puts untrusted text in a run line, and the pin check fails if a prompt or a model id drifts. The model id and prompt in the template are samples, labelled as samples.</p></section>
-  <section><h2>Run it yourself</h2><p>Copy the repo, replace the owner in <code>.github/CODEOWNERS</code>, then run <code>pip install -r requirements-dev-lock.txt</code> and <code>scripts/check.sh</code>.</p></section>
+  <section><h2>Run it yourself</h2><p>Copy the repo, replace the owner in <code>.github/CODEOWNERS</code>, then run <code>pip install -r requirements-dev-lock.txt</code> and <code>scripts/check.sh</code>. The video above is a terminal replay of text saved from real runs: the pin check passing, the same check failing after one line was added to the sample prompt in a scratch copy, the agent permissions file and the 35 tests. It is not a live session.</p></section>
   </div>
   <footer>
     <p>The ruleset file is a payload for GitHub, not a setting in itself, and its required check names have not been confirmed against a real GitHub run. Pins prove a prompt did not change, not that it is good. The hygiene tests read workflows as plain text, so they are a net and not a proof, and the lint hook covers only edits made through Claude Code's editing tools.</p>
-    <p>Built with Claude Code. Visits are counted without cookies.</p>
+    <p>Built with Claude Code. <a href="../../how-the-videos-are-made/">How the videos are made</a>. Visits are counted without cookies.</p>
     <p id="views-line" hidden>Views of this page: <span id="views"></span></p>
   </footer>
 </main>
