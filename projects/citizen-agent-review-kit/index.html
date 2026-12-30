@@ -21,15 +21,22 @@
     <li><a href="https://github.com/andrewgoldsteinnj-code/citizen-agent-review-kit" rel="noopener">Code on GitHub</a></li>
     <li><a href="https://github.com/andrewgoldsteinnj-code/citizen-agent-review-kit/tree/main/examples" rel="noopener">Example reviews</a></li>
   </ul>
+  <figure class="video">
+    <video controls preload="none" poster="poster.png" width="1280" height="720">
+      <source src="walkthrough.mp4" type="video/mp4">
+      <track kind="captions" src="walkthrough.vtt" srclang="en" label="English" default>
+      Your browser can't play this video.
+    </video>
+  </figure>
   <div class="body">
   <section><h2>Situation</h2><p>People build AI agents on low-code platforms without help from engineers, and someone still has to decide how much review each one needs. The review has to be short and repeatable, and it has to work from what the builder can fill in on one page.</p></section>
   <section><h2>What I built</h2><p>The builder fills in a one-page intake as a JSON file. The kit counts three properties: the agent can reach private data, it reads text from outside, and it can act outward by sending, spending, deleting or running code. None of the three is tier 0, one is tier 1 and two is tier 2. All three with no person approving each outward action is tier 3, and the verdict is redesign. Each tier requires a set of controls, and higher tiers require everything the lower ones do. The kit prints a review page with the missing controls and a sign-off block. It does not let a builder claim approval that the intake says is absent.</p></section>
   <section><h2>Result</h2><p>The repo has reviews for five fictional agents and one fix. The sample inbox helper reads customer email and sends replies from the builder's own login, so it is tier 3 and the verdict is redesign. In the second version a person reviews and sends each reply, and the agent has its own identity and logging. That makes it tier 2 with a verdict of not yet, and the review lists the gaps that remain: handling of outside text, data limits and yearly recertification.</p></section>
-  <section><h2>Run it yourself</h2><p><code>python -m kit samples/inbox-helper.json</code> prints the review for the sample inbox helper. The exit code is 0 if approved, 1 if not, and 2 if the intake is wrong.</p></section>
+  <section><h2>Run it yourself</h2><p><code>python -m kit samples/inbox-helper.json</code> prints the review for the sample inbox helper. The exit code is 0 if approved, 1 if not, and 2 if the intake is wrong. The video above replays the output of this command for three sample intakes (the inbox helper, its second version and a public help page bot), captured from real runs, in a terminal-style page. It is not a live session.</p></section>
   </div>
   <footer>
     <p>The kit reads what the builder says, and nobody checks the intake against the real agent. Controls are attested, not tested. The tiers are my judgment, not from a standard, and no framework is cited. Builders, teams and agents in the samples are fictional.</p>
-    <p>Built with Claude Code. Visits are counted without cookies.</p>
+    <p>Built with Claude Code. <a href="../../how-the-videos-are-made/">How the videos are made</a>. Visits are counted without cookies.</p>
     <p id="views-line" hidden>Views of this page: <span id="views"></span></p>
   </footer>
 </main>

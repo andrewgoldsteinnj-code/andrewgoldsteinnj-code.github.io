@@ -1,0 +1,101 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:02.645
+This is the agent reliability kit.
+
+2
+00:00:02.645 --> 00:00:11.381
+It has service level objectives, failure injection, runbooks and a
+sample postmortem for an AI agent, all on a simulated agent.
+
+3
+00:00:11.381 --> 00:00:17.205
+The simulator uses a virtual clock, so
+there is no network and no model.
+
+4
+00:00:17.205 --> 00:00:23.445
+The same faults are played against two agents:
+a naive one, and a hardened one.
+
+5
+00:00:24.348 --> 00:00:28.844
+This replays a real run, with five
+hundred tasks per scenario.
+
+6
+00:00:28.844 --> 00:00:40.290
+The eight scenarios are a clean baseline, a slow model, model errors, malformed
+output, a tool outage, a model outage, a tool loop and an unsafe tool request.
+
+7
+00:00:40.290 --> 00:00:46.013
+For each, the naive and hardened agents are measured
+against five service level objectives.
+
+8
+00:00:46.013 --> 00:00:49.693
+In the baseline, both agents
+meet all of them.
+
+9
+00:00:50.599 --> 00:00:54.891
+Every fault breaks the naive agent on
+at least one objective.
+
+10
+00:00:54.891 --> 00:01:02.696
+In the tool loop, its slowest tasks take fifty two seconds
+and it spends more than twice the token budget.
+
+11
+00:01:02.696 --> 00:01:06.989
+In the unsafe action scenario, twenty
+nine unsafe actions go through.
+
+12
+00:01:07.891 --> 00:01:18.588
+The hardened agent has timeouts, retries with backoff, output validation, a circuit
+breaker, a cap on tool calls, and an allowlist enforced outside the model.
+
+13
+00:01:18.588 --> 00:01:23.723
+It completes every task safely, with no
+unsafe actions, in every scenario.
+
+14
+00:01:23.723 --> 00:01:28.431
+When all that fails, it hands
+the task to a person.
+
+15
+00:01:29.341 --> 00:01:31.342
+It does not fix everything.
+
+16
+00:01:31.342 --> 00:01:44.954
+In the tool outage, the retry budget is smaller than the outage, so tasks are handed off, and the success
+objective is still missed: eighty seven point eight percent against a ninety percent target.
+
+17
+00:01:44.954 --> 00:01:46.956
+The sample postmortem says so.
+
+18
+00:01:47.862 --> 00:01:49.535
+This is a simulation.
+
+19
+00:01:49.535 --> 00:01:52.882
+The fault rates and latencies are made up.
+
+20
+00:01:52.882 --> 00:02:01.249
+The hardened agent looks perfect partly because the simulator gives
+it a clean handoff path, and real failures are messier.
+
+21
+00:02:01.249 --> 00:02:07.107
+It is one seed and five hundred tasks, and
+no real agent was instrumented.

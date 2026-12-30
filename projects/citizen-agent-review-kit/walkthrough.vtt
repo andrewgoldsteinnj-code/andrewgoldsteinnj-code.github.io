@@ -1,0 +1,112 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:02.881
+This is the citizen agent review kit.
+
+2
+00:00:02.881 --> 00:00:11.857
+It is a short way to review an AI agent that someone built without
+engineering help, for example on a low code platform.
+
+3
+00:00:11.857 --> 00:00:14.978
+The builder fills in a one page intake.
+
+4
+00:00:14.978 --> 00:00:22.783
+The kit sorts the agent into a risk tier, lists the
+controls that tier needs, and shows which are missing.
+
+5
+00:00:22.783 --> 00:00:25.125
+The agents here are fictional samples.
+
+6
+00:00:26.027 --> 00:00:28.945
+The first sample is an inbox helper.
+
+7
+00:00:28.945 --> 00:00:34.781
+It reads customer email, drafts replies, and
+sends them from the builder's own login.
+
+8
+00:00:34.781 --> 00:00:42.284
+It has all three risky properties: private data, outside
+input, and an outward action, with no person approving.
+
+9
+00:00:42.284 --> 00:00:46.453
+So it is tier three, and the
+verdict is redesign.
+
+10
+00:00:46.453 --> 00:00:51.038
+Remove one of the three, or add
+approval, before building further.
+
+11
+00:00:51.038 --> 00:00:53.957
+Most of the controls show as gaps.
+
+12
+00:00:54.862 --> 00:00:59.116
+In version two, a person reviews
+and sends each reply.
+
+13
+00:00:59.116 --> 00:01:02.520
+It has its own service
+identity and logging.
+
+14
+00:01:02.520 --> 00:01:05.073
+That drops it to tier two.
+
+15
+00:01:05.073 --> 00:01:12.307
+The verdict is not yet, because some gaps remain: outside text
+handling, data limits and yearly recertification.
+
+16
+00:01:12.307 --> 00:01:16.561
+The exit code is one, because
+it is not approved.
+
+17
+00:01:17.462 --> 00:01:23.878
+A public help page bot that answers from published
+articles has only one risky property, outside input.
+
+18
+00:01:23.878 --> 00:01:29.162
+That is tier one, and the verdict is
+approve, with the exit code zero.
+
+19
+00:01:29.162 --> 00:01:35.202
+Every review ends with a sign off block for the
+builder, the reviewer and the owner.
+
+20
+00:01:36.104 --> 00:01:39.160
+The kit reads what the builder says.
+
+21
+00:01:39.160 --> 00:01:46.147
+Nobody checks the intake against the real agent, so
+review should include looking at the agent.
+
+22
+00:01:46.147 --> 00:01:48.767
+Controls are attested, and not tested.
+
+23
+00:01:48.767 --> 00:01:53.570
+The tiers are the author's judgment,
+and no framework is cited.
+
+24
+00:01:53.570 --> 00:01:55.754
+Three properties is a simplification.
