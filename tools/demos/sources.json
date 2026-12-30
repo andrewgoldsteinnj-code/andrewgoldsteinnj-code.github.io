@@ -128,6 +128,44 @@
           "site": "8e11b6a6185a9c9285805f89428c5361fb38fbb9597b18c7a08b338de65350b8"
         }
       }
+    },
+    "confused-deputy-lab": {
+      "repo": "aws-confused-deputy-lab",
+      "path": "web",
+      "commit": "164c52c5b2826e98facefd212af5e254fdaeaf35",
+      "skip": [
+        "README.md",
+        "controls.json",
+        "explain-check.js",
+        "parity-check.js"
+      ],
+      "reviewed": false,
+      "files": {
+        "app.js": {
+          "source": "87f8b134af3ed921b0e2194674b8679a6dd1927b93d628c0604d12762b0111c1",
+          "site": "87f8b134af3ed921b0e2194674b8679a6dd1927b93d628c0604d12762b0111c1"
+        },
+        "data.js": {
+          "source": "3ca6ececcd4433e77b4370ae1a7f87397e44c22787eeb9d8eaa75801fe84cd63",
+          "site": "3ca6ececcd4433e77b4370ae1a7f87397e44c22787eeb9d8eaa75801fe84cd63"
+        },
+        "explain.js": {
+          "source": "bf63bbe44115a262b9691801f7b79373f197049f4b5cb2b837ebac2cf7dca1f3",
+          "site": "bf63bbe44115a262b9691801f7b79373f197049f4b5cb2b837ebac2cf7dca1f3"
+        },
+        "index.html": {
+          "source": "75dfa2f9b17a294baf5c7ee5a83da2b42552e520adf002c820719146bd12d5bf",
+          "site": "2ec945766c63526de91e1632109b5452dda6a8968d857c27c46fe9e613e90ebf"
+        },
+        "lab.js": {
+          "source": "74aab738241b4eaa8863c7f627f5d5174f26e0558804f3063d6926ce005a78e3",
+          "site": "74aab738241b4eaa8863c7f627f5d5174f26e0558804f3063d6926ce005a78e3"
+        },
+        "style.css": {
+          "source": "c7b29d947933ba123f5b58341755135f1df0e7ad819426b759bb44f8bf1ea988",
+          "site": "c7b29d947933ba123f5b58341755135f1df0e7ad819426b759bb44f8bf1ea988"
+        }
+      }
     }
   }
 }

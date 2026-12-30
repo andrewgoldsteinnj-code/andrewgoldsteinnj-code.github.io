@@ -18,6 +18,7 @@
   <h1>AWS Confused Deputy Lab</h1>
   <p class="tldr"><strong>TL;DR</strong> Shows how an AI agent with an AWS role gets tricked into using another customer's access, and the two conditions that stop it.</p>
   <ul class="links">
+    <li><a href="../../demos/confused-deputy-lab/">Try it in your browser</a></li>
     <li><a href="https://github.com/andrewgoldsteinnj-code/aws-confused-deputy-lab" rel="noopener">Code on GitHub</a></li>
   </ul>
   <figure class="video">
@@ -31,10 +32,11 @@
   <section><h2>Situation</h2><p>A software vendor reads each customer's data through a role the customer creates. If that role trusts the vendor's whole account, one customer can point the vendor's agent at another customer's role.</p></section>
   <section><h2>What I built</h2><p>The lab walks through the attack and the fix. In the vulnerable setup, Alder's trust policy accepts the vendor's account with no condition. Another customer, Birch Freight, registers Alder's role as its own, and the vendor's agent reads Alder's ledger. The fix adds two conditions: the caller must present that customer's own external ID, and the session must be tagged with that customer's name. Either one alone stops this attack.</p></section>
   <section><h2>Result</h2><p>The lab runs five attacks, including a prompt injection and a cross-service call. All five leak data in the vulnerable setup and all five are blocked in the fixed one. The three normal flows work in both, so the fix doesn't break real use. Removing one control at a time shows which control stops which attack. The refused call in the log is the signal a detection rule would watch for.</p></section>
+  <section><h2>Try it</h2><p>The control remover page runs in your browser. It starts on the fixed setup, where all five attacks are blocked. Take out one of six controls, or pick a preset, and it runs the attacks again. It shows which ones now get through, what the cloud log recorded and how the policy files changed, and if you took out several controls it says which one to put back. Taken out alone, the tenant tag lets one attack through and the report scope lets another through. Each of the other four lets nothing through, because the control beside it still stops the attack. The page runs a JavaScript copy of the lab, and a test in the repo runs the Python and the copy on the same inputs, more than 20,000 checks and every combination of the six controls, and fails on any difference. Building it turned up three places where the lab's policy checker appears to differ from the AWS documentation. They are written down in the repo, not fixed yet and not checked on a real account.</p></section>
   </div>
   <footer>
     <p>This is a model of AWS, not AWS, and it hasn't been checked against a real account. The agent is a script.</p>
-    <p>Built with Claude Code and reviewed by Andrew Goldstein. <a href="../../how-the-videos-are-made/">How the videos are made</a>. Visits are counted without cookies.</p>
+    <p>Built with Claude Code. <a href="../../how-the-videos-are-made/">How the videos are made</a>. Visits are counted without cookies.</p>
     <p id="views-line" hidden>Views of this page: <span id="views"></span></p>
   </footer>
 </main>

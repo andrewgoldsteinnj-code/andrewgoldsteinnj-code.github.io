@@ -1,6 +1,6 @@
-# Hosted demos: the tool behind `demos/tabletop/`, `demos/spending-limits/`, `demos/tool-pin-check/` and `demos/tripwire-tester/`
+# Hosted demos: the tool behind `demos/tabletop/`, `demos/spending-limits/`, `demos/tool-pin-check/`, `demos/tripwire-tester/` and `demos/confused-deputy-lab/`
 
-Four demos on this site are built and tested in other repos. The copies under `demos/` come from those repos at a recorded commit. Nobody edits them by hand, and a test fails if a copy drifts from its record.
+Five demos on this site are built and tested in other repos. The copies under `demos/` come from those repos at a recorded commit. Nobody edits them by hand, and a test fails if a copy drifts from its record.
 
 | Demo | Copied from |
 |---|---|
@@ -8,6 +8,7 @@ Four demos on this site are built and tested in other repos. The copies under `d
 | `demos/spending-limits/` | the `playground/` folder of agent-policy-proxy: the proxy's purchase limits, compiled from Go to WebAssembly |
 | `demos/tool-pin-check/` | the `web/` folder of agent-mcp-hardened: the tool pin check on three sample tools, as a JavaScript copy tested against the Python |
 | `demos/tripwire-tester/` | the `web/` folder of agent-honeypot: call a decoy tool, hide the token it returns in a log in eight ways and run the tripwire checker, as a JavaScript copy tested against the Python |
+| `demos/confused-deputy-lab/` | the `web/` folder of aws-confused-deputy-lab: take out one of six controls from the fixed setup and see which of five attacks gets through, as a JavaScript copy of the lab tested against the Python |
 
 ## Files
 
@@ -33,16 +34,17 @@ python3 -m unittest discover -s tools/demos -v
 
 Every file is byte for byte the source file except these:
 
-- The tabletop and spending limits `index.html` files get a back link to the project page and a page description for link previews. The pin check and tripwire tester pages already have a description, so their `index.html` files get only the back link.
+- The tabletop and spending limits `index.html` files get a back link to the project page and a page description for link previews. The pin check, tripwire tester and confused-deputy lab pages already have a description, so their `index.html` files get only the back link.
 - `demos/spending-limits/index.html` also loads `site.css`, which the site adds. On a phone it shows each attempt as a small block instead of a table row. The proxy's own phone fix (agent-policy-proxy PR 10) keeps the page from scrolling sideways by letting the table scroll inside its box, but at 390px the Result column starts off screen (it begins at 376px and the box ends at 370px), and nothing on the page says to swipe. In blocks, the outcome and the amount are in view at once. `site.css` loads after `playground.css` and undoes its `white-space:nowrap` on cells. `playground.css` itself is untouched.
 - `options.json` is left out of the tabletop copy. It is input for the source repo's data script and the page never loads it.
 - `README.md` and `parity-check.js` are left out of the pin check copy and the tripwire tester copy. The second one is run by a test in the source repo with node, and the page never loads either.
+- `README.md`, `controls.json`, `explain-check.js` and `parity-check.js` are left out of the confused-deputy lab copy. The two checks are run by tests in the source repo with node, `controls.json` is the hand-written source of `data.js`, and the page loads none of the four.
 
 The edits are listed in `PATCHES` and `ADDED` in `sync.py`. A sync stops if an edit does not match the source exactly once.
 
 ## The review line
 
-The four source pages carry no "reviewed by Andrew Goldstein" line until he has read them (ai-incident-tabletop PR 6, agent-policy-proxy PR 10, and the pin check and tripwire tester pages from the start), and the copies carry the sources' own words. This tool adds no claim and removes none. After he says he has read a page, the source repo's owner puts the line back there. Then run `sync --ref origin/main`, set `reviewed` to `true` for that demo in `sources.json`, and commit both. A test fails if a copy claims a review while its flag is `false`, so a restored line cannot reach the site by accident.
+The five source pages carry no "reviewed by Andrew Goldstein" line until he has read them (ai-incident-tabletop PR 6, agent-policy-proxy PR 10, and the pin check, tripwire tester and confused-deputy lab pages from the start), and the copies carry the sources' own words. This tool adds no claim and removes none. After he says he has read a page, the source repo's owner puts the line back there. Then run `sync --ref origin/main`, set `reviewed` to `true` for that demo in `sources.json`, and commit both. A test fails if a copy claims a review while its flag is `false`, so a restored line cannot reach the site by accident.
 
 ## The WebAssembly file
 
@@ -56,6 +58,7 @@ The four source pages carry no "reviewed by Andrew Goldstein" line until he has 
 
 - First load of the spending limits page downloads about 5 MB. The page says "Loading the checks" until it is ready.
 - On a narrow screen the results table is shown as blocks. Some screen readers then read it as plain text instead of a table.
-- All four demos were tested in desktop Chromium, including at phone widths. None was tested on a real phone, with a screen reader, in Safari or in Firefox.
+- All five demos were tested in desktop Chromium, including at phone widths. None was tested on a real phone, with a screen reader, in Safari or in Firefox.
 - The pin check page needs the browser's built-in SHA-256, which only exists on https or localhost. On this site it runs over https. If it is missing, the page says so and stops.
 - The tripwire tester has its own SHA-256 and its own copy of Python 3.12's character tables, so it does not depend on the browser's. It does need `crypto.getRandomValues`, which every current browser has on any address. Its copy of the checker is tested against the Python in agent-honeypot, and that test needs Python 3.12.
+- The confused-deputy lab page needs nothing from the browser beyond JavaScript. It has its own copy of Python's text handling for plain ASCII and stops with an error on a policy value it cannot read exactly, so it never guesses. Its copy of the lab is tested against the Python in aws-confused-deputy-lab on 24,541 generated inputs and on all 64 combinations of the six controls, and that test needs node.

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Copy the hosted demos from their source repos and check they have not drifted.
 
-Four demos on this site are built and tested in other repos. The copies here are
+Five demos on this site are built and tested in other repos. The copies here are
 never edited by hand. tools/demos/sources.json records where each copy came
 from (repo, commit) and a SHA-256 for every file, before and after the small
 edits listed in PATCHES below.
@@ -120,6 +120,16 @@ PATCHES = {
                 "<main>\n  <h1>Agent Honeypot: try the tripwire</h1>",
                 "<main>\n  " + BACK.format(href="../../projects/agent-honeypot/")
                 + "\n  <h1>Agent Honeypot: try the tripwire</h1>",
+            ),
+        ],
+    },
+    "confused-deputy-lab": {
+        "file": "index.html",
+        "always": [
+            (
+                "<main>\n  <h1>AWS confused-deputy lab: take out one control</h1>",
+                "<main>\n  " + BACK.format(href="../../projects/aws-confused-deputy-lab/")
+                + "\n  <h1>AWS confused-deputy lab: take out one control</h1>",
             ),
         ],
     },
