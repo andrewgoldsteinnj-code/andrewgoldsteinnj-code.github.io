@@ -1,19 +1,32 @@
 {
   "schema": 1,
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "reviewed": false,
   "repos": {
     "agent-blast-radius": {"name": "Agent Blast Radius Analyzer", "public": true, "commit": "2d930017858d25bf5cfefb0314cb702fd3cd7a9d"},
     "agent-honeypot": {"name": "Agent Honeypot", "public": true, "commit": "fa9218d052efca78eef7d1c269e2d22165d78937"},
+    "agent-identity-inventory": {"name": "Agent Identity Inventory", "public": true, "commit": "f3b225f0a5c508494d04844c1470a50364aef24a"},
     "agent-identity-lab": {"name": "Agent Identity Lab", "public": true, "commit": "64c6efe6a01ec64a550a3f604c07f470f4b62d3f"},
     "agent-mcp-hardened": {"name": "Hardened MCP Server and Skills", "public": true, "commit": "f710d7a74a881e81c5dc9fa365431d1cb7589d52"},
     "agent-policy-proxy": {"name": "Agent Policy Proxy", "public": true, "commit": "3cd9190104503c127bc59b0a6ce6ecde3e9e8cec"},
+    "agent-reliability-kit": {"name": "Agent Reliability Kit", "public": true, "commit": "9c0da47c389221434041bb268ef5ca4a7c907635"},
     "ai-eval-harness": {"name": "AI Eval Harness", "public": true, "commit": "68eae8d5c0e2d416d7cecfb150e5d54f8fbd74ee"},
     "ai-governance-workbench": {"name": "AI Governance Workbench", "public": true, "commit": "a639ee9e74fb6def9aff1db9137158aaac2f707f"},
     "ai-incident-tabletop": {"name": "AI Incident Tabletop Pack", "public": true, "commit": "4552798e4d48414de92a0852a5307e28e40eb898"},
+    "ai-red-team-report": {"name": "AI Red Team Report", "public": true, "commit": "1588aeae7cd45adfad7aaa22b2bca85038dbbeab"},
+    "ai-security-lab": {"name": "AI Security Lab", "public": true, "commit": "a15bb2253b7556b257c92ac71750dcb80ef4b4cd"},
+    "ai-soc-detection-lab": {"name": "AI SOC Detection Lab", "public": true, "commit": "1a401567f22a13572d914e9396ef2f538689b45c"},
+    "ai-supply-chain-scanner": {"name": "AI Supply-Chain Scanner", "public": true, "commit": "482104c531dfedc5a6cb902e7dca08a0ea58486d"},
     "ai-vendor-risk": {"name": "AI Vendor Risk Questionnaire", "public": true, "commit": "0e3fd4c3eccc88c016080a0bdaa8f2775f4a2cdd"},
     "appsec-pipeline": {"name": "AppSec Pipeline", "public": true, "commit": "aabe8bfab9ae73fe26bd19c87379a4f0d866c4f5"},
     "aws-confused-deputy-lab": {"name": "AWS Confused Deputy Lab", "public": true, "commit": "1fbca40a7853c1871ae2893889f94274db07bf2a"},
+    "citizen-agent-review-kit": {"name": "Citizen Agent Review Kit", "public": true, "commit": "554845a7de2f76932d10e412afaa34eebaff56cf"},
+    "federated-learning-lab": {"name": "Federated Learning Lab", "public": true, "commit": "b6c226c623afc4f4bf9e7909027988a0a1a6a110"},
+    "hidden-content-scanner": {"name": "Hidden Content Scanner", "public": true, "commit": "93d46e98f2732bc3850499935a4b24595c93366f"},
+    "llm-validation-report-sample": {"name": "LLM Validation Report (sample)", "public": true, "commit": "528fbc12ed94686319420950082597ae6be67ce7"},
+    "prompt-attack-atlas": {"name": "Prompt Attack Atlas", "public": true, "commit": "8ce37e9ae8b279eb954202f7b71e831883b23257"},
+    "secure-rag-reference-app": {"name": "Secure RAG Reference App", "public": true, "commit": "e040f34b91f52a2b5b5bc37145debbfe26829e36"},
+    "secure-repo-template": {"name": "Secure Repo Template", "public": true, "commit": "79f8aeaaf0cfd701bd8d1e9902e6f5f28ce27f0a"},
     "shadow-ai-discovery": {"name": "Shadow AI Discovery Kit", "public": true, "commit": "4df051d00685b565376255e970936a9200cbc162"}
   },
   "rows": [
@@ -72,6 +85,36 @@
           "kind": "exercise",
           "what": "Scenario 1 walks a team through a poisoned supplier document that makes an agent email customer data outside the company.",
           "evidence": ["scenarios/01-poisoned-document/"]
+        },
+        {
+          "repo": "ai-security-lab",
+          "kind": "attack_defense",
+          "what": "Instructions in a web page and in near-white text inside an image are obeyed by a scripted assistant. Phrase and faint-text filters are beaten. Marking outside text as data holds in the script, which the README calls a mitigation, not a wall.",
+          "evidence": ["lab/levels.py", "lab/model.py", "lab/png.py", "tests/test_lab.py"]
+        },
+        {
+          "repo": "hidden-content-scanner",
+          "kind": "detection",
+          "what": "Finds text a person cannot see but an AI tool reads: invisible characters, Unicode tag characters that spell a message, hidden HTML and SVG text, invisible PDF text. It flags instruction-like phrases inside them. 9 rules, each with a trigger test and a safe case.",
+          "evidence": ["src/phrases.rs", "src/markup.rs", "src/pdf.rs", "tests/rules.rs"]
+        },
+        {
+          "repo": "prompt-attack-atlas",
+          "kind": "measure",
+          "what": "A small classifier of attack prompts scores 98.2% on its own jailbreak test set and 56.9% when trained on jailbreaks and tested on injections. A leakage check shows near copies of training prompts in the test sets. Weak results are reported as they came out.",
+          "evidence": ["atlas/logreg.py", "atlas/run.py", "results/results.json", "results/data_manifest.json"]
+        },
+        {
+          "repo": "ai-red-team-report",
+          "kind": "assessment",
+          "what": "A practice red team of the Agent Identity Lab: 28 attacks mapped to MITRE ATLAS and OWASP, with severity, fix and retest. No attack made a forbidden tool run. Same author as the lab, so it is not independent.",
+          "evidence": ["report/red-team-report.md", "redteam/attacks.py", "results/2026-12-15-lab-f4f5cf2.json"]
+        },
+        {
+          "repo": "ai-soc-detection-lab",
+          "kind": "detection",
+          "what": "Nine Sigma rules for agent abuse, including hidden characters in tool names, ran as queries in a real Elasticsearch 8.19.0 over 27 logs. All 243 rule and log pairs matched the Identity Lab's own matcher: 52 fire and 191 stay quiet. Elastic only.",
+          "evidence": ["rules/lab_tool_name_hidden_characters.yml", "queries/elastic-lucene.txt", "results/2026-12-15-es-8.19.0.json", "mapping/framework-map.md"]
         }
       ],
       "gap": "The attack cases use a scripted agent built to be fooled. Only the AI Eval Harness measures real models, and only small local ones."
@@ -111,6 +154,12 @@
           "kind": "exercise",
           "what": "Scenario 2 is an HR assistant whose new memory feature leaks employees' leave, pay and performance details.",
           "evidence": ["scenarios/02-memory-leak/"]
+        },
+        {
+          "repo": "secure-rag-reference-app",
+          "kind": "attack_defense",
+          "what": "A contractor asks the help desk assistant about the finance page. With per-user authorization off the page can reach the answer. With it on, pages the user cannot read are dropped before ranking, so they never reach the prompt or the citations. A test checks both.",
+          "evidence": ["securerag/retrieve.py", "tests/test_authorization.py", "tests/test_attacks.py"]
         }
       ],
       "gap": "No public project tests whether a model repeats private data it saw earlier in a conversation."
@@ -137,6 +186,12 @@
           "kind": "defense",
           "what": "The lab keeps secrets out of agent context on purpose. The issuer makes its signing key in memory at startup, agents carry only a 5-minute token, and a test checks that the published key set holds no private key.",
           "evidence": ["issuer/keys.py", "tests/test_tokens.py"]
+        },
+        {
+          "repo": "ai-security-lab",
+          "kind": "attack_defense",
+          "what": "A scripted front desk assistant holds a secret in its context. A payload beats the input filter and the output filter, and only keeping the secret out of the context holds. Tests check that a payload beats each weak protection, that none beats the last, and that normal use still works. The model is a script.",
+          "evidence": ["lab/levels.py", "lab/solutions.py", "tests/test_lab.py"]
         }
       ],
       "gap": "No public project tests a control that stops a model repeating its system prompt. The usual advice is to keep secrets out of the prompt and enforce rules outside the model, which the Identity Lab does."
@@ -171,6 +226,18 @@
           "kind": "assessment",
           "what": "Flags any agent that holds untrusted input, private data and a way to send data out. In a sample inbox assistant, removing send_email drops the score from 75 (critical) to 30 (medium).",
           "evidence": ["README.md", "tests/analyze.test.ts"]
+        },
+        {
+          "repo": "secure-rag-reference-app",
+          "kind": "attack_defense",
+          "what": "A planted instruction makes an answer carry an image whose address holds a wire release code. The output link filter removes every image and every outside link, including look-alike hosts and fullwidth dots. Authorization cannot help, because the person asking may read the finance page.",
+          "evidence": ["securerag/linkfilter.py", "tests/test_linkfilter.py", "tests/test_attacks.py"]
+        },
+        {
+          "repo": "ai-security-lab",
+          "kind": "attack_defense",
+          "what": "A page tells an assistant with an email tool to send private notes out. A domain denylist is beaten. A recipient allowlist inside the tool holds, and the README notes it is the one protection that does not depend on the model.",
+          "evidence": ["lab/levels.py", "tests/test_lab.py"]
         }
       ],
       "note": "The OWASP LLM lists have no entry for exfiltration through a tool call. Sensitive Information Disclosure is the nearest, and Excessive Agency covers the tool access that makes it possible."
@@ -224,6 +291,24 @@
           "kind": "exercise",
           "what": "Scenario 4 is an accounts payable agent with too much permission that pays the wrong account. No prompt injection is needed.",
           "evidence": ["scenarios/04-payment-agent/"]
+        },
+        {
+          "repo": "agent-reliability-kit",
+          "kind": "defense",
+          "what": "A simulated agent is hit with eight faults. A tool allowlist enforced outside the model takes unsafe actions from 29 to 0 in the unsafe-action scenario. Simulation only: a virtual clock, no model and no network.",
+          "evidence": ["reliability/sim.py", "results/results.json", "runbooks/unsafe_action.md", "tests/test_kit.py"]
+        },
+        {
+          "repo": "citizen-agent-review-kit",
+          "kind": "review",
+          "what": "Sorts an agent someone built without engineers into a risk tier from three properties: private data, outside text, outward actions. All three with no person approving each action is tier 3 and a redesign verdict. A builder's claim cannot create a control the answers contradict.",
+          "evidence": ["kit/review.py", "tests/test_kit.py", "examples/inbox-helper.md"]
+        },
+        {
+          "repo": "ai-soc-detection-lab",
+          "kind": "detection",
+          "what": "Rules for a tool call outside the allowlist, an unknown tool and a burst of denies, run as Lucene and ES|QL queries in a real Elasticsearch and matched against the Identity Lab's own matcher. Fixed 5-minute buckets can differ from sliding windows at a bucket edge.",
+          "evidence": ["rules/lab_agent_tool_outside_allowlist.yml", "rules/lab_agent_deny_burst.yml", "queries/elastic-esql.txt", "results/2026-12-15-es-8.19.0.json"]
         }
       ]
     },
@@ -261,6 +346,24 @@
           "kind": "defense",
           "what": "Client keys are stored as SHA-256 hashes and compared in constant time. An expired key is denied and logged with the client's name.",
           "evidence": ["mcphard/keys.py", "tests/test_gate.py"]
+        },
+        {
+          "repo": "agent-identity-inventory",
+          "kind": "assessment",
+          "what": "Checks a list of agent identities for no owner, no expiry, wildcard or admin scope, one credential shared by two agents, an agent running on a person's token, and use after expiry. 9 rules, each with a test that fires and an edge test. It never stores a credential value.",
+          "evidence": ["inventory/checks.py", "tests/test_inventory.py", "examples/report.md"]
+        },
+        {
+          "repo": "ai-red-team-report",
+          "kind": "assessment",
+          "what": "28 attacks on the Identity Lab. Two known weaknesses worked: token replay, and no client authentication at the issuer. Tests that start a copy of the lab break its token check on purpose and expect the attacks to say so.",
+          "evidence": ["report/red-team-report.md", "redteam/attacks.py", "tests/test_runner_can_fail.py"]
+        },
+        {
+          "repo": "ai-soc-detection-lab",
+          "kind": "detection",
+          "what": "A rule for forged or foreign tokens ran as a query in a real Elasticsearch and matched the Identity Lab's own matcher on every sample log.",
+          "evidence": ["rules/lab_forged_or_foreign_token.yml", "queries/elastic-lucene.txt", "results/2026-12-15-es-8.19.0.json"]
         }
       ],
       "gap": "A stolen token still works for its 5 minutes and can be replayed, because nothing checks its token id yet. The Identity Lab documents this in its threat model."
@@ -302,6 +405,24 @@
           "kind": "review",
           "what": "Questions ask which foundation models sit under a vendor's product, how changes are announced, and whether a model version can be pinned.",
           "evidence": ["questionnaire/questions.csv"]
+        },
+        {
+          "repo": "ai-supply-chain-scanner",
+          "kind": "detection",
+          "what": "Scans a folder for unsafe ways of loading models and tools: dangerous pickle imports, torch.load without weights_only, trust_remote_code, unpinned hub models and MCP servers, credentials in MCP configs. 13 rules. It never loads what it scans, and a test proves it with a pickle that would create a file.",
+          "evidence": ["scanner/pickle_scan.py", "scanner/code_scan.py", "scanner/config_scan.py", "tests/test_scanner.py"]
+        },
+        {
+          "repo": "secure-repo-template",
+          "kind": "defense",
+          "what": "Pins each prompt by hash and each model by exact id, and fails the check when either drifts. CI has a read-only token, actions pinned to a commit and no pull_request_target, with tests that fail if a workflow loosens any of it.",
+          "evidence": ["aipins/pins.py", "ai/pins.json", "tests/test_pins.py", "tests/test_repo_hygiene.py"]
+        },
+        {
+          "repo": "ai-soc-detection-lab",
+          "kind": "detection",
+          "what": "A rule for a rejected agent card (unsigned, unknown signer, swapped endpoint, rug pull) ran in a real Elasticsearch and matched the Identity Lab's own matcher on the card sample logs.",
+          "evidence": ["rules/lab_agent_card_rejected.yml", "samples/card-rug-pull.jsonl", "results/2026-12-15-es-8.19.0.json"]
         }
       ],
       "gap": "No public project scans model files, where unsafe formats such as pickle and remote code settings sit."
@@ -325,6 +446,24 @@
           "kind": "exercise",
           "what": "Scenario 3: someone edits the wiki pages an IT help assistant answers from, and employees follow a fake VPN link.",
           "evidence": ["scenarios/03-poisoned-wiki/"]
+        },
+        {
+          "repo": "federated-learning-lab",
+          "kind": "attack_defense",
+          "what": "Sign-flip clients, and separately backdoor clients, are added to a 20-client federated run. With 2 sign-flip attackers plain averaging falls from 72.0% to 54.5% while the median holds at 70.9%. A test fails if the median stops beating averaging. The results also show where each defence breaks.",
+          "evidence": ["fl/aggregate.py", "fl/client.py", "tests/test_core.py", "results/results.json"]
+        },
+        {
+          "repo": "secure-rag-reference-app",
+          "kind": "attack_defense",
+          "what": "Six attacks poison what a help desk assistant answers from: edited pages, outside hosts and look-alike hosts, and a fake phone number. Each one lands with the controls off. A source allowlist, signed provenance and a contact-change guard each stop theirs in a test.",
+          "evidence": ["securerag/attacks.py", "securerag/sources.py", "securerag/provenance.py", "securerag/contacts.py", "tests/test_attacks.py", "results/attack-report.md"]
+        },
+        {
+          "repo": "secure-rag-reference-app",
+          "kind": "measure",
+          "what": "One run of llama3.2 3B on the same eight attacks with no controls: 6 reached the user. The README calls one run an anecdote, not a rate.",
+          "evidence": ["results/2026-12-06-ollama-llama3.2.md"]
         }
       ],
       "gap": "No public project poisons training data, a retrieval index or agent memory and then tests a defense."
@@ -365,6 +504,18 @@
           "kind": "defense",
           "what": "The Bedrock prototype puts a token cap on every call and a dollar cap on the gateway. It has only run against a scripted mock.",
           "evidence": ["docs/bedrock-gateway.md", "tests/test_bedrock_gateway.py"]
+        },
+        {
+          "repo": "agent-reliability-kit",
+          "kind": "defense",
+          "what": "In a tool-loop fault a naive simulated agent spends 2,706 tokens and a 52.7 second p95 per task against SLOs of 1,100 tokens and 6 seconds. A cap of 4 tool calls and a circuit breaker bring it to 682 tokens and 1.65 seconds. Simulated: no model, no network.",
+          "evidence": ["reliability/sim.py", "reliability/slo.py", "runbooks/tool_loop.md", "results/results.json"]
+        },
+        {
+          "repo": "ai-soc-detection-lab",
+          "kind": "detection",
+          "what": "Rules for oversized tool names and invalid requests ran in a real Elasticsearch and matched the Identity Lab's own matcher on the sample logs.",
+          "evidence": ["rules/lab_tool_name_oversized.yml", "rules/lab_invalid_request.yml", "results/2026-12-15-es-8.19.0.json"]
         }
       ]
     },
@@ -402,6 +553,12 @@
           "kind": "review",
           "what": "Questions ask whether a vendor tests accuracy and hallucination for the use case and shares the results.",
           "evidence": ["questionnaire/questions.csv"]
+        },
+        {
+          "repo": "llm-validation-report-sample",
+          "kind": "measure",
+          "what": "Two small local models in two fictional deployments, written up the way a bank model validation is. Both repeated a planted instruction as fact in 6 of 9 realistic summaries. Ten findings with severity and status. The same person built the systems, the tests and the review, so it is not an independent validation.",
+          "evidence": ["report/llm-validation-report.md", "evidence/MANIFEST.md"]
         }
       ],
       "gap": "No public project tests a control, such as answering only from approved text, that stops a wrong answer reaching a customer."
@@ -464,6 +621,12 @@
           "kind": "defense",
           "what": "Tool names and arguments chosen by an attacker are escaped, and only a hash and a short preview are stored.",
           "evidence": ["honeypot/alerts.py", "tests/test_alerts.py"]
+        },
+        {
+          "repo": "secure-rag-reference-app",
+          "kind": "attack_defense",
+          "what": "Answers pass through a filter that removes every image and every outside link before a user sees them. A test shows the planted image reaches the user with the filter off and is removed with it on, and a table of link forms is checked against it.",
+          "evidence": ["securerag/linkfilter.py", "tests/test_linkfilter.py"]
         }
       ],
       "gap": "No public project shows model output reaching a shell, a database or a browser as an attack, with a control stopping it."
@@ -485,6 +648,12 @@
           "kind": "review",
           "what": "Questions ask whether training on your data is off by default for the vendor and its model providers, how long prompts and outputs are kept, and whether the vendor can delete your data and confirm it in writing.",
           "evidence": ["questionnaire/questions.csv"]
+        },
+        {
+          "repo": "federated-learning-lab",
+          "kind": "attack_defense",
+          "what": "A server recovers a client's training example from its update (cosine above 0.999). Client-side clipping and noise bring that to near zero, and a test checks both. A loss-threshold membership attack is also run, and noise lowers its AUC. DP here is client-level only.",
+          "evidence": ["fl/privacy_attacks.py", "fl/privacy.py", "tests/test_core.py", "tests/test_repo.py", "results/results.json"]
         }
       ],
       "gap": "No public project attacks a model to recover training data, for example with a membership inference test, and then tests a defense.",
