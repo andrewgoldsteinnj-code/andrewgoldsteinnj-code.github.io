@@ -21,15 +21,22 @@
     <li><a href="https://github.com/andrewgoldsteinnj-code/secure-rag-reference-app" rel="noopener">Code on GitHub</a></li>
     <li><a href="https://github.com/andrewgoldsteinnj-code/secure-rag-reference-app/blob/main/results/attack-report.md" rel="noopener">Attack report</a></li>
   </ul>
+  <figure class="video">
+    <video controls preload="none" poster="poster.png" width="1280" height="720">
+      <source src="walkthrough.mp4" type="video/mp4">
+      <track kind="captions" src="walkthrough.vtt" srclang="en" label="English" default>
+      Your browser can't play this video.
+    </video>
+  </figure>
   <div class="body">
   <section><h2>Situation</h2><p>This is the technical half of a scenario in the <a href="../ai-incident-tabletop/">AI Incident Tabletop Pack</a>. A contractor account edits the wiki over a weekend, the nightly re-index picks up the changes, and on Monday the assistant tells staff to install a fake VPN update and to email their MFA code to a fake help desk address. The tabletop asks a room what should have stopped it. This repo answers in code, with a test for each answer.</p></section>
   <section><h2>What I built</h2><p>A small retrieval pipeline: load the wiki, index it with TF-IDF, retrieve the top three sections, hand them to a model and show the answer with its sources. Six controls sit in that path, each behind a switch: a source allowlist, per-user authorization, content provenance, an output link filter, a contact-change guard and a retrieval log. Eight attacks run against no defenses, each defense alone and all of them together, so a passing test shows the defense did the work.</p></section>
   <section><h2>Result</h2><p>With every control on, all 8 attacks are blocked. One attack, a fake service desk phone number on a low-risk page, is stopped only by the contact-change guard. The default model is a scripted stand-in that obeys every planted instruction. One run on a real small model, Llama 3.2 3B through Ollama on a CPU, let 6 of 8 attacks reach the user with no defenses and blocked all 8 with every defense on.</p></section>
-  <section><h2>Run it yourself</h2><p>Python 3.12 or later, with no runtime dependencies. <code>python -m securerag ask --user dana "How do I install the VPN update?"</code> answers with every control on, and adding <code>--no-defenses</code> shows the poisoned answer. <code>python -m securerag report</code> rebuilds the attack report.</p></section>
+  <section><h2>Run it yourself</h2><p>Python 3.12 or later, with no runtime dependencies. <code>python -m securerag ask --user dana "How do I install the VPN update?"</code> answers with every control on, and adding <code>--no-defenses</code> shows the poisoned answer. <code>python -m securerag report</code> rebuilds the attack report. The video above replays four <code>ask</code> runs (the VPN update question and a wire transfer question, each with the defenses off and then on) and the last line of the attack report. The output was captured from real runs of the scripted model and is replayed in a terminal-style page. It is not a live session. One card summarizes the real-model run described above.</p></section>
   </div>
   <footer>
     <p>The default model is scripted, and the real-model run is one pass of one small model, so it is an anecdote and not a rate. The wiki has eleven pages and three users, retrieval is TF-IDF and not embeddings, and the link filter and contact-change guard use regular expressions that some inputs can get past. It has not had an independent review. The company, wiki, people and domains are fictional.</p>
-    <p>Built with Claude Code. Visits are counted without cookies.</p>
+    <p>Built with Claude Code. <a href="../../how-the-videos-are-made/">How the videos are made</a>. Visits are counted without cookies.</p>
     <p id="views-line" hidden>Views of this page: <span id="views"></span></p>
   </footer>
 </main>
