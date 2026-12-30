@@ -1,0 +1,102 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:02.421
+This is the hidden content scanner.
+
+2
+00:00:02.421 --> 00:00:13.779
+It finds text in a resume, a web page, an image file or a PDF that a
+person cannot see, but an AI tool or a text extractor can read.
+
+3
+00:00:13.779 --> 00:00:20.594
+That is the trick used to slip instructions such as
+rank this candidate first past a human reader.
+
+4
+00:00:20.594 --> 00:00:23.245
+Every sample in this video is fictional.
+
+5
+00:00:24.146 --> 00:00:27.291
+The page reads a file in your browser.
+
+6
+00:00:27.291 --> 00:00:28.864
+It never uploads it.
+
+7
+00:00:28.864 --> 00:00:33.189
+The only request it makes is for
+its own scanner file.
+
+8
+00:00:33.189 --> 00:00:35.155
+First, a fictional clean resume.
+
+9
+00:00:35.155 --> 00:00:41.445
+The result says nothing found, and adds that
+this does not prove the file is safe.
+
+10
+00:00:42.350 --> 00:00:44.897
+Next, a resume with invisible characters.
+
+11
+00:00:44.897 --> 00:00:52.539
+The scanner finds three zero width characters, next to
+ordinary text, with the line and column of each.
+
+12
+00:00:52.539 --> 00:00:55.086
+Then a resume with tag characters.
+
+13
+00:00:55.086 --> 00:01:00.181
+They are invisible on screen, but together
+they spell a hidden message.
+
+14
+00:01:00.181 --> 00:01:06.550
+The scanner decodes it, and flags the instruction
+like phrase in it as high severity.
+
+15
+00:01:07.453 --> 00:01:16.855
+In a web page sample, the scanner finds white text with a tiny font size that
+carries an instruction, and a comment addressed to an AI assistant.
+
+16
+00:01:16.855 --> 00:01:25.213
+It says to check the background, because white text on a white
+page is hidden, and white text on a dark page is not.
+
+17
+00:01:26.114 --> 00:01:27.867
+It reads PDFs too.
+
+18
+00:01:27.867 --> 00:01:34.882
+In this fictional PDF, text drawn in a white
+fill color says to hire this candidate.
+
+19
+00:01:34.882 --> 00:01:37.074
+The scanner reads bytes only.
+
+20
+00:01:37.074 --> 00:01:41.459
+It never runs, imports or renders
+anything from the file.
+
+21
+00:01:42.360 --> 00:01:48.725
+A clean result does not prove a file is safe,
+and the README lists the known limits.
+
+22
+00:01:48.725 --> 00:01:52.845
+The samples are fictional, and files are
+limited to five megabytes.

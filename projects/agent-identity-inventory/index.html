@@ -21,15 +21,22 @@
     <li><a href="https://github.com/andrewgoldsteinnj-code/agent-identity-inventory" rel="noopener">Code on GitHub</a></li>
     <li><a href="https://github.com/andrewgoldsteinnj-code/agent-identity-inventory/blob/main/examples/report.md" rel="noopener">Example report</a></li>
   </ul>
+  <figure class="video">
+    <video controls preload="none" poster="poster.png" width="1280" height="720">
+      <source src="walkthrough.mp4" type="video/mp4">
+      <track kind="captions" src="walkthrough.vtt" srclang="en" label="English" default>
+      Your browser can't play this video.
+    </video>
+  </figure>
   <div class="body">
   <section><h2>Situation</h2><p>A first question about agent risk is which identities the agents run as. A key with no owner, one credential shared by two agents, or a token that is still in use after it expired is easy to miss in a spreadsheet.</p></section>
   <section><h2>What I built</h2><p>You give the tool a JSON inventory and it writes a Markdown report and a CSV. Nine rules, AII-001 to AII-009, check for no owner, no expiry date, no use for 60 days, one credential used by more than one agent, a wildcard or admin scope, an agent running on a person's token, use after expiry, an age over 180 days, and a credential that was never used. Findings sort critical first. The tool never prints or stores a credential value, only a short hash prefix. A second command finds credential variables in MCP-style config files and makes inventory stubs from them.</p></section>
   <section><h2>Result</h2><p>The sample inventory has 11 made-up identities. 8 have findings, 3 are clean, and every rule fires at least once. The report date is passed in, so the same file always gives the same report, and the exit code is 1 when a high or critical finding exists.</p></section>
-  <section><h2>Run it yourself</h2><p><code>python -m inventory report samples/inventory.sample.json --as-of 2026-12-15</code> writes the report for the sample, and adding <code>--csv</code> writes the CSV.</p></section>
+  <section><h2>Run it yourself</h2><p><code>python -m inventory report samples/inventory.sample.json --as-of 2026-12-15</code> writes the report for the sample, and adding <code>--csv</code> writes the CSV. The video above replays the output of that command, captured from a real run on the sample list, in a terminal-style page. It is not a live session.</p></section>
   </div>
   <footer>
     <p>You supply the inventory. The tool does not call a cloud, an identity provider or a vault, and the discover command reads only MCP-style JSON config files. The thresholds, such as 60 days unused and 180 days old, are my choices and not from a standard. Companies, people, agents and fingerprints in the sample are made up.</p>
-    <p>Built with Claude Code. Visits are counted without cookies.</p>
+    <p>Built with Claude Code. <a href="../../how-the-videos-are-made/">How the videos are made</a>. Visits are counted without cookies.</p>
     <p id="views-line" hidden>Views of this page: <span id="views"></span></p>
   </footer>
 </main>
