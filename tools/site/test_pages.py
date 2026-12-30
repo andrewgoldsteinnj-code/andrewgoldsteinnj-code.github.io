@@ -20,9 +20,7 @@ SKIP_DIRS = {".git", "node_modules", "tools", "scripts"}
 # Projects whose page and card have no video yet. A project leaves this set when it gets a
 # captioned video (its card then gets a play button). A page with no video that is not listed
 # here fails the tests below, so a page never goes without a video by accident.
-NO_VIDEO_YET = {
-    "ai-soc-detection-lab",
-}
+NO_VIDEO_YET = set()
 
 
 def pages():
