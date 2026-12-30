@@ -1,0 +1,146 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:02.945
+This is the AI SOC detection lab.
+
+2
+00:00:02.945 --> 00:00:06.140
+This video replays committed
+files from the repo.
+
+3
+00:00:06.140 --> 00:00:14.127
+The Elasticsearch run itself was not repeated for the video,
+because there is no Docker available where it was made.
+
+4
+00:00:14.127 --> 00:00:19.718
+So everything about that run is what the repo
+reports, not something shown live.
+
+5
+00:00:19.718 --> 00:00:31.700
+The lab takes nine Sigma rules that catch agent abuse in a tool server's audit log, and
+queries converted from them for Elastic, and runs them in a real Elasticsearch.
+
+6
+00:00:32.602 --> 00:00:34.937
+This is the repo's own summary.
+
+7
+00:00:34.937 --> 00:00:45.835
+Twenty seven attack and benign audit logs from the Agent Identity Lab were each loaded
+into Elasticsearch eight point nineteen, and queried with each of the nine rules.
+
+8
+00:00:45.835 --> 00:00:48.948
+That is two hundred and
+forty three checks.
+
+9
+00:00:48.948 --> 00:01:01.403
+The repo reports the queries gave the same hit counts as the lab's own Python matcher on
+all of them: fifty two pairs fire and one hundred and ninety one stay quiet.
+
+10
+00:01:01.403 --> 00:01:08.020
+It also says a test turns one query inside out and
+checks that the comparison flags it.
+
+11
+00:01:08.020 --> 00:01:11.912
+Those numbers are the repo's, from
+its December fifteenth run.
+
+12
+00:01:11.912 --> 00:01:14.637
+They were not repeated for this video.
+
+13
+00:01:15.539 --> 00:01:19.538
+These are the nine rules, in
+the rules folder.
+
+14
+00:01:19.538 --> 00:01:34.649
+They cover rejected agent cards, bursts of denied calls, tool calls outside an allowlist, unknown tools, forged or
+foreign tokens, invalid requests, denied tool calls, hidden characters in tool names, and oversized tool names.
+
+15
+00:01:35.550 --> 00:01:39.572
+Each rule is mapped to Atlas, OWASP
+and Attack identifiers.
+
+16
+00:01:39.572 --> 00:01:42.387
+The map says where nothing fits well.
+
+17
+00:01:42.387 --> 00:01:52.040
+Several rules have no good Attack technique, and a couple have no Atlas
+technique, and the table says none fits rather than forcing one.
+
+18
+00:01:52.040 --> 00:01:56.464
+The Atlas and Attack identifiers were
+checked against the data files.
+
+19
+00:01:56.464 --> 00:02:02.900
+The OWASP identifiers are copied from the rule text
+and not checked against the OWASP site.
+
+20
+00:02:03.800 --> 00:02:07.105
+Here is the test suite, run
+without Elasticsearch.
+
+21
+00:02:07.105 --> 00:02:09.998
+Seven tests pass and one is skipped.
+
+22
+00:02:09.998 --> 00:02:15.783
+The skipped one is the test that needs
+Elasticsearch running, and it says so.
+
+23
+00:02:15.783 --> 00:02:22.395
+So this run checks the repo's offline parts, not the
+comparison against a real search engine.
+
+24
+00:02:23.296 --> 00:02:26.412
+These are the known limits, from the repo.
+
+25
+00:02:26.412 --> 00:02:27.970
+Only Elastic was run.
+
+26
+00:02:27.970 --> 00:02:29.917
+Splunk and Sentinel were not.
+
+27
+00:02:29.917 --> 00:02:40.434
+The samples are twenty seven small logs, so this shows the conversion is
+faithful, and says nothing about false alarms at the volume of a real SOC.
+
+28
+00:02:40.434 --> 00:02:52.508
+The burst rule uses fixed five minute buckets in the ES|QL query and
+sliding windows in the Python matcher, and they can differ at a bucket edge.
+
+29
+00:02:52.508 --> 00:02:54.456
+No new rules were written.
+
+30
+00:02:54.456 --> 00:03:01.077
+Security is off in this local Elasticsearch, so the
+compose file should not be reused anywhere else.
+
+31
+00:03:01.077 --> 00:03:02.636
+Built with Claude Code.

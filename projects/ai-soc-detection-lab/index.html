@@ -21,15 +21,22 @@
     <li><a href="https://github.com/andrewgoldsteinnj-code/ai-soc-detection-lab" rel="noopener">Code on GitHub</a></li>
     <li><a href="https://github.com/andrewgoldsteinnj-code/ai-soc-detection-lab/blob/main/mapping/framework-map.md" rel="noopener">Framework map</a></li>
   </ul>
+  <figure class="video">
+    <video controls preload="none" poster="poster.png" width="1280" height="720">
+      <source src="walkthrough.mp4" type="video/mp4">
+      <track kind="captions" src="walkthrough.vtt" srclang="en" label="English" default>
+      Your browser can't play this video.
+    </video>
+  </figure>
   <div class="body">
   <section><h2>Situation</h2><p>The <a href="../agent-identity-lab/">Agent Identity Lab</a> ships nine Sigma rules that catch agent abuse in its tool server's audit log, and queries converted from them for Elastic. Until this project those queries had never run in a real Elasticsearch.</p></section>
   <section><h2>What I built</h2><p>A runner that loads 27 attack and benign audit logs from the lab into Elasticsearch 8.19.0, in Docker on 127.0.0.1, and queries each log with each of the nine rules. It compares the hit counts from the Lucene and ES|QL queries with the lab's own Python Sigma matcher. A framework map gives each rule's MITRE ATLAS and OWASP IDs, and ATT&amp;CK where one fits.</p></section>
   <section><h2>Result</h2><p>There are 243 checks, and the queries gave the same hit counts as the Python matcher on all 243 pairs: 52 fire and 191 stay quiet. A test turns one query inside out and checks that the comparison flags it. Most agent abuse has no good ATT&amp;CK technique, and the framework map says so.</p></section>
-  <section><h2>Run it yourself</h2><p><code>docker compose -f compose.yml up -d</code> starts Elasticsearch on 127.0.0.1:9200, and <code>python -m soc.run</code> loads the samples, runs the queries and writes the results.</p></section>
+  <section><h2>Run it yourself</h2><p><code>docker compose -f compose.yml up -d</code> starts Elasticsearch on 127.0.0.1:9200, and <code>python -m soc.run</code> loads the samples, runs the queries and writes the results. The video above replays committed files from the repo: lines of the README, the nine rules, the framework map and an offline test run. The Elasticsearch run was not repeated for the video, and it is not a live session.</p></section>
   </div>
   <footer>
     <p>Elastic only: Splunk needs a license click-through and Sentinel was not run. The samples are the lab's own 27 files of a few lines each, so this shows the conversion is faithful and says nothing about false alarms at the volume of a real SOC. All nine rules come from the lab, and security is off in this Elasticsearch because it is localhost with lab data only.</p>
-    <p>Built with Claude Code. Visits are counted without cookies.</p>
+    <p>Built with Claude Code. <a href="../../how-the-videos-are-made/">How the videos are made</a>. Visits are counted without cookies.</p>
     <p id="views-line" hidden>Views of this page: <span id="views"></span></p>
   </footer>
 </main>
