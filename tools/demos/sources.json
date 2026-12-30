@@ -232,6 +232,43 @@
           "site": "6d3a21876d8a7125d80c02b41798b73a1f8d5e33f1d9b71dedd88241f01e5515"
         }
       }
+    },
+    "hidden-content-scanner": {
+      "repo": "hidden-content-scanner",
+      "path": "site",
+      "commit": "93d46e98f2732bc3850499935a4b24595c93366f",
+      "skip": [],
+      "reviewed": false,
+      "files": {
+        "index.html": {
+          "source": "d5989cc91c2e3c389aaaacafe7972baa724370fd6c30f69f680192827001fcbb",
+          "site": "1ef353ed0c96be6c5f2e964e60b9cea241c6e6cc8fbc9ae7ddfc934a491e4af6"
+        },
+        "loader.js": {
+          "source": "3e26b39cf66d272ce2120437cf9954eb352e2d86349d497a31815ef03fd354d1",
+          "site": "3e26b39cf66d272ce2120437cf9954eb352e2d86349d497a31815ef03fd354d1"
+        },
+        "main.js": {
+          "source": "c9dccc9f57231c08f4005dabb403b1bb4570143fc8e0cc90ae7c64be98724b5b",
+          "site": "c9dccc9f57231c08f4005dabb403b1bb4570143fc8e0cc90ae7c64be98724b5b"
+        },
+        "scanner.wasm": {
+          "source": null,
+          "site": "b07b76aecacf2d827c280dce63173f3e1d12e1fe6112b0c9255ffe0843794b3e"
+        },
+        "style.css": {
+          "source": "d7680500d8abf3e2776ffea4fc2d4b11d9cd4ab6c404e382049ef26a39acf297",
+          "site": "d7680500d8abf3e2776ffea4fc2d4b11d9cd4ab6c404e382049ef26a39acf297"
+        }
+      },
+      "built": {
+        "scanner.wasm": {
+          "commit": "93d46e98f2732bc3850499935a4b24595c93366f",
+          "command": "scripts/build_wasm.sh",
+          "toolchain": "rustc 1.100.1 (20ddd0171 2026-11-25), target wasm32-unknown-unknown",
+          "bytes": 96282
+        }
+      }
     }
   }
 }

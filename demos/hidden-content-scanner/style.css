@@ -1,0 +1,10 @@
+body { font: 16px/1.5 system-ui, sans-serif; margin: 0 auto; max-width: 52rem; padding: 1rem; color: #1b1f24; background: #fff; }
+label { display: block; margin-top: .75rem; font-weight: 600; }
+ul { padding: 0; list-style: none; }
+.item { border-left: .4rem solid #8a9099; padding: .4rem .6rem; margin: .4rem 0; background: #f5f6f8; }
+.item.high { border-color: #b42318; } .item.medium { border-color: #b7791f; } .item.low, .item.info { border-color: #4a6fa5; }
+.tag { display: inline-block; font-weight: 700; font-size: .8rem; padding: 0 .4rem; border-radius: .2rem; color: #fff; background: #555; margin-right: .4rem; }
+.tag.high { background: #b42318; } .tag.medium { background: #8a5a00; } .tag.low, .tag.info { background: #3b5b8a; }
+.meta { color: #555; font-size: .875rem; }
+code { background: #eef0f3; padding: 0 .25rem; word-break: break-all; }
+footer { margin-top: 2rem; color: #555; font-size: .875rem; }

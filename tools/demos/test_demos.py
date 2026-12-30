@@ -25,7 +25,20 @@ import sync  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 DEMOS = ROOT / "demos"
-COPIED = ("tabletop", "spending-limits", "tool-pin-check", "tripwire-tester", "confused-deputy-lab", "appsec-gate-explorer", "priority-score")
+# Each copied demo, and the project page that links to it.
+PROJECT_OF = {
+    "tabletop": "ai-incident-tabletop",
+    "spending-limits": "agent-policy-proxy",
+    "tool-pin-check": "agent-mcp-hardened",
+    "tripwire-tester": "agent-honeypot",
+    "confused-deputy-lab": "aws-confused-deputy-lab",
+    "appsec-gate-explorer": "appsec-pipeline",
+    "priority-score": "ai-for-x-backbone",
+    "hidden-content-scanner": "hidden-content-scanner",
+}
+COPIED = tuple(PROJECT_OF)
+# The demos that load a WebAssembly file, and the file.
+WASM_OF = {"spending-limits": "playground.wasm", "hidden-content-scanner": "scanner.wasm"}
 
 # Calls a demo page must not make. A demo reads its own data and writes text
 # with textContent. It does not open sockets, store anything or run strings as code.
@@ -34,9 +47,9 @@ BANNED_JS = re.compile(
     r"XMLHttpRequest|WebSocket|EventSource|sendBeacon|localStorage|sessionStorage|indexedDB|"
     r"document\.cookie|importScripts|fetch\s*\()"
 )
-# The playground loads its own wasm file with fetch. The policy's connect-src 'self'
+# The two wasm demos load their own wasm file with fetch. The policy's connect-src 'self'
 # means that can only be this site.
-FETCH_OK = {"demos/spending-limits/playground.js"}
+FETCH_OK = {"demos/spending-limits/playground.js", "demos/hidden-content-scanner/main.js"}
 RUNS_AS_CODE = {"text/javascript", "application/javascript", "module"}
 ABSOLUTE_URL = re.compile(r"(?:https?|wss?|ftp):", re.I)
 DASHES = ("\u2014", "\u2013")
@@ -205,15 +218,27 @@ class PageSafetyTests(unittest.TestCase):
                          "loads https://t.example/p.png", "uses innerHTML", "uses fetch(", "script-src allows"):
             self.assertIn(expected, found)
 
-    def test_the_wasm_page_allows_wasm_but_no_network(self):
-        csp = parse_csp(parsed_page("spending-limits").csp)
-        self.assertEqual(csp["script-src"], ["'self'", "'wasm-unsafe-eval'"])
-        self.assertEqual(csp["connect-src"], ["'self'"])
-        wasm = (DEMOS / "spending-limits" / "playground.wasm").read_bytes()
-        self.assertEqual(wasm[:4], b"\0asm")
+    def test_the_wasm_pages_allow_wasm_but_no_network(self):
+        for name, wasm_file in WASM_OF.items():
+            csp = parse_csp(parsed_page(name).csp)
+            self.assertEqual(csp["script-src"], ["'self'", "'wasm-unsafe-eval'"], name)
+            self.assertEqual(csp["connect-src"], ["'self'"], name)
+            wasm = (DEMOS / name / wasm_file).read_bytes()
+            self.assertEqual(wasm[:4], b"\0asm", name)
+
+    def test_only_the_wasm_pages_may_fetch(self):
+        # fetch is allowed in exactly the files listed in FETCH_OK. Each belongs to a wasm
+        # demo, names that demo's own wasm file as a plain relative string, and has no
+        # absolute address in its code.
+        for rel in FETCH_OK:
+            name = rel.split("/")[1]
+            self.assertIn(name, WASM_OF)
+            text = strip_js_comments((ROOT / rel).read_text(encoding="utf-8"))
+            self.assertIn('"%s"' % WASM_OF[name], text, rel)
+            self.assertNotRegex(text, r"https?:|wss?:|\"//", rel)
 
     def test_copied_pages_have_a_working_back_link_and_description(self):
-        for name, slug in (("tabletop", "ai-incident-tabletop"), ("spending-limits", "agent-policy-proxy"), ("tool-pin-check", "agent-mcp-hardened"), ("tripwire-tester", "agent-honeypot"), ("confused-deputy-lab", "aws-confused-deputy-lab"), ("appsec-gate-explorer", "appsec-pipeline"), ("priority-score", "ai-for-x-backbone")):
+        for name, slug in PROJECT_OF.items():
             parser = parsed_page(name)
             self.assertIn("../../projects/%s/" % slug, parser.urls)
             self.assertTrue((ROOT / "projects" / slug / "index.html").is_file())
@@ -254,6 +279,78 @@ class CopyTests(unittest.TestCase):
         page.write_text(page.read_text(encoding="utf-8").replace("Built with Claude Code.", "Built with Claude Code, reviewed by Andrew Goldstein."), encoding="utf-8")
         record["demos"]["tabletop"]["files"]["index.html"]["site"] = sync.sha(page.read_bytes())
         self.assertEqual(sync.check(self.tmp, record), [])
+
+    def test_a_changed_build_output_is_caught(self):
+        wasm = self.tmp / "demos" / "hidden-content-scanner" / "scanner.wasm"
+        wasm.write_bytes(wasm.read_bytes() + b"\0")
+        self.assertIn("demos/hidden-content-scanner/scanner.wasm differs", " ".join(sync.check(self.tmp)))
+
+    def test_a_build_older_than_the_page_files_is_caught(self):
+        record = json.loads(json.dumps(sync.load()))
+        d = record["demos"]["hidden-content-scanner"]
+        built_at = d["built"]["scanner.wasm"]["commit"]
+        d["commit"] = "0" * 40
+        text = " ".join(sync.check(self.tmp, record))
+        self.assertIn("scanner.wasm was built at %s but the page files are at 0000000" % built_at[:7], text)
+
+    def test_a_missing_build_record_is_caught(self):
+        record = json.loads(json.dumps(sync.load()))
+        del record["demos"]["hidden-content-scanner"]["built"]
+        self.assertIn("scanner.wasm has no build record", " ".join(sync.check(self.tmp, record)))
+
+    def test_built_puts_the_file_in_place_and_records_it(self):
+        record = json.loads(json.dumps(sync.load()))
+        record["demos"]["hidden-content-scanner"]["commit"] = "a" * 40  # the demo moved to a newer commit
+        new = self.tmp / "scanner.wasm"
+        new.write_bytes(b"\0asm\x01\0\0\0new build")
+        out = self.tmp / "site"
+        record = sync.record_built("hidden-content-scanner", new, " rustc 9.9.9 ", root=out, record=record)
+        d = record["demos"]["hidden-content-scanner"]
+        self.assertEqual((out / "demos" / "hidden-content-scanner" / "scanner.wasm").read_bytes(), new.read_bytes())
+        self.assertEqual(d["built"]["scanner.wasm"], {"commit": "a" * 40, "command": "scripts/build_wasm.sh", "toolchain": "rustc 9.9.9", "bytes": new.stat().st_size})
+        self.assertEqual(d["files"]["scanner.wasm"], {"source": None, "site": sync.sha(new.read_bytes())})
+
+    def test_built_refuses_the_wrong_file_or_demo(self):
+        good = self.tmp / "scanner.wasm"
+        good.write_bytes(b"\0asm\x01\0\0\0")
+        not_wasm = self.tmp / "not" / "scanner.wasm"
+        not_wasm.parent.mkdir()
+        not_wasm.write_bytes(b"MZ this is not WebAssembly")
+        other_name = self.tmp / "other.wasm"
+        other_name.write_bytes(b"\0asm\x01\0\0\0")
+        out = self.tmp / "site"
+
+        def attempt(name, file, toolchain="rustc 9.9.9"):
+            return sync.record_built(name, file, toolchain, root=out, record=json.loads(json.dumps(sync.load())))
+
+        for args in (("hidden-content-scanner", not_wasm), ("hidden-content-scanner", other_name),
+                     ("tabletop", good), ("hidden-content-scanner", good, "  ")):
+            with self.assertRaises(SystemExit, msg=str(args)):
+                attempt(*args)
+        self.assertFalse((out / "demos").exists())  # nothing was written by a refused call
+
+    def test_sync_leaves_a_build_output_alone(self):
+        src = self.tmp / "repos" / "src-repo"
+        (src / "web").mkdir(parents=True)
+        (src / "web" / "index.html").write_text("<main>\n  <h1>T</h1></main>", encoding="utf-8")
+        for args in (("init", "-q"), ("add", "-A"), ("commit", "-q", "-m", "sample")):
+            run = ["git", "-C", str(src), "-c", "user.name=test", "-c", "user.email=test@example.test", *args]
+            subprocess.run(run, check=True, capture_output=True)
+        commit = subprocess.run(["git", "-C", str(src), "rev-parse", "HEAD"], check=True, capture_output=True, text=True).stdout.strip()
+        out = self.tmp / "site"
+        (out / "demos" / "x").mkdir(parents=True)
+        (out / "demos" / "x" / "b.wasm").write_bytes(b"\0asm\x01\0\0\0")
+        built = {"b.wasm": {"commit": commit, "command": "build.sh", "toolchain": "t", "bytes": 8}}
+        record = {"retrieved": "2026-01-01", "demos": {"x": {"repo": "src-repo", "path": "web", "commit": commit, "skip": [], "reviewed": False, "files": {}, "built": built}}}
+        with mock.patch.object(sync, "load", lambda: json.loads(json.dumps(record))), \
+                mock.patch.object(sync, "SOURCES", self.tmp / "sources.json"), \
+                mock.patch.dict(sync.PATCHES, {"x": {"file": "index.html", "always": []}}), \
+                mock.patch.dict(sync.BUILT, {"x": {"b.wasm": "build.sh"}}):
+            sync.sync(self.tmp / "repos", root=out, date="2026-01-01")
+        self.assertEqual(sorted(p.name for p in (out / "demos" / "x").iterdir()), ["b.wasm", "index.html"])
+        saved = json.loads((self.tmp / "sources.json").read_text(encoding="utf-8"))["demos"]["x"]
+        self.assertEqual(saved["files"]["b.wasm"], {"source": None, "site": sync.sha(b"\0asm\x01\0\0\0")})
+        self.assertEqual(saved["built"], built)
 
     def test_a_patch_that_does_not_match_stops_the_sync(self):
         with self.assertRaises(ValueError):
@@ -305,12 +402,20 @@ class CopyTests(unittest.TestCase):
             for fname, h in d["files"].items():
                 self.assertRegex(h["site"], r"^[0-9a-f]{64}$")
                 changed = fname == sync.PATCHES[name]["file"]
-                added = fname in sync.ADDED.get(name, {})
+                added = fname in sync.ADDED.get(name, {}) or fname in sync.BUILT.get(name, {})
                 if added:
                     self.assertIsNone(h["source"], fname)
                 else:
                     self.assertRegex(h["source"], r"^[0-9a-f]{64}$")
                     self.assertEqual(h["source"] != h["site"], changed, "%s/%s" % (name, fname))
+            # A build output carries the commit and toolchain it was built with, and the size.
+            self.assertEqual(set(d.get("built", {})), set(sync.BUILT.get(name, {})), name)
+            for fname, command in sync.BUILT.get(name, {}).items():
+                built = d["built"][fname]
+                self.assertEqual(built["commit"], d["commit"], fname)
+                self.assertEqual(built["command"], command, fname)
+                self.assertTrue(built["toolchain"].strip(), fname)
+                self.assertEqual(built["bytes"], (DEMOS / name / fname).stat().st_size, fname)
 
     def test_no_edit_adds_or_removes_a_review_claim(self):
         # The source pages carry the right wording themselves now (ai-incident-tabletop
@@ -338,7 +443,7 @@ class CopyTests(unittest.TestCase):
 class LinkTests(unittest.TestCase):
     def test_the_home_page_and_project_pages_link_to_each_copied_demo(self):
         home = (ROOT / "index.html").read_text(encoding="utf-8")
-        for name, slug in (("tabletop", "ai-incident-tabletop"), ("spending-limits", "agent-policy-proxy"), ("tool-pin-check", "agent-mcp-hardened"), ("tripwire-tester", "agent-honeypot"), ("confused-deputy-lab", "aws-confused-deputy-lab"), ("appsec-gate-explorer", "appsec-pipeline"), ("priority-score", "ai-for-x-backbone")):
+        for name, slug in PROJECT_OF.items():
             self.assertTrue('href="demos/%s/"' % name in home, "the home page has no link to demos/%s/" % name)
             project = (ROOT / "projects" / slug / "index.html").read_text(encoding="utf-8")
             self.assertTrue('href="../../demos/%s/"' % name in project, "projects/%s has no link to demos/%s/" % (slug, name))

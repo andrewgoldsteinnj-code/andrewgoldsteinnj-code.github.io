@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; connect-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hidden content scanner</title>
+<meta name="description" content="Open a resume, web page, SVG or PDF, or pick a fictional sample, and see the hidden text the scanner finds: invisible characters, white or tiny text, hidden comments and instruction-like phrases. Runs in your browser. The file is never uploaded.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <p><a href="../../projects/hidden-content-scanner/">Back to the project page</a></p>
+  <h1>Hidden content scanner</h1>
+  <p>Checks a resume, HTML, SVG or PDF for text a reader cannot see: invisible characters, white or tiny text, off-screen text, hidden comments, and instruction-like phrases aimed at AI tools. Your file is read in this page and is never uploaded. The only request the page makes is for its own scanner file.</p>
+</header>
+<main>
+  <section aria-label="Choose input">
+    <label for="file">Open a file (.txt, .html, .svg, .pdf, up to 5 MB)</label>
+    <input id="file" type="file" accept=".txt,.md,.html,.htm,.svg,.pdf,text/*,application/pdf,image/svg+xml">
+    <label for="sample">or try a fictional sample</label>
+    <select id="sample"></select>
+  </section>
+  <section id="status" aria-live="polite"></section>
+  <section><ul id="findings"></ul></section>
+</main>
+<footer>Built with Claude Code. A clean result does not prove a file is safe. See the README for known limits.</footer>
+<script type="module" src="main.js"></script>
+</body>
+</html>

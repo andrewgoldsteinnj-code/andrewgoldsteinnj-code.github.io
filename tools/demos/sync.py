@@ -17,8 +17,16 @@ edits listed in PATCHES below.
   python3 tools/demos/sync.py sync --repos-dir ~/code --ref origin/main
       Move every demo to a newer commit, then rewrite sources.json.
 
+  python3 tools/demos/sync.py built NAME FILE --toolchain "rustc 1.100.1 (...)"
+      Put a build output into demos/NAME/ and record the commit and the toolchain
+      it was built with. This is for a file the source repo does not commit, such
+      as scanner.wasm. The person who runs it builds the file first, in the source
+      repo at the demo's recorded commit, with the command named in BUILT below.
+
 Standard library only. It reads git objects with `git cat-file` and writes
-bytes. It never runs, imports or renders anything it copies.
+bytes. It never runs, imports or renders anything it copies, and it never
+builds anything: a build output comes in through `built`, from a build somebody
+ran.
 """
 import argparse
 import datetime
@@ -58,6 +66,14 @@ ADDED = {
 }
 """
     },
+}
+
+# Build outputs: files a demo needs that are not in the source repo's git, so sync cannot
+# copy them. Sync leaves them alone. `built` puts one in place and records the commit and
+# the toolchain it was built with, and check() stops a copy whose build is older than the
+# page files. The value is the command that makes the file in the source repo.
+BUILT = {
+    "hidden-content-scanner": {"scanner.wasm": "scripts/build_wasm.sh"},
 }
 
 # The only edits made to a copied file. Each "old" string must occur exactly
@@ -153,6 +169,23 @@ PATCHES = {
             ),
         ],
     },
+    "hidden-content-scanner": {
+        "file": "index.html",
+        "always": [
+            (
+                "<title>Hidden content scanner</title>\n",
+                "<title>Hidden content scanner</title>\n"
+                '<meta name="description" content="Open a resume, web page, SVG or PDF, or pick a fictional sample, '
+                "and see the hidden text the scanner finds: invisible characters, white or tiny text, "
+                'hidden comments and instruction-like phrases. Runs in your browser. The file is never uploaded.">\n',
+            ),
+            (
+                "<header>\n  <h1>Hidden content scanner</h1>",
+                "<header>\n  " + BACK.format(href="../../projects/hidden-content-scanner/")
+                + "\n  <h1>Hidden content scanner</h1>",
+            ),
+        ],
+    },
 }
 
 
@@ -191,10 +224,52 @@ def check(root=ROOT, record=None):
                 problems.append(
                     "demos/%s/%s differs from the record. Copies are not edited by hand. Run sync." % (name, fname)
                 )
+        for fname in BUILT.get(name, {}):
+            built = d.get("built", {}).get(fname)
+            if built is None:
+                problems.append("demos/%s/%s has no build record. Run `sync.py built`." % (name, fname))
+            elif built["commit"] != d["commit"]:
+                problems.append(
+                    "demos/%s/%s was built at %s but the page files are at %s. Rebuild it and run `sync.py built`."
+                    % (name, fname, built["commit"][:7], d["commit"][:7])
+                )
         page = folder / PATCHES[name]["file"]
         if d.get("reviewed") is not True and page.is_file() and "reviewed by" in page.read_text(encoding="utf-8").lower():
             problems.append("demos/%s/%s claims a review, but reviewed is false in sources.json" % (name, page.name))
     return problems
+
+
+def record_built(name, file, toolchain, root=ROOT, record=None):
+    """Put a build output into demos/<name>/ and record the commit and toolchain behind it.
+
+    Returns the record for the caller to write. The file must be one that BUILT names for
+    the demo, and a .wasm file must start with the WebAssembly header. The commit recorded
+    is the demo's own commit in the record, so build the file at that commit first.
+    """
+    record = record if record is not None else load()
+    if name not in BUILT or name not in record["demos"]:
+        raise SystemExit("%s has no build output" % name)
+    fname = Path(file).name
+    if fname not in BUILT[name]:
+        raise SystemExit("%s is not a build output of %s (it has %s)" % (fname, name, ", ".join(BUILT[name])))
+    data = Path(file).read_bytes()
+    if fname.endswith(".wasm") and data[:4] != b"\0asm":
+        raise SystemExit("%s does not start with the WebAssembly header" % file)
+    if not toolchain.strip():
+        raise SystemExit("say which toolchain built it, for example --toolchain 'rustc 1.100.1 (20ddd0171 2026-11-25)'")
+    d = record["demos"][name]
+    folder = root / "demos" / name
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / fname).write_bytes(data)
+    d.setdefault("built", {})[fname] = {
+        "commit": d["commit"],
+        "command": BUILT[name][fname],
+        "toolchain": toolchain.strip(),
+        "bytes": len(data),
+    }
+    d["files"][fname] = {"source": None, "site": sha(data)}
+    d["files"] = dict(sorted(d["files"].items()))
+    return record
 
 
 def git_bytes(repo, *args):
@@ -223,7 +298,7 @@ def sync(repos_dir, ref=None, root=ROOT, date=None):
         folder = root / "demos" / name
         folder.mkdir(parents=True, exist_ok=True)
         for old in folder.iterdir():
-            if old.is_file() and old.name not in files and old.name not in ADDED.get(name, {}):
+            if old.is_file() and old.name not in files and old.name not in ADDED.get(name, {}) and old.name not in BUILT.get(name, {}):
                 old.unlink()
         record_files = {}
         for rel in sorted(files):
@@ -236,6 +311,11 @@ def sync(repos_dir, ref=None, root=ROOT, date=None):
         for rel, text in sorted(ADDED.get(name, {}).items()):
             (folder / rel).write_bytes(text.encode("utf-8"))
             record_files[rel] = {"source": None, "site": sha(text.encode("utf-8"))}
+        for rel in BUILT.get(name, {}):
+            # A build output is not in git, so it stays as it is. check() compares the
+            # commit it was built at with the commit the page files now come from.
+            if (folder / rel).is_file():
+                record_files[rel] = {"source": None, "site": sha((folder / rel).read_bytes())}
         record_files = dict(sorted(record_files.items()))
         d["commit"] = commit
         d["files"] = record_files
@@ -255,9 +335,19 @@ def main(argv=None):
     s.add_argument("--repos-dir", required=True)
     s.add_argument("--ref")
     s.add_argument("--date")
+    b = sub.add_parser("built")
+    b.add_argument("name")
+    b.add_argument("file")
+    b.add_argument("--toolchain", required=True)
     args = ap.parse_args(argv)
     if args.cmd == "sync":
         sync(args.repos_dir, args.ref, date=args.date)
+        return 0
+    if args.cmd == "built":
+        record = record_built(args.name, args.file, args.toolchain)
+        SOURCES.write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
+        entry = record["demos"][args.name]["built"][Path(args.file).name]
+        print("recorded %s for %s: built at %s, %d bytes. Run `sync.py check` next." % (Path(args.file).name, args.name, entry["commit"][:7], entry["bytes"]))
         return 0
     problems = check()
     for p in problems:
