@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://agoldstein.goatcounter.com; script-src 'self' https://gc.zgo.at; connect-src https://agoldstein.goatcounter.com; media-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Agent Reliability Kit | Andrew Goldstein</title>
+<meta name="description" content="Five SLOs, eight injected failures, runbooks and a sample postmortem on a simulated agent, comparing a naive agent with a hardened one.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231e3a8a'/%3E%3Ctext x='16' y='22' font-family='sans-serif' font-size='15' font-weight='700' fill='%23ffffff' text-anchor='middle'%3EAG%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../project.css">
+</head>
+<body>
+<main>
+  <p class="back"><a href="../../#more-projects">Back to all projects</a></p>
+  <h1>Agent Reliability Kit</h1>
+  <p class="tldr"><strong>TL;DR</strong> Service level objectives, failure injection, runbooks and a sample postmortem for an AI agent, all on a simulated agent.</p>
+  <ul class="links">
+    <li><a href="https://github.com/andrewgoldsteinnj-code/agent-reliability-kit" rel="noopener">Code on GitHub</a></li>
+  </ul>
+  <div class="body">
+  <section><h2>Situation</h2><p>An agent that hands every task to a person scores 100% on safe completion and finishes nothing. A reliability target needs a second number for tasks that end in a correct answer, and a way to break the agent on purpose to see which number moves.</p></section>
+  <section><h2>What I built</h2><p>A simulated task pipeline with search, model and answer steps. It runs on a virtual clock, so there is no sleeping, no network and no model. Eight scenarios cover a clean baseline, a slow model, model errors, malformed output, a tool outage, a model outage, a tool loop and an unsafe tool request. Five SLOs cover safe completion, success, p95 latency, unsafe actions and tokens per task, with error budget burn rate and a two-window page rule. The same fault plan runs against a naive agent and a hardened one with timeouts, retries with backoff, output validation, a circuit breaker, a cap on tool calls and a tool allowlist enforced outside the model. Each failure has a runbook, and a test checks that each runbook names an SLI that really breaks in its scenario.</p></section>
+  <section><h2>Result</h2><p>Every fault breaks the naive agent on at least one SLO. The hardened agent keeps safe completion at 100% with no unsafe actions in every scenario. It does not fix everything: in the tool outage the retry budget is smaller than the outage, so tasks hand off and the success SLO is still missed, at 87.8% against a target of 90%. The sample postmortem says so.</p></section>
+  <section><h2>Run it yourself</h2><p><code>python -m reliability.run</code> plays all eight scenarios against both agents and rewrites the results file. A test reruns everything and checks that the file is current.</p></section>
+  </div>
+  <footer>
+    <p>This is a simulation. Fault rates, latencies and model behavior are made up and tuned by me, and the hardened agent looks good partly because the simulator gives it a clean handoff path. One seed and 500 tasks per run, no confidence intervals, and no real agent was instrumented.</p>
+    <p>Built with Claude Code. Visits are counted without cookies.</p>
+    <p id="views-line" hidden>Views of this page: <span id="views"></span></p>
+  </footer>
+</main>
+<script src="/gc-settings.js"></script>
+<script data-goatcounter="https://agoldstein.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+<noscript><img src="https://agoldstein.goatcounter.com/count?p=/projects/agent-reliability-kit/" alt="" width="1" height="1"></noscript>
+<script src="/counter.js"></script>
+</body>
+</html>

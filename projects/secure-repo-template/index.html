@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://agoldstein.goatcounter.com; script-src 'self' https://gc.zgo.at; connect-src https://agoldstein.goatcounter.com; media-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Secure Repo Template | Andrew Goldstein</title>
+<meta name="description" content="A Python repo template with lint and test hooks for AI coding agents, pinned prompts and model versions, least-privilege CI and a code owner gate on guardrail files.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231e3a8a'/%3E%3Ctext x='16' y='22' font-family='sans-serif' font-size='15' font-weight='700' fill='%23ffffff' text-anchor='middle'%3EAG%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../project.css">
+</head>
+<body>
+<main>
+  <p class="back"><a href="../../#more-projects">Back to all projects</a></p>
+  <h1>Secure Repo Template</h1>
+  <p class="tldr"><strong>TL;DR</strong> A starting point for a small Python repo that an AI coding agent works in, with the checks where the agent sees them and a human in front of every merge.</p>
+  <ul class="links">
+    <li><a href="https://github.com/andrewgoldsteinnj-code/secure-repo-template" rel="noopener">Code on GitHub</a></li>
+  </ul>
+  <div class="body">
+  <section><h2>Situation</h2><p>When an AI coding agent works in a repo, the checks should run while it works, and loosening them should need a person. The prompts and model versions an app depends on can also change without anyone noticing.</p></section>
+  <section><h2>What I built</h2><p>A template repo. After every edit to a Python file, a hook runs ruff, including security rules and a complexity limit, and sends the findings back to the agent so it fixes them in the same turn. Another hook stops the agent from finishing while the tests fail. Each prompt file has a sha256 and each model is an exact id, never latest, and a check fails if either drifts. CI uses a read-only token, pins every action to a commit SHA and has no pull_request_target, and tests fail if a workflow loosens any of that. CODEOWNERS and a ruleset file put a person in front of changes to the guardrail files. The agent's own permissions deny reading .env and key files, pushing to main and force pushes. A local script runs the tests, a secret scan, a dependency scan and Semgrep.</p></section>
+  <section><h2>Result</h2><p>The guardrails are tested. The hygiene tests fail if a workflow loosens the token, uses an unpinned action or pull_request_target, or puts untrusted text in a run line, and the pin check fails if a prompt or a model id drifts. The model id and prompt in the template are samples, labelled as samples.</p></section>
+  <section><h2>Run it yourself</h2><p>Copy the repo, replace the owner in <code>.github/CODEOWNERS</code>, then run <code>pip install -r requirements-dev-lock.txt</code> and <code>scripts/check.sh</code>.</p></section>
+  </div>
+  <footer>
+    <p>The ruleset file is a payload for GitHub, not a setting in itself, and its required check names have not been confirmed against a real GitHub run. Pins prove a prompt did not change, not that it is good. The hygiene tests read workflows as plain text, so they are a net and not a proof, and the lint hook covers only edits made through Claude Code's editing tools.</p>
+    <p>Built with Claude Code. Visits are counted without cookies.</p>
+    <p id="views-line" hidden>Views of this page: <span id="views"></span></p>
+  </footer>
+</main>
+<script src="/gc-settings.js"></script>
+<script data-goatcounter="https://agoldstein.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+<noscript><img src="https://agoldstein.goatcounter.com/count?p=/projects/secure-repo-template/" alt="" width="1" height="1"></noscript>
+<script src="/counter.js"></script>
+</body>
+</html>

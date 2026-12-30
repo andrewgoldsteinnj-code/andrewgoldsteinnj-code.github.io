@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://agoldstein.goatcounter.com; script-src 'self' https://gc.zgo.at; connect-src https://agoldstein.goatcounter.com; media-src 'self'; base-uri 'none'; form-action 'none'">
+<title>AI SOC Detection Lab | Andrew Goldstein</title>
+<meta name="description" content="Loads 27 audit logs from the Agent Identity Lab into Elasticsearch 8.19.0 and checks nine converted Sigma rule queries against the Python matcher on 243 pairs.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231e3a8a'/%3E%3Ctext x='16' y='22' font-family='sans-serif' font-size='15' font-weight='700' fill='%23ffffff' text-anchor='middle'%3EAG%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../project.css">
+</head>
+<body>
+<main>
+  <p class="back"><a href="../../#more-projects">Back to all projects</a></p>
+  <h1>AI SOC Detection Lab</h1>
+  <p class="tldr"><strong>TL;DR</strong> Runs nine Sigma rules for agent abuse in a real Elasticsearch and checks that the converted queries give the same answer as the rules.</p>
+  <ul class="links">
+    <li><a href="https://github.com/andrewgoldsteinnj-code/ai-soc-detection-lab" rel="noopener">Code on GitHub</a></li>
+    <li><a href="https://github.com/andrewgoldsteinnj-code/ai-soc-detection-lab/blob/main/mapping/framework-map.md" rel="noopener">Framework map</a></li>
+  </ul>
+  <div class="body">
+  <section><h2>Situation</h2><p>The <a href="../agent-identity-lab/">Agent Identity Lab</a> ships nine Sigma rules that catch agent abuse in its tool server's audit log, and queries converted from them for Elastic. Until this project those queries had never run in a real Elasticsearch.</p></section>
+  <section><h2>What I built</h2><p>A runner that loads 27 attack and benign audit logs from the lab into Elasticsearch 8.19.0, in Docker on 127.0.0.1, and queries each log with each of the nine rules. It compares the hit counts from the Lucene and ES|QL queries with the lab's own Python Sigma matcher. A framework map gives each rule's MITRE ATLAS and OWASP IDs, and ATT&amp;CK where one fits.</p></section>
+  <section><h2>Result</h2><p>There are 243 checks, and the queries gave the same hit counts as the Python matcher on all 243 pairs: 52 fire and 191 stay quiet. A test turns one query inside out and checks that the comparison flags it. Most agent abuse has no good ATT&amp;CK technique, and the framework map says so.</p></section>
+  <section><h2>Run it yourself</h2><p><code>docker compose -f compose.yml up -d</code> starts Elasticsearch on 127.0.0.1:9200, and <code>python -m soc.run</code> loads the samples, runs the queries and writes the results.</p></section>
+  </div>
+  <footer>
+    <p>Elastic only: Splunk needs a license click-through and Sentinel was not run. The samples are the lab's own 27 files of a few lines each, so this shows the conversion is faithful and says nothing about false alarms at the volume of a real SOC. All nine rules come from the lab, and security is off in this Elasticsearch because it is localhost with lab data only.</p>
+    <p>Built with Claude Code. Visits are counted without cookies.</p>
+    <p id="views-line" hidden>Views of this page: <span id="views"></span></p>
+  </footer>
+</main>
+<script src="/gc-settings.js"></script>
+<script data-goatcounter="https://agoldstein.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+<noscript><img src="https://agoldstein.goatcounter.com/count?p=/projects/ai-soc-detection-lab/" alt="" width="1" height="1"></noscript>
+<script src="/counter.js"></script>
+</body>
+</html>

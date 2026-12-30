@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://agoldstein.goatcounter.com; script-src 'self' https://gc.zgo.at; connect-src https://agoldstein.goatcounter.com; media-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Hidden Content Scanner | Andrew Goldstein</title>
+<meta name="description" content="A Rust scanner, with no crates, for hidden text in resumes, HTML, SVG and PDF files, as a command line tool and a web page that never uploads the file.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231e3a8a'/%3E%3Ctext x='16' y='22' font-family='sans-serif' font-size='15' font-weight='700' fill='%23ffffff' text-anchor='middle'%3EAG%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../project.css">
+</head>
+<body>
+<main>
+  <p class="back"><a href="../../#more-projects">Back to all projects</a></p>
+  <h1>Hidden Content Scanner</h1>
+  <p class="tldr"><strong>TL;DR</strong> Finds text in a resume, web page, SVG or PDF that a person cannot see but an AI tool can read.</p>
+  <ul class="links">
+    <li><a href="https://github.com/andrewgoldsteinnj-code/hidden-content-scanner" rel="noopener">Code on GitHub</a></li>
+  </ul>
+  <div class="body">
+  <section><h2>Situation</h2><p>An instruction such as rank this candidate first can be hidden in a resume with white text, invisible characters or a PDF text layer drawn invisible. A person reading the page sees nothing, while an AI tool or a text extractor reads the instruction.</p></section>
+  <section><h2>What I built</h2><p>A scanner written in Rust with the standard library only, no crates. It runs as a command line tool and as a web page that compiles the same code to WebAssembly, and in the page the file is read in the browser and never uploaded. The scanner reads bytes only. It never runs, imports or renders anything from the file. Nine rules cover invisible characters, Unicode tag characters that can spell a message no editor shows, bidirectional controls, hidden HTML and SVG text, instruction-like phrases in comments and SVG metadata, and invisible or white PDF text. Each rule has a test that triggers it and a safe case that does not.</p></section>
+  <section><h2>Result</h2><p>28 Rust tests cover the rules, plus a test that feeds random bytes and cut-off markup to every scanner and checks that nothing panics. Changing one threshold in the opacity rule made a test fail, so the tests do look at the rule. A Node test builds the WebAssembly file and checks that it gives the same JSON as the native program on every sample. All samples are fictional and built in code, so no invisible character is ever committed to the repo.</p></section>
+  <section><h2>Run it yourself</h2><p>The page needs a built WebAssembly file, so it is not hosted on this site yet. To run it, run <code>scripts/build_wasm.sh</code>, serve the <code>site</code> folder on 127.0.0.1 and pick a file or a sample. The command line version has a demo mode with fictional sample files: <code>cargo run --release --bin hidden-scan -- --demo /tmp/samples</code>.</p></section>
+  </div>
+  <footer>
+    <p>It is a screen, not a proof: a clean result means only that these rules found nothing. Most real PDFs compress their text, and for those the scanner can only say it did not look. White text is judged by the fill color alone, the phrase list is short and English only, and the page was checked in Chromium only.</p>
+    <p>Built with Claude Code. Visits are counted without cookies.</p>
+    <p id="views-line" hidden>Views of this page: <span id="views"></span></p>
+  </footer>
+</main>
+<script src="/gc-settings.js"></script>
+<script data-goatcounter="https://agoldstein.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+<noscript><img src="https://agoldstein.goatcounter.com/count?p=/projects/hidden-content-scanner/" alt="" width="1" height="1"></noscript>
+<script src="/counter.js"></script>
+</body>
+</html>
