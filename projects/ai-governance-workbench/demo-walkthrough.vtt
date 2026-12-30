@@ -1,0 +1,121 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:05.373
+This is the risk acceptance register in the AI
+Governance Workbench browser lab.
+
+2
+00:00:05.373 --> 00:00:11.802
+The lab lets you play every role in the
+approval process for a fictional AI tool.
+
+3
+00:00:11.802 --> 00:00:18.232
+Here we look at one part: a written risk
+acceptance, which lasts for a limited time.
+
+4
+00:00:18.232 --> 00:00:21.045
+Every person, vendor and
+tool is fictional.
+
+5
+00:00:21.952 --> 00:00:23.969
+Switch to Riley, a reviewer.
+
+6
+00:00:23.969 --> 00:00:27.198
+Only reviewers can see or
+change risk acceptances.
+
+7
+00:00:27.198 --> 00:00:31.234
+A reviewer can accept a risk
+for a limited time.
+
+8
+00:00:31.234 --> 00:00:39.710
+It needs an owner who is not the approver, a compensating
+control, and an end date within one hundred eighty days.
+
+9
+00:00:39.710 --> 00:00:46.167
+One labelled sample acceptance is already there,
+about a tool that keeps data for ninety days.
+
+10
+00:00:46.167 --> 00:00:47.782
+It is in force.
+
+11
+00:00:48.692 --> 00:00:51.094
+Nothing happens on the end date.
+
+12
+00:00:51.094 --> 00:00:54.698
+The page works out the
+status when you look.
+
+13
+00:00:54.698 --> 00:01:02.307
+Move the lab clock ninety days ahead, and the sample
+acceptance shows as reopened, because its date has passed.
+
+14
+00:01:02.307 --> 00:01:06.312
+It stays that way until someone
+renews or closes it.
+
+15
+00:01:07.219 --> 00:01:10.622
+The key risk indicators
+change with the clock.
+
+16
+00:01:10.622 --> 00:01:17.430
+Risk acceptances in force drops to zero, and risk
+acceptances expired and not renewed turns red.
+
+17
+00:01:17.430 --> 00:01:23.386
+The page says the risk is open again until
+someone renews or closes it.
+
+18
+00:01:23.386 --> 00:01:25.514
+The thresholds are judgment calls.
+
+19
+00:01:26.419 --> 00:01:28.971
+Every action lands in an audit log.
+
+20
+00:01:28.971 --> 00:01:32.619
+Each entry holds the hash of
+the one before it.
+
+21
+00:01:32.619 --> 00:01:37.360
+Edit an entry's actor, and the chain
+breaks, and the page says so.
+
+22
+00:01:37.360 --> 00:01:41.371
+This catches edits and removals in
+the middle of the log.
+
+23
+00:01:41.371 --> 00:01:45.019
+It cannot stop someone who can
+rewrite the whole log.
+
+24
+00:01:45.922 --> 00:01:51.983
+This page runs a JavaScript copy of the
+app's rules, not the web app itself.
+
+25
+00:01:51.983 --> 00:01:59.257
+Tier rules, weights and review intervals are one practitioner's
+judgment, and have not been tested against real reviews.

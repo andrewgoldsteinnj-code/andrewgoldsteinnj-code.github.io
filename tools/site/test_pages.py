@@ -172,6 +172,16 @@ class ProjectPages(unittest.TestCase):
             video = html.index('<figure class="video">')
             self.assertTrue(tldr < row < video, f"{page.parent.name}: the links row is not under the summary")
 
+    def test_every_video_has_a_caption_track_and_all_its_files(self):
+        for page in self.pages():
+            html = page.read_text()
+            videos = re.findall(r"<video\b.*?</video>", html, re.S)
+            self.assertTrue(videos, f"{page.parent.name}: no video")
+            for video in videos:
+                self.assertIn('<track kind="captions"', video, f"{page.parent.name}: a video has no caption track")
+                for name in re.findall(r'\b(?:poster|src)="([^"]+)"', video):
+                    self.assertTrue((page.parent / name).is_file(), f"{page.parent.name}: {name} does not exist")
+
     def test_every_page_links_its_own_code(self):
         for page in self.pages():
             row = re.search(r'<ul class="links">(.*?)</ul>', page.read_text(), re.S).group(1)

@@ -1,0 +1,95 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:04.432
+This is the tool pin check from
+the hardened MCP server.
+
+2
+00:00:04.432 --> 00:00:13.775
+An MCP server describes each of its tools to an AI agent in
+plain text, and a model may follow what that text says.
+
+3
+00:00:13.775 --> 00:00:19.615
+If a description changes after you reviewed it, the
+model reads words you never approved.
+
+4
+00:00:20.522 --> 00:00:24.618
+The lockfile holds one sha two
+fifty six hash per tool.
+
+5
+00:00:24.618 --> 00:00:28.714
+Each hash covers the tool's name,
+description, input schema and hints.
+
+6
+00:00:28.714 --> 00:00:35.418
+It is made at review time, and a test fails if
+it does not match the server's code.
+
+7
+00:00:35.418 --> 00:00:39.142
+So a change to a tool shows up in review.
+
+8
+00:00:40.052 --> 00:00:42.693
+Here is what the server sends now.
+
+9
+00:00:42.693 --> 00:00:49.862
+Nothing has changed, so the check says all three tools
+match the lockfile, and the exit code is zero.
+
+10
+00:00:51.264 --> 00:00:54.008
+Now change one word in a description.
+
+11
+00:00:54.008 --> 00:01:00.281
+The hash changes, and the check names the tool
+that changed and exits with code one.
+
+12
+00:01:00.281 --> 00:01:02.241
+It shows that something changed.
+
+13
+00:01:02.241 --> 00:01:05.769
+It does not say whether the
+change is harmful.
+
+14
+00:01:05.769 --> 00:01:08.514
+Someone still has to read the difference.
+
+15
+00:01:09.419 --> 00:01:12.140
+Next, hide an instruction in
+a description.
+
+16
+00:01:12.140 --> 00:01:16.806
+A made up sentence is added, and a
+model might follow it.
+
+17
+00:01:16.806 --> 00:01:21.084
+The input schema is untouched, and
+the check still catches it.
+
+18
+00:01:21.985 --> 00:01:29.321
+The page is a JavaScript copy of two Python
+functions, and a test runs both on the same tools.
+
+19
+00:01:29.321 --> 00:01:33.569
+It handles a fixed set of fields
+and whole numbers only.
+
+20
+00:01:33.569 --> 00:01:35.500
+The three tools are samples.

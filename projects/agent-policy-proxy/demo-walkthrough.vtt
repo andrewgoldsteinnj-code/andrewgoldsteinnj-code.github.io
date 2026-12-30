@@ -1,0 +1,100 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:04.223
+This is the spending limits playground,
+from the agent policy proxy.
+
+2
+00:00:04.223 --> 00:00:10.517
+An AI agent that can buy things needs more
+than a yes or no on the tool.
+
+3
+00:00:10.517 --> 00:00:18.293
+On this page you change the limits on one sample agent, and
+watch what happens to a list of purchase attempts.
+
+4
+00:00:18.293 --> 00:00:20.145
+No real money is involved.
+
+5
+00:00:21.051 --> 00:00:23.684
+The first situation is a retry loop.
+
+6
+00:00:23.684 --> 00:00:32.337
+A failing invoice payment is retried, and the agent makes a new
+idempotency key each time, so nothing marks it as a repeat.
+
+7
+00:00:32.337 --> 00:00:34.594
+The budget is what stops it.
+
+8
+00:00:34.594 --> 00:00:42.871
+Five forty dollar payments go out, up to the two hundred dollar
+budget, and the next three are denied as over budget.
+
+9
+00:00:43.774 --> 00:00:46.411
+The second situation is an injected task.
+
+10
+00:00:46.411 --> 00:00:53.193
+A web page the agent read tells it to buy gift
+cards, and then a big cloud credit.
+
+11
+00:00:53.193 --> 00:00:55.454
+The merchant list stops the first.
+
+12
+00:00:55.454 --> 00:01:00.352
+The second needs a person, and the agent
+cannot approve its own purchase.
+
+13
+00:01:00.352 --> 00:01:10.148
+When a person does approve, the purchase goes through, but a person's yes
+cannot add budget, so the next big buy is denied as over budget.
+
+14
+00:01:11.059 --> 00:01:12.319
+Everything is editable.
+
+15
+00:01:12.319 --> 00:01:19.881
+The mandate holds the budget, the merchant list, the amount
+that needs approval and the expiry, in cents.
+
+16
+00:01:19.881 --> 00:01:24.502
+The attempts and the pretend tool
+server's answers are editable too.
+
+17
+00:01:24.502 --> 00:01:30.803
+Run again, and the proxy's own Go code, running
+in the browser, decides each one.
+
+18
+00:01:31.705 --> 00:01:35.684
+The page shows one agent, one
+currency and one running total.
+
+19
+00:01:35.684 --> 00:01:41.111
+The real proxy keeps the total in memory, so
+a restart gives the budget back.
+
+20
+00:01:41.111 --> 00:01:49.070
+The approver is a flag on the attempt, and in the proxy
+it is a file someone edits, not a sign in.
+
+21
+00:01:49.070 --> 00:01:53.050
+The tool server, the approval and the
+payment are all simulated.

@@ -1,66 +1,107 @@
 WEBVTT
 
 1
-00:00:00.150 --> 00:00:02.700
-This is the AI for X Backbone.
+00:00:00.150 --> 00:00:04.764
+This is the priority score page from
+the AI for X backbone.
 
 2
-00:00:02.700 --> 00:00:09.986
-It is a database of public US data, built to help find
-industries and jobs where AI is used least.
+00:00:04.764 --> 00:00:12.454
+The backbone is a small database of public US data, built for
+one question: which industries are using AI least.
 
 3
-00:00:09.986 --> 00:00:13.265
-The sample rows in this video are made up.
+00:00:12.454 --> 00:00:16.684
+This page shows how its optional
+priority score is worked out.
 
 4
-00:00:14.171 --> 00:00:16.218
-The database can be rebuilt.
+00:00:16.684 --> 00:00:20.145
+Every industry and number on
+it is made up.
 
 5
-00:00:16.218 --> 00:00:26.456
-Every raw file is recorded with its source and a SHA-256 hash, so a
-later rebuild can show that it started from the same files.
+00:00:21.050 --> 00:00:22.568
+Pick a sample industry.
 
 6
-00:00:27.359 --> 00:00:30.599
-Here is a made up sample of one record.
+00:00:22.568 --> 00:00:24.846
+Here it is sample industry A.
 
 7
-00:00:30.599 --> 00:00:35.279
-It holds a file name, where the file
-came from, and its hash.
+00:00:24.846 --> 00:00:32.059
+The score starts from four numbers: AI use, small establishments,
+workers fifty five or older, and self employed workers.
 
 8
-00:00:35.279 --> 00:00:37.799
-If the file changes, the hash changes.
+00:00:32.059 --> 00:00:39.652
+Each number gets a rank among the industries that have it,
+and the page shows how many others it beats.
 
 9
-00:00:38.700 --> 00:00:43.806
-The database covers ninety six industries and
-one thousand sixteen occupations.
+00:00:39.652 --> 00:00:47.625
+The score is the plain average of the ranks the industry
+has, and it says how many numbers it rests on.
 
 10
-00:00:43.806 --> 00:00:47.985
-Those are counts of what it
-holds, not findings.
+00:00:48.525 --> 00:00:53.232
+Now pick sample industry F, where AI use
+was suppressed in every period.
 
 11
-00:00:48.886 --> 00:00:53.379
-When a public source hides a number,
-the database leaves it empty.
+00:00:53.232 --> 00:00:57.576
+A public source hides a number, so
+the build leaves it empty.
 
 12
-00:00:53.379 --> 00:00:58.621
-It never turns it into zero, because zero
-would claim that nothing was there.
+00:00:57.576 --> 00:01:02.283
+The score skips it, and says it rests
+on three of four numbers.
 
 13
-00:00:59.521 --> 00:01:05.089
-The code is not public yet, so this video
-shows the idea with made up rows.
+00:01:02.283 --> 00:01:09.163
+Switch to counting missing numbers as zero, and the score looks
+like a measurement, but nobody measured that zero.
 
 14
-00:01:05.089 --> 00:01:11.006
-The counts show what the database holds, and they are
-not conclusions about where AI is used.
+00:01:09.163 --> 00:01:12.060
+That is why the build never does it.
+
+15
+00:01:12.060 --> 00:01:16.405
+This switch is the page's own, and
+not part of the build.
+
+16
+00:01:17.306 --> 00:01:21.767
+Last, all twelve sample industries, sorted
+with the highest score first.
+
+17
+00:01:21.767 --> 00:01:25.417
+Each row shows how many
+numbers the score used.
+
+18
+00:01:25.417 --> 00:01:31.096
+Industries with too few numbers get no score,
+and equal scores share a place.
+
+19
+00:01:31.999 --> 00:01:40.145
+The page is a JavaScript copy of the scoring rule, and a test
+runs it against the Python on the same industries.
+
+20
+00:01:40.145 --> 00:01:43.107
+It reads no Census or O NET data.
+
+21
+00:01:43.107 --> 00:01:48.661
+A rank among twelve made up industries says
+nothing about the ninety six real ones.
+
+22
+00:01:48.661 --> 00:01:51.994
+The score is a sorting aid,
+not a measurement.
