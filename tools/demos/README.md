@@ -1,6 +1,6 @@
-# Hosted demos: the tool behind `demos/tabletop/`, `demos/spending-limits/`, `demos/tool-pin-check/`, `demos/tripwire-tester/`, `demos/confused-deputy-lab/` and `demos/appsec-gate-explorer/`
+# Hosted demos: the tool behind `demos/tabletop/`, `demos/spending-limits/`, `demos/tool-pin-check/`, `demos/tripwire-tester/`, `demos/confused-deputy-lab/`, `demos/appsec-gate-explorer/` and `demos/priority-score/`
 
-Six demos on this site are built and tested in other repos. The copies under `demos/` come from those repos at a recorded commit. Nobody edits them by hand, and a test fails if a copy drifts from its record.
+Seven demos on this site are built and tested in other repos. The copies under `demos/` come from those repos at a recorded commit. Nobody edits them by hand, and a test fails if a copy drifts from its record.
 
 | Demo | Copied from |
 |---|---|
@@ -10,6 +10,7 @@ Six demos on this site are built and tested in other repos. The copies under `de
 | `demos/tripwire-tester/` | the `web/` folder of agent-honeypot: call a decoy tool, hide the token it returns in a log in eight ways and run the tripwire checker, as a JavaScript copy tested against the Python |
 | `demos/confused-deputy-lab/` | the `web/` folder of aws-confused-deputy-lab: take out one of six controls from the fixed setup and see which of five attacks gets through, as a JavaScript copy of the lab tested against the Python |
 | `demos/appsec-gate-explorer/` | the `web/` folder of appsec-pipeline: pick a situation or edit a sample scanner report and see what the three gates print and which of the five jobs fail, as a JavaScript copy of the gates tested against the Python |
+| `demos/priority-score/` | the `web/` folder of ai-for-x-backbone: pick one of 12 made-up industries and see how its priority score is worked out from four numbers, as a JavaScript copy of the scoring rule tested against the Python |
 
 ## Files
 
@@ -35,18 +36,19 @@ python3 -m unittest discover -s tools/demos -v
 
 Every file is byte for byte the source file except these:
 
-- The tabletop and spending limits `index.html` files get a back link to the project page and a page description for link previews. The pin check, tripwire tester, confused-deputy lab and gate explorer pages already have a description, so their `index.html` files get only the back link.
+- The tabletop and spending limits `index.html` files get a back link to the project page and a page description for link previews. The pin check, tripwire tester, confused-deputy lab, gate explorer and priority score pages already have a description, so their `index.html` files get only the back link.
 - `demos/spending-limits/index.html` also loads `site.css`, which the site adds. On a phone it shows each attempt as a small block instead of a table row. The proxy's own phone fix (agent-policy-proxy PR 10) keeps the page from scrolling sideways by letting the table scroll inside its box, but at 390px the Result column starts off screen (it begins at 376px and the box ends at 370px), and nothing on the page says to swipe. In blocks, the outcome and the amount are in view at once. `site.css` loads after `playground.css` and undoes its `white-space:nowrap` on cells. `playground.css` itself is untouched.
 - `options.json` is left out of the tabletop copy. It is input for the source repo's data script and the page never loads it.
 - `README.md` and `parity-check.js` are left out of the pin check copy and the tripwire tester copy. The second one is run by a test in the source repo with node, and the page never loads either.
 - `README.md`, `controls.json`, `explain-check.js` and `parity-check.js` are left out of the confused-deputy lab copy. The two checks are run by tests in the source repo with node, `controls.json` is the hand-written source of `data.js`, and the page loads none of the four.
 - `README.md`, `parity-check.js`, `samples.json` and the `samples/` folder are left out of the gate explorer copy. The check is run by tests in the source repo with node, and `samples.json` and `samples/` are the hand-written source of `samples.js`, which is the only one of them the page loads.
+- `README.md` and `parity-check.js` are left out of the priority score copy. The check is run by tests in the source repo with node, and the page loads neither.
 
 The edits are listed in `PATCHES` and `ADDED` in `sync.py`. A sync stops if an edit does not match the source exactly once. The tool copies no subfolders: a `skip` entry that ends in a slash, such as `samples/`, leaves out a whole one, and a subfolder not named that way stops the sync.
 
 ## The review line
 
-The six source pages carry no "reviewed by Andrew Goldstein" line until he has read them (ai-incident-tabletop PR 6, agent-policy-proxy PR 10, and the pin check, tripwire tester, confused-deputy lab and gate explorer pages from the start), and the copies carry the sources' own words. This tool adds no claim and removes none. After he says he has read a page, the source repo's owner puts the line back there. Then run `sync --ref origin/main`, set `reviewed` to `true` for that demo in `sources.json`, and commit both. A test fails if a copy claims a review while its flag is `false`, so a restored line cannot reach the site by accident.
+The seven source pages carry no "reviewed by Andrew Goldstein" line until he has read them (ai-incident-tabletop PR 6, agent-policy-proxy PR 10, and the pin check, tripwire tester, confused-deputy lab, gate explorer and priority score pages from the start), and the copies carry the sources' own words. This tool adds no claim and removes none. After he says he has read a page, the source repo's owner puts the line back there. Then run `sync --ref origin/main`, set `reviewed` to `true` for that demo in `sources.json`, and commit both. A test fails if a copy claims a review while its flag is `false`, so a restored line cannot reach the site by accident.
 
 ## The WebAssembly file
 
@@ -60,8 +62,9 @@ The six source pages carry no "reviewed by Andrew Goldstein" line until he has r
 
 - First load of the spending limits page downloads about 5 MB. The page says "Loading the checks" until it is ready.
 - On a narrow screen the results table is shown as blocks. Some screen readers then read it as plain text instead of a table.
-- All six demos were tested in desktop Chromium, including at phone widths. None was tested on a real phone, with a screen reader, in Safari or in Firefox.
+- All seven demos were tested in desktop Chromium, including at phone widths. None was tested on a real phone, with a screen reader, in Safari or in Firefox.
 - The pin check page needs the browser's built-in SHA-256, which only exists on https or localhost. On this site it runs over https. If it is missing, the page says so and stops.
 - The tripwire tester has its own SHA-256 and its own copy of Python 3.12's character tables, so it does not depend on the browser's. It does need `crypto.getRandomValues`, which every current browser has on any address. Its copy of the checker is tested against the Python in agent-honeypot, and that test needs Python 3.12.
 - The confused-deputy lab page needs nothing from the browser beyond JavaScript. It has its own copy of Python's text handling for plain ASCII and stops with an error on a policy value it cannot read exactly, so it never guesses. Its copy of the lab is tested against the Python in aws-confused-deputy-lab on 24,541 generated inputs and on all 64 combinations of the six controls, and that test needs node.
 - The gate explorer page needs nothing from the browser beyond JavaScript. Its copy of the three gates is tested against the Python in appsec-pipeline on 27,000 generated reports and 6,400 changed samples, and that test needs node. It differs from the Python in a few small ways that `web/README.md` in that repo lists (the wording of a JSON error, the words NaN and Infinity, how large numbers print). Its "move the line" controls exist only on the page.
+- The priority score page needs nothing from the browser beyond JavaScript. Its copy of the scoring rule is tested against the Python in ai-for-x-backbone on 12 sample industries and 2,580 generated cases, compared exactly, and that test needs node and pandas. The industries and numbers on it are made up, so it says nothing about a real industry. Marking a number as not measured and counting a gap as 0 exist only on the page, and the page says so. On a phone the sorted table fits the screen, but the industry names wrap onto several lines.

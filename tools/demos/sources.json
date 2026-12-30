@@ -200,6 +200,38 @@
           "site": "42a18285eec587b65abbaf746cf4b77bd9505b364c324c7f2d4b643ed6be53f6"
         }
       }
+    },
+    "priority-score": {
+      "repo": "ai-for-x-backbone",
+      "path": "web",
+      "commit": "739e4299212efd6b55f4098d4bb9521f1e37b6d0",
+      "skip": [
+        "README.md",
+        "parity-check.js"
+      ],
+      "reviewed": false,
+      "files": {
+        "app.js": {
+          "source": "b4a87c1f85cab5f51b90a1611eb53d1d88dc258f75bc780599f2016f87f970bb",
+          "site": "b4a87c1f85cab5f51b90a1611eb53d1d88dc258f75bc780599f2016f87f970bb"
+        },
+        "index.html": {
+          "source": "7b3c85142c5fd169441a2bff2b3b48895d5f4a5b8701592c44fe2cb01baa0556",
+          "site": "75f8c77524a226865d31238d1bd2d5b0f2f2b25a6fbf7d72508f5d77d9d0f593"
+        },
+        "priority.js": {
+          "source": "f2d72339c95c6f87ccc732e225bc7e0565a6f3e006736d782c8284e5a0fc77f4",
+          "site": "f2d72339c95c6f87ccc732e225bc7e0565a6f3e006736d782c8284e5a0fc77f4"
+        },
+        "sample.js": {
+          "source": "3bf8116540c64a03c3197fc7e32eb1cf76e515fb2cb80ae4a434cb9fb9189cbf",
+          "site": "3bf8116540c64a03c3197fc7e32eb1cf76e515fb2cb80ae4a434cb9fb9189cbf"
+        },
+        "style.css": {
+          "source": "6d3a21876d8a7125d80c02b41798b73a1f8d5e33f1d9b71dedd88241f01e5515",
+          "site": "6d3a21876d8a7125d80c02b41798b73a1f8d5e33f1d9b71dedd88241f01e5515"
+        }
+      }
     }
   }
 }
