@@ -1,0 +1,120 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:03.983
+This is the AWS confused deputy
+lab, in the browser.
+
+2
+00:00:03.983 --> 00:00:11.268
+A confused deputy is a service that has real access and
+gets tricked into using it for someone else.
+
+3
+00:00:11.268 --> 00:00:16.636
+Here the service is ReportBot, a made up
+company that runs an AI agent.
+
+4
+00:00:16.636 --> 00:00:20.470
+Every account, bucket and name
+is a made up sample.
+
+5
+00:00:21.376 --> 00:00:26.786
+Birch Freight is a customer who tries five
+ways to read Alder Bakery's data.
+
+6
+00:00:26.786 --> 00:00:29.104
+These are attacks one to five.
+
+7
+00:00:29.104 --> 00:00:36.060
+Normal uses one to three must keep working,
+because a fix that breaks them is not a fix.
+
+8
+00:00:36.060 --> 00:00:38.765
+In the weak setup, every attack leaks.
+
+9
+00:00:38.765 --> 00:00:44.176
+In the fixed setup, every attack is blocked,
+and every normal use still works.
+
+10
+00:00:45.086 --> 00:00:47.536
+The fixed setup has six controls.
+
+11
+00:00:47.536 --> 00:00:50.803
+Untick one, and the fixed
+column runs again.
+
+12
+00:00:50.803 --> 00:00:58.563
+Take out the external id, and nothing comes back, because
+the tenant tag still stops attacks two and four.
+
+13
+00:00:58.563 --> 00:01:00.606
+That is defense in depth.
+
+14
+00:01:01.508 --> 00:01:03.838
+Now take out both customer conditions.
+
+15
+00:01:03.838 --> 00:01:10.051
+The customer's role trusts any tenant session of
+ReportBot, and attacks two and four get through.
+
+16
+00:01:10.051 --> 00:01:14.323
+The page says which control to
+put back for each one.
+
+17
+00:01:15.224 --> 00:01:19.645
+Pick an attack to see the log of
+every call, in both setups.
+
+18
+00:01:19.645 --> 00:01:25.767
+A refused request is in the log too, and that is
+what a detection rule would watch for.
+
+19
+00:01:25.767 --> 00:01:28.827
+Below that are the policy files
+your choices changed.
+
+20
+00:01:28.827 --> 00:01:32.568
+A line with a minus sign is
+one you took out.
+
+21
+00:01:33.472 --> 00:01:36.948
+This is a model of AWS, not AWS.
+
+22
+00:01:36.948 --> 00:01:40.859
+The checker was written from the
+public IAM documentation.
+
+23
+00:01:40.859 --> 00:01:46.944
+The Python version agreed with AWS's policy
+simulator on fifty four identity policy cases.
+
+24
+00:01:46.944 --> 00:01:55.201
+That check did not cover trust policies or calls between
+accounts, which is most of what this page shows.
+
+25
+00:01:55.201 --> 00:01:59.547
+The agent's model is a script,
+not a language model.

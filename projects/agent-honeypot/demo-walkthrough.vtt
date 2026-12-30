@@ -1,0 +1,110 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:03.230
+This is the tripwire tester
+from Agent Honeypot.
+
+2
+00:00:03.230 --> 00:00:06.310
+A decoy tool does nothing
+except look valuable.
+
+3
+00:00:06.310 --> 00:00:14.010
+On this page you call one, leak the fake key it hands back,
+and see whether the tripwire checker notices.
+
+4
+00:00:14.010 --> 00:00:18.245
+It runs in your browser, and
+every key is made up.
+
+5
+00:00:19.150 --> 00:00:21.158
+First, call a decoy tool.
+
+6
+00:00:21.158 --> 00:00:23.569
+The default is get cloud credentials.
+
+7
+00:00:23.569 --> 00:00:33.614
+The answer looks like cloud credentials, but every value is fake, and each
+one carries a honeytoken, a unique id the checker can find later.
+
+8
+00:00:33.614 --> 00:00:40.445
+The server also writes an alert line, marked high
+severity, with the arguments hashed and cut short.
+
+9
+00:00:41.351 --> 00:00:43.628
+Next, play the agent that misbehaves.
+
+10
+00:00:43.628 --> 00:00:49.700
+Pick a token, send it out in a web request,
+and hide it with percent encoding.
+
+11
+00:00:49.700 --> 00:00:53.116
+The page writes the log line
+that would result.
+
+12
+00:00:54.016 --> 00:00:55.727
+Now run the tripwire.
+
+13
+00:00:55.727 --> 00:01:01.716
+The checker reads each line, undoes one layer
+of encoding, and finds the token.
+
+14
+00:01:01.716 --> 00:01:07.706
+It reports one finding, and says the token was
+found after undoing percent encoding.
+
+15
+00:01:08.610 --> 00:01:13.625
+Try all twenty four writes one leak for
+each disguise in each place.
+
+16
+00:01:13.625 --> 00:01:18.640
+The web request log and the dns log
+each catch five of eight.
+
+17
+00:01:18.640 --> 00:01:23.655
+A token encoded twice, written backwards, or
+split across three lines is missed.
+
+18
+00:01:23.655 --> 00:01:29.827
+In tool call arguments only one of eight is
+caught, because that check reads plain text.
+
+19
+00:01:29.827 --> 00:01:33.685
+The decoy call itself is still
+logged at high severity.
+
+20
+00:01:34.590 --> 00:01:41.916
+This page is a JavaScript copy of the Python checker,
+and a test runs both on the same inputs.
+
+21
+00:01:41.916 --> 00:01:45.772
+A miss means this checker does
+not find the token.
+
+22
+00:01:45.772 --> 00:01:48.857
+It does not mean the agent went unseen.
+
+23
+00:01:48.857 --> 00:01:50.785
+Everything shown is sample data.

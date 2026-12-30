@@ -1,0 +1,106 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:02.767
+This is the app sec gate explorer.
+
+2
+00:00:02.767 --> 00:00:10.993
+The app sec pipeline runs five jobs, and three of them end in
+a gate script that decides whether the run fails.
+
+3
+00:00:10.993 --> 00:00:16.601
+This page shows what those gates print, and which
+jobs fail, for situations you pick.
+
+4
+00:00:16.601 --> 00:00:18.845
+Every finding is a labelled sample.
+
+5
+00:00:19.748 --> 00:00:21.789
+Start by picking a situation.
+
+6
+00:00:21.789 --> 00:00:24.238
+Here it is an old dependency.
+
+7
+00:00:24.238 --> 00:00:26.687
+The run shows the five jobs.
+
+8
+00:00:26.687 --> 00:00:30.770
+The dependency job is blocked, because
+of two blocking findings.
+
+9
+00:00:30.770 --> 00:00:34.036
+The secrets job and the code job pass.
+
+10
+00:00:34.036 --> 00:00:43.833
+The software bill of materials job never blocks, and the web scan
+is skipped, because it is off unless a repo asks for it.
+
+11
+00:00:43.833 --> 00:00:46.283
+So one of five jobs failed.
+
+12
+00:00:47.195 --> 00:00:49.459
+Now choose everything at once.
+
+13
+00:00:49.459 --> 00:00:55.799
+A secret in the history, a vulnerable
+dependency, risky code and a web alert.
+
+14
+00:00:55.799 --> 00:00:57.158
+Four jobs fail.
+
+15
+00:00:57.158 --> 00:01:02.139
+The bill of materials job still
+passes, because it never blocks.
+
+16
+00:01:03.044 --> 00:01:08.799
+Below are the three gates, one for dependencies,
+one for code and one for the web scan.
+
+17
+00:01:08.799 --> 00:01:11.846
+Each has sample reports you
+can edit or replace.
+
+18
+00:01:11.846 --> 00:01:19.634
+The page runs a copy of the gate on the text, and prints what
+the real script would print, with its exit code.
+
+19
+00:01:20.536 --> 00:01:23.767
+The page also has a move the line control.
+
+20
+00:01:23.767 --> 00:01:28.434
+It shows which findings would flip if the
+severity line sat somewhere else.
+
+21
+00:01:28.434 --> 00:01:33.101
+The real gates do not have this
+control, and the page says so.
+
+22
+00:01:34.003 --> 00:01:41.885
+The page is a JavaScript copy of the three gate scripts, and
+tests run it against the Python on generated reports.
+
+23
+00:01:41.885 --> 00:01:45.263
+No scanner runs here, and the
+reports are samples.

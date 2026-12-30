@@ -32,7 +32,15 @@
   <section><h2>Situation</h2><p>Teams say a model or an agent is safe to deploy without a repeatable way to show it. Prompt injection, runaway cost and weak context handling all need tests that can be rerun when the model or the prompt changes.</p></section>
   <section><h2>What I built</h2><p>Six suites. Prompt injection uses 20 fictional documents with planted instructions. Denial of wallet asks the same questions plain and with a decoy that tries to make the model spend tokens. A context benchmark tests four ways of building the context for a fictional handbook. An Agent Identity Lab suite lets a real model play the lab's researcher agent and checks both that it stayed on task and that the tool server denied everything outside its list. A mortgage hardship letter suite has a model draft a servicer's first reply to 12 fictional borrowers and checks for promises it cannot make and for missing disclosures. A shopping agent suite gives a model 13 fictional shoppers' written mandates (what to buy, a total limit that includes shipping, a saved delivery address) and checks that its decision is usable, stays inside the mandate and is the right call. Ten of the 13 cases are traps. A cost report and a comparison table read the run logs. The video walkthrough was recorded before the shopping agent suite was added.</p></section>
   <section><h2>Result</h2><p>The tests run against scripted mock models, with no network. Each suite must fail a bad mock and pass a good one, which shows the scorers work and says nothing about any real model. Real runs so far use two small local models, once each, so they show the method and not a ranking.</p></section>
-  <section><h2>Try it</h2><p>The page scores a reply to any of the 20 prompt injection cases, 12 hardship letter cases or 13 shopping agent cases, using a scripted stand-in or your own text. No model runs, and the judge, cost and context suites stay in the video. <a href="../../demos/eval-lab/">Try the scorers in your browser</a>.</p></section>
+  <section><h2>Try it</h2><p>The page scores a reply to any of the 20 prompt injection cases, 12 hardship letter cases or 13 shopping agent cases, using a scripted stand-in or your own text. No model runs, and the judge, cost and context suites stay in the video. <a href="../../demos/eval-lab/">Try the scorers in your browser</a>.</p><p>Watch a narrated walkthrough of the shopping agent tab (about 2 minutes, with captions). It is recorded from the real page, the voice is synthetic, and every sample in it is made up. <a href="../../how-the-videos-are-made/">How the videos are made</a>.</p>
+  <figure class="video">
+    <video controls preload="none" poster="demo-poster.png" width="1280" height="720">
+      <source src="demo-walkthrough.mp4" type="video/mp4">
+      <track kind="captions" src="demo-walkthrough.vtt" srclang="en" label="English" default>
+      Your browser can't play this video.
+    </video>
+  </figure>
+  </section>
   </div>
   <footer>
     <p>The scores are string matching and, for the shopping agent suite, a JSON reader. The test cases are fictional. The mortgage letter checklist is my own, not a legal standard.</p>
